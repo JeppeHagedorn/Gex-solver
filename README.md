@@ -275,7 +275,10 @@ Card support (oracle text checked on Scryfall):
 * **Explore** (`cantrip` with `extra_land`), **Winding Way** (mill `take: choice`: names land with no land in hand,
   else creature; always-land and always-creature measured worse), **Aftermath Analyst** (mill only; the sacrifice
   is not modelled).
-* **Bala Ged Recovery** (regrowth; the land side is not played), **Road of Return** (regrowth of a permanent; the
+* **Bala Ged Recovery** (regrowth; played as Bala Ged Sanctuary, tapped, when the land drop would go unused with
+  fewer than 6 lands: −0.015 ± 0.002 turns against never, 60k paired; counts as a land for mulligans),
+  **Wrenn and Seven** (`wrenn`: 0 puts the lands left in hand onto the battlefield tapped, else +1; −0.053 against
+  a Forest: too slow for goldfish speed), **Road of Return** (regrowth of a permanent; the
   commander-to-hand mode and entwine are not modelled), **Pull Through the Weft** (two permanents + up to two
   graveyard lands onto the battlefield), **Verdant Confluence** (three modes: permanents worth a mode, the rest fetch
   basics), plus Revive the Shire, Nature's Spiral, Unnatural Restoration, Survivors' Bond.

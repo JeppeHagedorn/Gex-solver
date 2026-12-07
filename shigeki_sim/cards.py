@@ -114,7 +114,9 @@ KINDS: dict[str, tuple[str, dict]] = {
     "Wildwood Rebirth": ("regrowth", {"target": "creature"}),
     "Evolution Charm": ("regrowth", {"target": "creature", "mode": "evolution"}),
     # MDFC: only the Recovery side is modelled (not played as a tapped land)
-    "Bala Ged Recovery // Bala Ged Sanctuary": ("regrowth", {"target": "any"}),
+    "Bala Ged Recovery // Bala Ged Sanctuary": ("regrowth", {"target": "any", "mdfc_land": True}),
+    # 0: lands from hand onto the battlefield tapped; +1: top four, lands to hand, the rest milled (game.rs a_wrenn)
+    "Wrenn and Seven": ("wrenn", {}),
     # the commander-to-hand mode / entwine is not modelled
     "Road of Return": ("regrowth", {"target": "permanent"}),
     "Nature's Spiral": ("regrowth", {"target": "permanent"}),
@@ -196,7 +198,7 @@ KNOWN_BLANK = {"Beast Within", "Lignify", "Lizard, Connors's Curse", "Trickster'
                "Ugin, the Spirit Dragon"}
 
 # Cards that count as lands for mulligan/land-count purposes
-LANDISH = {"Traverse the Ulvenwald", "Analyze the Pollen"}
+LANDISH = {"Traverse the Ulvenwald", "Analyze the Pollen", "Bala Ged Recovery // Bala Ged Sanctuary"}
 
 
 class Card:

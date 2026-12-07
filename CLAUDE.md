@@ -22,6 +22,12 @@ fork". In this cloud container cargo *is* on the PATH (the PowerShell note below
   (`sac_fodder(true, false)`). `creature_haste` also looks at enchantments (Concordant Crossroads).
 - Thousand-Year Elixir's untap: `elixir_untap` at the end of `float_all` (Arbor Elf / Joraga / green dork paid
   with colorless; once per turn, the Elixir taps). Rule −0.0041 ± 0.0005, planner −0.003 ± 0.002.
+- Bala Ged's land side: param `mdfc_land` (`mdfc_land_drop` in `a_land_drop`, < 6 lands; green in `produce_land`
+  and the ledger). Wrenn and Seven: kind `wrenn`, kept in `artifacts` (no planeswalker zone), `a_wrenn` once a turn
+  (`wrenn_used`) from `a_land_drop`.
+- `tools/doe.py`: mixture design over category counts (fixed slots `FIXED`, best-first fill `ORDER`); results in
+  `data/doe_*.json`. A full quadratic underfits (steps per card); cumulative per-level dummies + pairwise
+  interactions fit to R^2 0.99.
 - `tools/categories.py`: deck-composition local search over Goldwyn's categories (−1 of A, +1 of B; screen on one
   seed block, confirm the best 3 on another).
 - `extra_recursion(r, used)`: the other slots of a multi-target regrowth (slots, `land_slots`, `fetch_modes`) after

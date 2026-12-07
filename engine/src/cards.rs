@@ -9,7 +9,7 @@ pub enum Kind {
     Shigeki, Land, Dork, Arbor, Joraga, Hierarch, Molt, Rock, LandAura, Fetch, Untapper, Druid, Keeper,
     Regrowth, Mill, Shriekhorn, HasteEquip, Tutor, SagaTutor, Cantrip, Body, Blank,
     Medallion, Heartbeat, Orb, ShangChi, Gift,
-    Elixir, MoleMan, TopTutor, Dosan, Veil, Mox, Explorer, Burgeoning,
+    Elixir, MoleMan, TopTutor, Dosan, Veil, Mox, Explorer, Burgeoning, Wrenn,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -64,6 +64,8 @@ pub struct Params {
     pub imprint_land: bool,
     /// Icetill Explorer: lands may be played from the graveyard
     pub gy_lands: bool,
+    /// modal double-faced card whose back is a green land that enters tapped (Bala Ged Sanctuary)
+    pub mdfc_land: bool,
 }
 
 pub const T_LAND: u16 = 1;
@@ -142,7 +144,7 @@ fn kind_of(s: &str) -> Kind {
         "shang_chi" => Kind::ShangChi, "gift" => Kind::Gift,
         "elixir" => Kind::Elixir, "mole_man" => Kind::MoleMan, "top_tutor" => Kind::TopTutor,
         "dosan" => Kind::Dosan, "veil" => Kind::Veil, "mox" => Kind::Mox, "explorer" => Kind::Explorer,
-        "burgeoning" => Kind::Burgeoning,
+        "burgeoning" => Kind::Burgeoning, "wrenn" => Kind::Wrenn,
         other => panic!("unknown card kind {other}"),
     }
 }
@@ -161,7 +163,7 @@ fn params(p: &serde_json::Map<String, Value>) -> Params {
         let known = matches!(k.as_str(), "mana" | "colorless" | "suspend" | "bonus" | "forest_only" | "n" | "tapped" | "threshold_n"
             | "kicked_n" | "to_hand" | "alt_sac" | "sac_land" | "sac_lands" | "any_land" | "forest_search" | "what" | "target" | "slots" | "clue" | "mill"
             | "take" | "spawn" | "charges" | "equip" | "mode" | "extra_land" | "land_slots" | "fetch_modes" | "green_mana" | "imprint_land"
-            | "gy_lands");
+            | "gy_lands" | "mdfc_land");
         assert!(known, "unknown card param {k}");
         // a 0 used to mean "absent" in Python's truthiness checks; equip is only ever used as a cost (Lightning
         // Greaves: equip {0})
@@ -241,6 +243,7 @@ fn params(p: &serde_json::Map<String, Value>) -> Params {
         green_mana: flag("green_mana"),
         imprint_land: flag("imprint_land"),
         gy_lands: flag("gy_lands"),
+        mdfc_land: flag("mdfc_land"),
     }
 }
 

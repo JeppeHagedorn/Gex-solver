@@ -430,6 +430,8 @@ pub struct Game {
     pub extra_land: i32,
     /// Gemstone Caverns that began the game on the battlefield (luck counter: taps for any color)
     pub luck: Option<C>,
+    /// Wrenn and Seven activated this turn
+    pub wrenn_used: bool,
     pub shriek_used: bool,
     pub result: Option<ComboRes>,
     pub mulligans: i32,
@@ -496,6 +498,7 @@ impl Game {
             land_played: false,
             extra_land: 0,
             luck: None,
+            wrenn_used: false,
             shriek_used: false,
             result: None,
             mulligans: 0,
@@ -566,6 +569,7 @@ impl Game {
             land_played: self.land_played,
             extra_land: self.extra_land,
             luck: self.luck,
+            wrenn_used: self.wrenn_used,
             shriek_used: self.shriek_used,
             result: self.result.clone(),
             mulligans: self.mulligans,
@@ -833,7 +837,7 @@ impl Game {
                 continue;
             }
             let card = self.cd(self.ledger.taps[i].land);
-            let green = card.is_forest || card.is_basic || self.luck == Some(self.ledger.taps[i].land);
+            let green = card.is_forest || card.is_basic || card.p.mdfc_land || self.luck == Some(self.ledger.taps[i].land);
             self.ledger.taps[i].out += 1;
             if green {
                 self.ledger.taps[i].gout += 1;
@@ -937,7 +941,7 @@ impl Game {
         };
         let base = if cc.p.mana > 0 { cc.p.mana } else { 1 };
         let y = base + self.heartbeats() + if cc.is_forest { k } else { 0 };
-        if cc.is_forest || cc.is_basic || self.luck == Some(card) {
+        if cc.is_forest || cc.is_basic || cc.p.mdfc_land || self.luck == Some(card) {
             self.pool_g += y;
         } else {
             self.pool_c += y;
@@ -1008,7 +1012,7 @@ impl Game {
             Kind::Elixir | Kind::ShangChi => 35,
             Kind::TopTutor => 45,
             Kind::MoleMan => 20,
-            Kind::Explorer | Kind::Burgeoning => 40,
+            Kind::Explorer | Kind::Burgeoning | Kind::Wrenn => 40,
             Kind::Dosan | Kind::Veil if self.opts.protect => 40,
             Kind::Fetch => 60,
             Kind::Mill => 50,
@@ -1220,6 +1224,7 @@ impl Game {
         self.pool_a = 0;
         self.land_played = false;
         self.extra_land = self.extra_drops();
+        self.wrenn_used = false;
         self.shriek_used = false;
         self.floated = false;
         self.ledger = Ledger::default();
@@ -1970,7 +1975,7 @@ impl Game {
         for c in self.hand.clone() {
             let dosan = self.cd(c).kind == Kind::Dosan && self.opts.protect && !self.protected();
             if !(dosan || matches!(self.cd(c).kind, Kind::Medallion | Kind::Heartbeat | Kind::Orb | Kind::ShangChi | Kind::Elixir
-                | Kind::MoleMan | Kind::Explorer | Kind::Burgeoning))
+                | Kind::MoleMan | Kind::Explorer | Kind::Burgeoning | Kind::Wrenn))
                 || self.support_held.contains(&c)
                 || !self.affordable(c, 0, true)
             {
@@ -2368,13 +2373,63 @@ impl Game {
     /// turn's land drop; it enters untapped and taps for mana like the rest.
     fn a_land_drop(&mut self) -> bool {
         crate::prof!(36);
-        if (self.land_played && self.extra_land == 0)
-            || !(self.hand.iter().any(|&c| self.cd(c).is_land)
-                || (self.gy_lands_ok() && self.gy.iter().any(|&c| self.cd(c).is_land)))
-        {
+        let drop = !self.land_played || self.extra_land > 0;
+        let land_in_hand = self.hand.iter().any(|&c| self.cd(c).is_land);
+        if drop && (land_in_hand || (self.gy_lands_ok() && self.gy.iter().any(|&c| self.cd(c).is_land))) {
+            self.play_land();
+            return true;
+        }
+        if self.a_wrenn() {
+            return true;
+        }
+        if drop && !land_in_hand {
+            return self.mdfc_land_drop();
+        }
+        false
+    }
+
+    /// Bala Ged Recovery played as Bala Ged Sanctuary (enters tapped) when the land drop would go unused and there
+    /// are fewer than 6 lands on the battlefield.
+    fn mdfc_land_drop(&mut self) -> bool {
+        let c = match self.hand.iter().copied().find(|&c| self.cd(c).p.mdfc_land) {
+            Some(c) => c,
+            None => return false,
+        };
+        // measured: < 6 lands -0.015 +- 0.002 turns vs never (60k paired, rule); < 5 the same, always -0.013
+        if self.lands.len() >= 6 {
             return false;
         }
-        self.play_land();
+        remove_first(&mut self.hand, c);
+        self.add_land(c, true);
+        if self.land_played {
+            self.extra_land -= 1;
+        }
+        self.land_played = true;
+        lg!(self, "play {} as its land side (tapped)", self.cd(c).name);
+        true
+    }
+
+    /// Wrenn and Seven, once a turn: 0 puts every land from hand onto the battlefield tapped (after the land drop);
+    /// with no land in hand, +1 reveals four (lands to hand, the rest to the graveyard).
+    fn a_wrenn(&mut self) -> bool {
+        if self.wrenn_used || !self.artifacts.iter().any(|p| self.cd(p.card.unwrap()).kind == Kind::Wrenn) {
+            return false;
+        }
+        self.wrenn_used = true;
+        let lands: Vec<C> = self.hand.iter().copied().filter(|&c| self.cd(c).is_land).collect();
+        if !lands.is_empty() {
+            for &c in &lands {
+                remove_first(&mut self.hand, c);
+                self.add_land(c, true);
+            }
+            lg!(self, "Wrenn and Seven 0: {} onto the battlefield tapped", self.names(&lands));
+        } else {
+            let cards = self.mill(4);
+            let (l, rest): (Vec<C>, Vec<C>) = cards.iter().partition(|&&c| self.cd(c).is_land);
+            self.hand.extend_from_slice(&l);
+            self.gy.extend_from_slice(&rest);
+            lg!(self, "Wrenn and Seven +1: {} to hand, {} to the graveyard", self.names(&l), self.names(&rest));
+        }
         true
     }
 

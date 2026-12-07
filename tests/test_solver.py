@@ -888,6 +888,27 @@ def test_thousand_year_elixir_untaps_arbor_elf_for_the_aura_forest():
     g.run({"op": "float_all"})
     assert g.after["pool"]["g"] == 3 + 2 + 2 and g.after["pool"]["c"] == 1
 
+
+def test_bala_ged_land_side_and_wrenn_and_seven():
+    # no land in hand, land drop unused, fewer than 6 lands: Bala Ged Sanctuary (tapped, green)
+    g = state(3, hand=["Bala Ged Recovery // Bala Ged Sanctuary"])
+    g.run({"op": "land_drop"})
+    assert len(g.after["lands"]) == 4 and g.after["lands"][-1]["tapped"]
+    g = state(6, hand=["Bala Ged Recovery // Bala Ged Sanctuary"])
+    assert g.run({"op": "land_drop"})[-1]["value"] is False  # 6 lands: kept as a regrowth
+    # Wrenn 0: the lands left in hand after the land drop go onto the battlefield tapped
+    g = state(3, hand=["Forest", "Forest", "Forest"])
+    g.artifacts = ["Wrenn and Seven"]
+    g.run({"op": "land_drop"}, {"op": "land_drop"})
+    assert len(g.after["lands"]) == 6
+    # Wrenn +1 with no land in hand: lands from the top four to hand, the rest milled
+    g = state(3)
+    g.artifacts = ["Wrenn and Seven"]
+    g.library = ["Forest", "Spore Frog", "Forest", "Regrowth"]
+    g.land_played = True
+    g.run({"op": "land_drop"})
+    assert sum(c[1] == "Forest" for c in g.after["hand"]) == 2 and len(g.after["gy"]) == 2
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_"):
