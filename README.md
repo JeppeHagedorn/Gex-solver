@@ -286,6 +286,10 @@ Card support (oracle text checked on Scryfall):
   Cemetery, Trenchpost, Command Beacon, Eden as colorless lands; **Glacial Chasm** is never played.
 * Ramp from the maybeboard: Fertile Ground, Wolfwillow Haven, Shimmerwilds Growth (land auras), Untamed Wilds,
   Shared Roots, Glimpse the Core, Sakura-Tribe Elder (basic fetches), Roots of Wisdom, Dredger's Insight (mills).
+* **Rofellos's Gift** is a regrowth of enchantments for {G} (Shigeki is one) that needs another green card in hand.
+  It used to be invisible to the combo solver; now it is the cheapest Shigeki regrowth in the loop (Early Harvest
+  goes infinite from 11 Forests, Regrowth from 12). In place of Road of Return or Evolution Charm: planner
+  −0.008 ± 0.003 / −0.009 ± 0.004 turns.
 * Upgrade candidates outside the deck (`outside_candidates.txt`): **Green Sun's Zenith** (tutor `gsz`, X = mana
   value, green creature onto the battlefield, shuffles itself back), **Finale of Devastation** (`finale`; the
   graveyard search and X ≥ 10 not modelled), **Natural Order** (`natural`: sacrifices a green non-combo creature),
