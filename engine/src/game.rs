@@ -2148,7 +2148,81 @@ impl Game {
                 }
             }
         }
+        self.elixir_untap();
         self.floated = true;
+    }
+
+    /// Thousand-Year Elixir's `{1},{T}: Untap target creature`, once per turn after everything is tapped: Arbor Elf
+    /// again (its best Forest: a land aura's Forest nets +1 or more), a levelled Joraga (+1), or a green dork paid
+    /// with colorless (Sol Ring's mana turned green). Only when it nets mana or turns colorless into green.
+    fn elixir_untap(&mut self) {
+        let ei = match (0..self.artifacts.len()).find(|&i| {
+            let a = &self.artifacts[i];
+            !a.tapped && self.cd(a.card.unwrap()).kind == Kind::Elixir
+        }) {
+            Some(i) => i,
+            None => return,
+        };
+        if self.pool_g + self.pool_c < 1 {
+            return;
+        }
+        let k = self.keepers();
+        let hb = self.heartbeats();
+        // (net mana, green gained, creature index)
+        let mut best: Option<(i32, i32, usize)> = None;
+        for i in 0..self.creatures.len() {
+            let p = &self.creatures[i];
+            if !p.tapped || p.card.is_none() {
+                continue;
+            }
+            let cc = self.cd(p.card.unwrap());
+            let gain = match cc.kind {
+                Kind::Dork if !cc.p.colorless => cc.p.mana,
+                Kind::Joraga if p.level >= 1 => 2,
+                Kind::Hierarch if p.renowned => 1,
+                Kind::Arbor => (0..self.lands.len())
+                    .filter(|&j| self.cd(self.lands[j].card.unwrap()).is_forest)
+                    .map(|j| 1 + k + hb + self.lands[j].bonus)
+                    .max()
+                    .unwrap_or(0),
+                _ => 0,
+            };
+            if gain == 0 {
+                continue;
+            }
+            let net = gain - 1;
+            if net <= 0 && self.pool_c < 1 {
+                continue; // pays green to make green: nothing gained
+            }
+            if best.map_or(true, |b| (net, gain) > (b.0, b.1)) {
+                best = Some((net, gain, i));
+            }
+        }
+        let (_, _, i) = match best {
+            Some(b) => b,
+            None => return,
+        };
+        if self.pool_c >= 1 {
+            self.pool_c -= 1;
+        } else {
+            self.pool_g -= 1;
+        }
+        self.artifacts[ei].tapped = true;
+        let c = self.creatures[i].card.unwrap();
+        let cc = self.cd(c);
+        match cc.kind {
+            Kind::Arbor => {
+                let forests: Vec<usize> =
+                    (0..self.lands.len()).filter(|&j| self.cd(self.lands[j].card.unwrap()).is_forest).collect();
+                let j = first_max_by(forests, |j| self.lands[j].bonus).unwrap();
+                self.orb_untaps(1);
+                let (land, bonus) = (self.lands[j].card.unwrap(), self.lands[j].bonus);
+                self.tap_land(land, bonus, None, true);
+            }
+            Kind::Joraga => self.pool_g += 2,
+            _ => self.pool_g += cc.p.mana.max(1),
+        }
+        lg!(self, "Thousand-Year Elixir untaps {}", cc.name);
     }
 
     fn untapped_molts(&self) -> Vec<usize> {

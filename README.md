@@ -261,7 +261,10 @@ mostly keeps hands with an untapper in them. Caveats:
 Card support (oracle text checked on Scryfall):
 
 * **Thousand-Year Elixir** (`elixir`): activation haste for creatures, like Shang-Chi without the mana (Shigeki's
-  spin, Llanowar Druid). Its `{1},{T}` untap is not modelled. **Surrak and Goreclaw** uses the same kind (haste for
+  spin, Llanowar Druid). Its `{1},{T}` untap is used once per turn after everything is tapped (`elixir_untap`):
+  Arbor Elf again on its best Forest (a Wild Growth / Utopia Sprawl Forest nets +1 or more), a levelled Joraga
+  (+1), or a green dork paid with colorless (Sol Ring's mana turned green). Rule −0.0041 ± 0.0005 turns (100k
+  paired, 459 faster / 57 slower), planner −0.003 ± 0.002. **Surrak and Goreclaw** uses the same kind (haste for
   creatures entering after it).
 * **Return of the Mole Man** (`mole_man`): every land entering mills two.
 * **Chord of Calling** (tutor `chord`, X = the creature's mana value, onto the battlefield; convoke not modelled),
@@ -310,8 +313,8 @@ Pilot changes (paired over the same seeds; rule = `--no-mc --no-plan`, planner =
 
 | `decklist_gex.txt` | mean turn |
 |---|---|
-| rule, `-n 10000 --seed 1 --no-mc --no-plan` | 6.416 |
-| rule, same, `--protect` | 9.221 (29% not by turn 12) |
+| rule, `-n 10000 --seed 1 --no-mc --no-plan` | 6.413 |
+| rule, same, `--protect` | 9.208 (29.5% not by turn 12) |
 | planner, `-n 2000 --seed 1 --no-mc` | 5.824 |
 | Monte Carlo, `-n 2000 --seed 11` | 5.526 |
 

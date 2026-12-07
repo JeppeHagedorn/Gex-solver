@@ -20,6 +20,10 @@ fork". In this cloud container cargo *is* on the PATH (the PowerShell note below
   solver's `land_counts`); `Game::luck` (Gemstone Caverns, `gemstone_start` at `Point::Start`, 3 in 4 games;
   consumes one RNG draw only when the Caverns is in the opening hand); tutor modes `gsz`, `finale`, `natural`
   (`sac_fodder(true, false)`). `creature_haste` also looks at enchantments (Concordant Crossroads).
+- Thousand-Year Elixir's untap: `elixir_untap` at the end of `float_all` (Arbor Elf / Joraga / green dork paid
+  with colorless; once per turn, the Elixir taps). Rule −0.0041 ± 0.0005, planner −0.003 ± 0.002.
+- `tools/categories.py`: deck-composition local search over Goldwyn's categories (−1 of A, +1 of B; screen on one
+  seed block, confirm the best 3 on another).
 - `extra_recursion(r, used)`: the other slots of a multi-target regrowth (slots, `land_slots`, `fetch_modes`) after
   `a_regrow_shigeki` / `a_regrowth_value`; `a_big_recursion` casts Pull Through / Confluence for value. Because
   `a_regrow_shigeki` (a `PLAIN_ACTS` id) can now return other cards, `mill_first` gives up when the aura it found
@@ -145,7 +149,7 @@ Rust one was checked game-for-game against it, viewer snapshots included.)
   | `python3 -m shigeki_sim decklist.txt -n 10000 --seed 1 --no-mc --no-plan` (< 1 s) | 6.440 (fork; upstream 6.447) |
   | `python3 -m shigeki_sim decklist.txt -n 10000 --seed 1 --no-mc` (~25 s) | 6.032 (fork; upstream 6.034) |
   | `python3 -m shigeki_sim decklist.txt -n 2000 --seed 11` (Monte Carlo, ~10 s + calibration) | 5.767 (upstream; not re-run in the fork) |
-  | `python3 -m shigeki_sim decklist_gex.txt -n 10000 --seed 1 --no-mc --no-plan` | 6.416 (`--protect`: 9.221) |
+  | `python3 -m shigeki_sim decklist_gex.txt -n 10000 --seed 1 --no-mc --no-plan` | 6.413 (`--protect`: 9.208) |
   | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 1 --no-mc` | 5.824 |
   | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 11` | 5.526 |
 

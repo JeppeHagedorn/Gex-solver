@@ -878,6 +878,16 @@ def test_ancient_tomb_taps_for_two():
     g.run({"op": "float_all"})
     assert g.after["pool"]["c"] == 2 and g.after["pool"]["g"] == 1
 
+
+def test_thousand_year_elixir_untaps_arbor_elf_for_the_aura_forest():
+    # Sol Ring's colorless pays {1}: Arbor Elf again on the Wild Growth Forest, 2 more green
+    g = Pos()
+    g.lands = [{"name": "Forest", "tapped": False, "bonus": 1}, {"name": "Forest", "tapped": False}]
+    g.creatures = [{"name": "Arbor Elf", "sick": False}]
+    g.artifacts = ["Thousand-Year Elixir", "Sol Ring"]
+    g.run({"op": "float_all"})
+    assert g.after["pool"]["g"] == 3 + 2 + 2 and g.after["pool"]["c"] == 1
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_"):
