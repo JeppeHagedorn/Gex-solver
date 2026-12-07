@@ -153,7 +153,16 @@ def main():
     ap.add_argument("--fit")
     ap.add_argument("--deck")
     ap.add_argument("--extra", default="", help="semicolon-separated count vectors to include, e.g. 12,4,10,8,4,6")
+    ap.add_argument("--bounds", default="", help="narrower sampling box, e.g. forest=33:44,ramp1=6:14")
     a = ap.parse_args()
+    global FOREST_BOUNDS
+    for item in filter(None, a.bounds.split(",")):
+        k, v = item.split("=")
+        lo, hi = (int(t) for t in v.split(":"))
+        if k == "forest":
+            FOREST_BOUNDS = (lo, hi)
+        else:
+            BOUNDS[k] = (lo, hi)
     if a.deck:
         x = tuple(int(v) for v in a.deck.split(","))
         x = x[1:] if len(x) == len(CATS) + 1 else x

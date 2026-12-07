@@ -2182,5 +2182,135 @@
    "normal": "https://cards.scryfall.io/normal/front/d/1/d1b93087-e6a0-4ba9-83ba-a0ed2e396dc7.jpg?1783938184",
    "art_crop": "https://cards.scryfall.io/art_crop/front/d/1/d1b93087-e6a0-4ba9-83ba-a0ed2e396dc7.jpg?1783938184"
   }
+ },
+ "Aether Vial": {
+  "name": "Aether Vial",
+  "mana_cost": "{1}",
+  "type_line": "Artifact",
+  "oracle_text": "At the beginning of your upkeep, you may put a charge counter on this artifact.\n{T}: You may put a creature card with mana value equal to the number of charge counters on this artifact from your hand onto the battlefield.",
+  "cmc": 1.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/1/1/11e8d2fd-b132-4807-9410-8edeffa519ed.jpg?1783921794",
+   "normal": "https://cards.scryfall.io/normal/front/1/1/11e8d2fd-b132-4807-9410-8edeffa519ed.jpg?1783921794",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/1/1/11e8d2fd-b132-4807-9410-8edeffa519ed.jpg?1783921794"
+  }
+ },
+ "Dictate of Karametra": {
+  "name": "Dictate of Karametra",
+  "mana_cost": "{3}{G}{G}",
+  "type_line": "Enchantment",
+  "oracle_text": "Flash\nWhenever a player taps a land for mana, that player adds one mana of any type that land produced.",
+  "cmc": 5.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/d/5/d5114607-df8f-4e44-8ef5-b6af89964bbc.jpg?1783939415",
+   "normal": "https://cards.scryfall.io/normal/front/d/5/d5114607-df8f-4e44-8ef5-b6af89964bbc.jpg?1783939415",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/d/5/d5114607-df8f-4e44-8ef5-b6af89964bbc.jpg?1783939415"
+  }
+ },
+ "Drownyard Temple": {
+  "name": "Drownyard Temple",
+  "mana_cost": "",
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{3}: Return this card from your graveyard to the battlefield tapped.",
+  "cmc": 0.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/d/b/dbc8512a-9f6c-40d4-8049-14505e260746.jpg?1783906990",
+   "normal": "https://cards.scryfall.io/normal/front/d/b/dbc8512a-9f6c-40d4-8049-14505e260746.jpg?1783906990",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/d/b/dbc8512a-9f6c-40d4-8049-14505e260746.jpg?1783906990"
+  }
+ },
+ "Grinding Station": {
+  "name": "Grinding Station",
+  "mana_cost": "{2}",
+  "type_line": "Artifact",
+  "oracle_text": "{T}, Sacrifice an artifact: Target player mills three cards.\nWhenever an artifact enters, you may untap this artifact.",
+  "cmc": 2.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/d/f/df1df511-b52c-45cd-9503-ffce4271a802.jpg?1783944380",
+   "normal": "https://cards.scryfall.io/normal/front/d/f/df1df511-b52c-45cd-9503-ffce4271a802.jpg?1783944380",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/d/f/df1df511-b52c-45cd-9503-ffce4271a802.jpg?1783944380"
+  }
+ },
+ "Haywire Mite": {
+  "name": "Haywire Mite",
+  "mana_cost": "{1}",
+  "type_line": "Artifact Creature \u2014 Insect",
+  "oracle_text": "When this creature dies, you gain 2 life.\n{G}, Sacrifice this creature: Exile target noncreature artifact or noncreature enchantment.",
+  "cmc": 1.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/6/f/6f813bc3-6d81-4555-8e4b-6ecd9a6757b7.jpg?1783903739",
+   "normal": "https://cards.scryfall.io/normal/front/6/f/6f813bc3-6d81-4555-8e4b-6ecd9a6757b7.jpg?1783903739",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/6/f/6f813bc3-6d81-4555-8e4b-6ecd9a6757b7.jpg?1783903739"
+  }
+ },
+ "Myriad Landscape": {
+  "name": "Myriad Landscape",
+  "mana_cost": "",
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Search your library for up to two basic land cards that share a land type, put them onto the battlefield tapped, then shuffle.",
+  "cmc": 0.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/a/0/a0e2098f-1d94-491a-a7e9-a45a9f69e3a8.jpg?1783906009",
+   "normal": "https://cards.scryfall.io/normal/front/a/0/a0e2098f-1d94-491a-a7e9-a45a9f69e3a8.jpg?1783906009",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/a/0/a0e2098f-1d94-491a-a7e9-a45a9f69e3a8.jpg?1783906009"
+  }
+ },
+ "Nevinyrral's Disk": {
+  "name": "Nevinyrral's Disk",
+  "mana_cost": "{4}",
+  "type_line": "Artifact",
+  "oracle_text": "This artifact enters tapped.\n{1}, {T}: Destroy all artifacts, creatures, and enchantments.",
+  "cmc": 4.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/3/6/36fb6ee3-bd54-4e5b-b055-c2c42515c162.jpg?1783915401",
+   "normal": "https://cards.scryfall.io/normal/front/3/6/36fb6ee3-bd54-4e5b-b055-c2c42515c162.jpg?1783915401",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/3/6/36fb6ee3-bd54-4e5b-b055-c2c42515c162.jpg?1783915401"
+  }
+ },
+ "Pia, Aether Ascetic": {
+  "name": "Pia, Aether Ascetic",
+  "mana_cost": "{2}{G}",
+  "type_line": "Legendary Creature \u2014 Human Druid",
+  "oracle_text": "When Pia enters, you may discard a card. If you do, search your library for an enchantment card, reveal it, put it into your hand, then shuffle.",
+  "cmc": 3.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/f/f/ff0bc30f-9d20-458e-808f-bdc2825905a5.jpg?1789387120",
+   "normal": "https://cards.scryfall.io/normal/front/f/f/ff0bc30f-9d20-458e-808f-bdc2825905a5.jpg?1789387120",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/f/f/ff0bc30f-9d20-458e-808f-bdc2825905a5.jpg?1789387120"
+  }
+ },
+ "Swiftfoot Boots": {
+  "name": "Swiftfoot Boots",
+  "mana_cost": "{2}",
+  "type_line": "Artifact \u2014 Equipment",
+  "oracle_text": "Equipped creature has hexproof and haste. (It can't be the target of spells or abilities your opponents control. It can attack and {T} no matter when it came under your control.)\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+  "cmc": 2.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/3/b/3b69b12e-ef29-455c-8939-eacf44c6c3f6.jpg?1793021194",
+   "normal": "https://cards.scryfall.io/normal/front/3/b/3b69b12e-ef29-455c-8939-eacf44c6c3f6.jpg?1793021194",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/3/b/3b69b12e-ef29-455c-8939-eacf44c6c3f6.jpg?1793021194"
+  }
+ },
+ "Sylvan Safekeeper": {
+  "name": "Sylvan Safekeeper",
+  "mana_cost": "{G}",
+  "type_line": "Creature \u2014 Human Wizard",
+  "oracle_text": "Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+  "cmc": 1.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/8/3/83036e21-21ea-4324-aa07-11757f80c417.jpg?1783911211",
+   "normal": "https://cards.scryfall.io/normal/front/8/3/83036e21-21ea-4324-aa07-11757f80c417.jpg?1783911211",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/8/3/83036e21-21ea-4324-aa07-11757f80c417.jpg?1783911211"
+  }
  }
 }

@@ -117,6 +117,11 @@ KINDS: dict[str, tuple[str, dict]] = {
     "Bala Ged Recovery // Bala Ged Sanctuary": ("regrowth", {"target": "any", "mdfc_land": True}),
     # 0: lands from hand onto the battlefield tapped; +1: top four, lands to hand, the rest milled (game.rs a_wrenn)
     "Wrenn and Seven": ("wrenn", {}),
+    "Dictate of Karametra": ("heartbeat", {}),  # same trigger as Heartbeat of Spring (flash not used)
+    "Swiftfoot Boots": ("haste_equip", {"equip": 1}),
+    # colorless lands (Myriad Landscape's enters-tapped and its two-basic fetch are not modelled)
+    "Myriad Landscape": ("land", {}),
+    "Drownyard Temple": ("land", {}),
     # the commander-to-hand mode / entwine is not modelled
     "Road of Return": ("regrowth", {"target": "permanent"}),
     "Nature's Spiral": ("regrowth", {"target": "permanent"}),
@@ -185,7 +190,9 @@ KINDS: dict[str, tuple[str, dict]] = {
 }
 
 # Known cards that do nothing in a goldfish game (no notice printed for these)
-KNOWN_BLANK = {"Beast Within", "Lignify", "Lizard, Connors's Curse", "Trickster's Elk",
+KNOWN_BLANK = {"Aether Vial", "Grinding Station", "Haywire Mite", "Insidious Fungus", "Nevinyrral's Disk",
+               "Oblivion Stone", "Sylvan Safekeeper", "Pia, Aether Ascetic", "Primal Command", "Sylvan Scrying",
+               "Beast Within", "Lignify", "Lizard, Connors's Curse", "Trickster's Elk",
                "Oblivion Stone", "Wear Down", "Autumn's Veil", "Fog", "Seedtime",
                # gex list: interaction / protection, nothing to do in a goldfish
                "All Is Dust", "Elephant Grass",
