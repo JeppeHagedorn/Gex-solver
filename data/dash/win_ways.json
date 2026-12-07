@@ -3,323 +3,323 @@
   {
    "dimension": "Shigeki channelled to the command zone",
    "value": "No",
-   "games": 39504,
-   "share": 0.9876,
-   "mean_turn": 5.625506277845282
+   "games": 39559,
+   "share": 0.988975,
+   "mean_turn": 5.652797087894032
   },
   {
    "dimension": "Haste equipment used",
    "value": "None needed",
-   "games": 34923,
-   "share": 0.873075,
-   "mean_turn": 5.633164390229934
+   "games": 34917,
+   "share": 0.872925,
+   "mean_turn": 5.660451928859867
   },
   {
    "dimension": "Loop type",
    "value": "Frankenstein (regrowths re-buy untappers)",
-   "games": 30701,
-   "share": 0.767525,
-   "mean_turn": 5.652747467509202
+   "games": 31109,
+   "share": 0.777725,
+   "mean_turn": 5.6890931884663605
   },
   {
    "dimension": "Untapper",
    "value": "Llanowar Druid",
-   "games": 24394,
-   "share": 0.60985,
-   "mean_turn": 5.598958760350906
+   "games": 24256,
+   "share": 0.6064,
+   "mean_turn": 5.624175461741425
   },
   {
    "dimension": "A tutor found a piece this turn",
    "value": "No",
-   "games": 21436,
-   "share": 0.5359,
-   "mean_turn": 5.679137898861728
+   "games": 21065,
+   "share": 0.526625,
+   "mean_turn": 5.7115119867078095
   },
   {
    "dimension": "Line",
    "value": "Llanowar Druid (frankenstein)",
-   "games": 19163,
-   "share": 0.479075,
-   "mean_turn": 5.621771121431926
+   "games": 19262,
+   "share": 0.48155,
+   "mean_turn": 5.655902813830339
   },
   {
    "dimension": "A tutor found a piece this turn",
    "value": "Yes",
-   "games": 18550,
-   "share": 0.46375,
-   "mean_turn": 5.5762264150943395
+   "games": 18926,
+   "share": 0.47315,
+   "mean_turn": 5.597537778717109
   },
   {
    "dimension": "Keeper of Progenitus",
    "value": "Already on the battlefield",
-   "games": 17366,
-   "share": 0.43415,
-   "mean_turn": 5.560347806057814
+   "games": 17488,
+   "share": 0.4372,
+   "mean_turn": 5.573650503202196
   },
   {
    "dimension": "Extra regrowths in the loop",
    "value": "1",
-   "games": 13923,
-   "share": 0.348075,
-   "mean_turn": 5.54866048983696
-  },
-  {
-   "dimension": "Extra regrowths in the loop",
-   "value": "0",
-   "games": 12428,
-   "share": 0.3107,
-   "mean_turn": 5.575716124879305
+   "games": 13807,
+   "share": 0.345175,
+   "mean_turn": 5.582965162598682
   },
   {
    "dimension": "Keeper of Progenitus",
    "value": "Not used",
-   "games": 12194,
-   "share": 0.30485,
-   "mean_turn": 5.746596686895194
+   "games": 11904,
+   "share": 0.2976,
+   "mean_turn": 5.786038306451613
+  },
+  {
+   "dimension": "Extra regrowths in the loop",
+   "value": "0",
+   "games": 11861,
+   "share": 0.296525,
+   "mean_turn": 5.5666469943512356
   },
   {
    "dimension": "Keeper of Progenitus",
    "value": "Cast or tutored in the combo turn",
-   "games": 10426,
-   "share": 0.26065,
-   "mean_turn": 5.61500095914061
+   "games": 10599,
+   "share": 0.264975,
+   "mean_turn": 5.6517595999622605
   },
   {
    "dimension": "Loop type",
    "value": "Single loop",
-   "games": 9285,
-   "share": 0.232125,
-   "mean_turn": 5.560796984383414
+   "games": 8882,
+   "share": 0.22205,
+   "mean_turn": 5.547174059896419
   },
   {
    "dimension": "Extra regrowths in the loop",
    "value": "2",
-   "games": 8043,
-   "share": 0.201075,
-   "mean_turn": 5.648265572547557
-  },
-  {
-   "dimension": "Card that regrows Shigeki",
-   "value": "Peerless Recycling",
-   "games": 7803,
-   "share": 0.195075,
-   "mean_turn": 5.622965526079713
+   "games": 8452,
+   "share": 0.2113,
+   "mean_turn": 5.675579744439186
   },
   {
    "dimension": "Card that regrows Shigeki",
    "value": "Call Damage Control",
-   "games": 7551,
-   "share": 0.188775,
-   "mean_turn": 5.621109786783207
+   "games": 7829,
+   "share": 0.195725,
+   "mean_turn": 5.65321241537872
+  },
+  {
+   "dimension": "Card that regrows Shigeki",
+   "value": "Peerless Recycling",
+   "games": 7809,
+   "share": 0.195225,
+   "mean_turn": 5.6748623383275705
   },
   {
    "dimension": "Card that regrows Shigeki",
    "value": "Rofellos's Gift",
-   "games": 6569,
-   "share": 0.164225,
-   "mean_turn": 5.730400365352413
+   "games": 6687,
+   "share": 0.167175,
+   "mean_turn": 5.736653207716465
   },
   {
    "dimension": "Extra regrowths in the loop",
    "value": "3+",
-   "games": 5592,
-   "share": 0.1398,
-   "mean_turn": 5.936874105865522
+   "games": 5871,
+   "share": 0.146775,
+   "mean_turn": 5.990802248339294
   },
   {
    "dimension": "Line",
    "value": "Llanowar Druid",
-   "games": 5231,
-   "share": 0.130775,
-   "mean_turn": 5.5153890269546935
+   "games": 4994,
+   "share": 0.12485,
+   "mean_turn": 5.501802162595114
   },
   {
    "dimension": "Untapper",
    "value": "Early Harvest",
-   "games": 4520,
-   "share": 0.113,
-   "mean_turn": 5.57787610619469
+   "games": 4624,
+   "share": 0.1156,
+   "mean_turn": 5.595155709342561
   },
   {
    "dimension": "Untapper",
    "value": "Rude Awakening",
-   "games": 3337,
-   "share": 0.083425,
-   "mean_turn": 5.799220857057237
-  },
-  {
-   "dimension": "Card that regrows Shigeki",
-   "value": "True Ancestry",
-   "games": 3226,
-   "share": 0.08065,
-   "mean_turn": 5.637321760694358
-  },
-  {
-   "dimension": "Card that regrows Shigeki",
-   "value": "Evolution Charm",
-   "games": 3150,
-   "share": 0.07875,
-   "mean_turn": 5.6558730158730155
+   "games": 3233,
+   "share": 0.080825,
+   "mean_turn": 5.8379214351995055
   },
   {
    "dimension": "Line",
    "value": "Early Harvest+Llanowar Druid (frankenstein)",
-   "games": 3088,
-   "share": 0.0772,
-   "mean_turn": 5.620790155440415
+   "games": 3187,
+   "share": 0.079675,
+   "mean_turn": 5.629432067775337
   },
   {
    "dimension": "Untapper",
    "value": "Early Harvest+Llanowar Druid",
-   "games": 3088,
-   "share": 0.0772,
-   "mean_turn": 5.620790155440415
+   "games": 3187,
+   "share": 0.079675,
+   "mean_turn": 5.629432067775337
+  },
+  {
+   "dimension": "Card that regrows Shigeki",
+   "value": "True Ancestry",
+   "games": 3132,
+   "share": 0.0783,
+   "mean_turn": 5.650063856960409
+  },
+  {
+   "dimension": "Card that regrows Shigeki",
+   "value": "Evolution Charm",
+   "games": 3031,
+   "share": 0.075775,
+   "mean_turn": 5.697129660178159
   },
   {
    "dimension": "Line",
    "value": "Llanowar Druid+Rude Awakening (frankenstein)",
-   "games": 2875,
-   "share": 0.071875,
-   "mean_turn": 5.695304347826087
+   "games": 2876,
+   "share": 0.0719,
+   "mean_turn": 5.749304589707927
   },
   {
    "dimension": "Untapper",
    "value": "Llanowar Druid+Rude Awakening",
-   "games": 2875,
-   "share": 0.071875,
-   "mean_turn": 5.695304347826087
+   "games": 2876,
+   "share": 0.0719,
+   "mean_turn": 5.749304589707927
   },
   {
    "dimension": "Card that regrows Shigeki",
    "value": "Say Its Name",
-   "games": 2722,
-   "share": 0.06805,
-   "mean_turn": 5.582659808963997
+   "games": 2668,
+   "share": 0.0667,
+   "mean_turn": 5.603073463268366
   },
   {
    "dimension": "Card that regrows Shigeki",
    "value": "Grapple with the Past",
-   "games": 2612,
-   "share": 0.0653,
-   "mean_turn": 5.570444104134762
+   "games": 2645,
+   "share": 0.066125,
+   "mean_turn": 5.636294896030246
   },
   {
    "dimension": "Line",
    "value": "Early Harvest",
-   "games": 2366,
-   "share": 0.05915,
-   "mean_turn": 5.530853761622993
+   "games": 2355,
+   "share": 0.058875,
+   "mean_turn": 5.506581740976645
   },
   {
    "dimension": "Card that regrows Shigeki",
    "value": "Revive",
-   "games": 2351,
-   "share": 0.058775,
-   "mean_turn": 5.588260314759677
-  },
-  {
-   "dimension": "Card that regrows Shigeki",
-   "value": "Regrowth",
-   "games": 2228,
-   "share": 0.0557,
-   "mean_turn": 5.600987432675045
-  },
-  {
-   "dimension": "Haste equipment used",
-   "value": "Lightning Greaves",
-   "games": 2177,
-   "share": 0.054425,
-   "mean_turn": 5.520900321543408
+   "games": 2300,
+   "share": 0.0575,
+   "mean_turn": 5.596521739130435
   },
   {
    "dimension": "Line",
    "value": "Early Harvest (frankenstein)",
-   "games": 2154,
-   "share": 0.05385,
-   "mean_turn": 5.629526462395543
+   "games": 2269,
+   "share": 0.056725,
+   "mean_turn": 5.687086822388718
   },
   {
    "dimension": "Card that regrows Shigeki",
-   "value": "Bala Ged Recovery // Bala Ged Sanctuary",
-   "games": 1774,
-   "share": 0.04435,
-   "mean_turn": 5.551296505073281
+   "value": "Regrowth",
+   "games": 2223,
+   "share": 0.055575,
+   "mean_turn": 5.566801619433198
   },
   {
-   "dimension": "Line",
-   "value": "Rude Awakening",
-   "games": 1688,
-   "share": 0.0422,
-   "mean_turn": 5.743483412322274
+   "dimension": "Haste equipment used",
+   "value": "Lightning Greaves",
+   "games": 2204,
+   "share": 0.0551,
+   "mean_turn": 5.5653357531760435
   },
   {
    "dimension": "Line",
    "value": "Rude Awakening (frankenstein)",
-   "games": 1649,
-   "share": 0.041225,
-   "mean_turn": 5.856276531231049
+   "games": 1700,
+   "share": 0.0425,
+   "mean_turn": 5.910588235294117
   },
   {
-   "dimension": "Haste equipment used",
-   "value": "Lavaspur Boots",
-   "games": 1469,
-   "share": 0.036725,
-   "mean_turn": 5.68141592920354
+   "dimension": "Card that regrows Shigeki",
+   "value": "Bala Ged Recovery // Bala Ged Sanctuary",
+   "games": 1667,
+   "share": 0.041675,
+   "mean_turn": 5.548290341931613
+  },
+  {
+   "dimension": "Line",
+   "value": "Rude Awakening",
+   "games": 1533,
+   "share": 0.038325,
+   "mean_turn": 5.7573385518591
   },
   {
    "dimension": "Haste equipment used",
    "value": "Skateboard",
-   "games": 1417,
-   "share": 0.035425,
-   "mean_turn": 5.705716302046577
+   "games": 1441,
+   "share": 0.036025,
+   "mean_turn": 5.705065926439972
+  },
+  {
+   "dimension": "Haste equipment used",
+   "value": "Lavaspur Boots",
+   "games": 1429,
+   "share": 0.035725,
+   "mean_turn": 5.681595521343597
   },
   {
    "dimension": "Line",
    "value": "Early Harvest+Rude Awakening (frankenstein)",
-   "games": 1263,
-   "share": 0.031575,
-   "mean_turn": 5.723673792557403
+   "games": 1305,
+   "share": 0.032625,
+   "mean_turn": 5.768582375478927
   },
   {
    "dimension": "Untapper",
    "value": "Early Harvest+Rude Awakening",
-   "games": 1263,
-   "share": 0.031575,
-   "mean_turn": 5.723673792557403
+   "games": 1305,
+   "share": 0.032625,
+   "mean_turn": 5.768582375478927
   },
   {
    "dimension": "Line",
    "value": "Early Harvest+Llanowar Druid+Rude Awakening (frankenstein)",
-   "games": 509,
-   "share": 0.012725,
-   "mean_turn": 6.035363457760314
+   "games": 510,
+   "share": 0.01275,
+   "mean_turn": 6.043137254901961
   },
   {
    "dimension": "Untapper",
    "value": "Early Harvest+Llanowar Druid+Rude Awakening",
-   "games": 509,
-   "share": 0.012725,
-   "mean_turn": 6.035363457760314
+   "games": 510,
+   "share": 0.01275,
+   "mean_turn": 6.043137254901961
   },
   {
    "dimension": "Shigeki channelled to the command zone",
    "value": "Yes",
-   "games": 482,
-   "share": 0.01205,
-   "mean_turn": 6.114107883817427
+   "games": 432,
+   "share": 0.0108,
+   "mean_turn": 6.094907407407407
   },
   {
    "dimension": "Line",
    "value": "Not infinite by turn 12",
-   "games": 14,
-   "share": 0.00035,
+   "games": 9,
+   "share": 0.000225,
    "mean_turn": 13.0
   }
  ],
  "meta": [
   {
    "label": "dash_data.py",
-   "value": "\"\"\"Build the deck-stats dashboard's data files (data/dash/*.json, each {rows, meta}) from the simulator.\n\n    python3 tools/dash_data.py decklist_gex_v3.txt\n\nInputs: data/hand_stats_v3.json (tools/hand_stats.py), data/doe_curves_plan.json (tools/doe_curves.py), and\nRofellos's Gift swaps run here (rule pilot 60k and planner 12k, paired seeds).\"\"\"\nfrom __future__ import annotations\n\nimport json\nimport math\nimport sys\nfrom pathlib import Path\n\nROOT = Path(__file__).resolve().parent.parent\nsys.path.insert(0, str(ROOT))\nsys.path.insert(0, str(ROOT / \"tools\"))\nfrom shigeki_sim import engine  # noqa: E402\nfrom shigeki_sim.cards import load_decklist, make_card  # noqa: E402\nfrom shigeki_sim.opts import Opts  # noqa: E402\n\nOUT = ROOT / \"data\" / \"dash\"\nHAND = \"hand_stats_v4.json\"\nCODE = {p: (ROOT / \"tools\" / p).read_text() for p in (\"hand_stats.py\", \"doe_curves.py\", \"dash_data.py\")}\n\n\ndef write(name, rows, inputs):\n    OUT.mkdir(parents=True, exist_ok=True)\n    meta = [{\"label\": f, \"value\": CODE[f], \"type\": \"code\", \"lang\": \"python\"} for f in (\"dash_data.py\",) + inputs]\n    (OUT / f\"{name}.json\").write_text(json.dumps({\"rows\": rows, \"meta\": meta}, indent=1))\n\n\ndef paired(a, b):\n    d = [x - y for x, y in zip(a, b)]\n    n = len(d)\n    m = sum(d) / n\n    sd = math.sqrt(sum((x - m) ** 2 for x in d) / (n - 1))\n    return m, 1.96 * sd / math.sqrt(n)\n\n\ndef hand(decklist):\n    h = json.loads((ROOT / \"data\" / HAND).read_text())\n    n = h[\"games\"]\n    cum = 0\n    rows = []\n    for t, c in h[\"turns\"]:\n        cum += c\n        rows.append({\"turn\": t, \"games\": c, \"share\": c / n, \"cumulative\": cum / n})\n    write(\"kill_turns\", rows, (\"hand_stats.py\",))\n    write(\"summary\", [{\"games\": n, \"pilot\": h[\"pilot\"], \"mean_turn\": h[\"mean\"], \"ci\": h[\"ci\"],\n                       \"by_turn_4\": sum(c for t, c in h[\"turns\"] if t <= 4) / n,\n                       \"by_turn_5\": sum(c for t, c in h[\"turns\"] if t <= 5) / n,\n                       \"keep_7\": dict(h[\"mulligans\"]).get(0, 0) / n}], (\"hand_stats.py\",))\n    write(\"mulligans\", [{\"mulligans\": k, \"games\": c, \"share\": c / n} for k, c in h[\"mulligans\"]], (\"hand_stats.py\",))\n    write(\"combo_lines\", [{\"line\": k, \"games\": c, \"share\": c / n} for k, c in h[\"lines\"]], (\"hand_stats.py\",))\n    for key in (\"first7_lands\", \"kept_lands\"):\n        write(key, [{\"lands\": r[\"k\"], \"games\": r[\"n\"], \"share\": r[\"share\"], \"mean_turn\": r[\"mean\"],\n                     \"ci\": r[\"ci\"] or 0, \"mulligan_rate\": r[\"mull\"], \"by_turn_5\": r[\"le5\"]}\n                    for r in h[key] if r[\"n\"] >= 100], (\"hand_stats.py\",))\n    mu = sum(t * c for t, c in h[\"turns\"]) / n\n    sd = math.sqrt(sum(c * (t - mu) ** 2 for t, c in h[\"turns\"]) / (n - 1))\n    rows = []\n    for c in h[\"cards\"]:\n        if \"first7\" not in c or \"kept\" not in c:\n            continue\n        rows.append({\"card\": c[\"name\"], \"kind\": c[\"kind\"], \"copies\": c[\"copies\"],\n                     \"first7_share\": c[\"first7\"][\"share\"], \"first7_delta\": c[\"first7\"][\"delta\"],\n                     \"first7_ci\": c[\"first7\"][\"ci\"], \"kept_share\": c[\"kept\"][\"share\"],\n                     \"kept_mean_turn\": c[\"kept\"][\"mean_with\"],\n                     \"kept_mean_ci\": 1.96 * sd / math.sqrt(c[\"kept\"][\"n\"]),  # the deck's sd as the spread\n                     \"kept_delta\": c[\"kept\"][\"delta\"],\n                     \"kept_ci\": c[\"kept\"][\"ci\"]})\n    write(\"cards\", rows, (\"hand_stats.py\",))\n    write(\"win_ways\", h[\"win_ways\"], (\"hand_stats.py\",))\n\n\ndef curves():\n    data = json.loads((ROOT / \"data\" / \"doe_curves_plan.json\").read_text())\n    cats = [\"ramp1\", \"big_ramp\", \"regrowth\", \"tutor\", \"haste\", \"mill\"]\n    label = {\"ramp1\": \"1-mana ramp (with Halfling)\", \"big_ramp\": \"Bigger ramp\", \"regrowth\": \"Regrowth\",\n             \"tutor\": \"Tutors\", \"haste\": \"Haste\", \"mill\": \"Self-mill\"}\n    centre = (8, 3, 10, 9, 5, 1)\n    base = data[\",\".join(map(str, centre))]\n    rows = []\n    for key, ts in data.items():\n        x = tuple(int(v) for v in key.split(\",\"))\n        diff = [i for i in range(6) if x[i] != centre[i]]\n        for i in (diff or range(6)):\n            if len(diff) > 1:\n                continue\n            m, ci = paired(ts, base)\n            count = x[i] + (1 if cats[i] == \"ramp1\" else 0)\n            rows.append({\"category\": label[cats[i]], \"count\": count, \"delta\": m, \"ci\": ci,\n                         \"forests\": 78 - sum(x), \"centre\": not diff})\n    rows.sort(key=lambda r: (r[\"category\"], r[\"count\"]))\n    write(\"composition_curves\", rows, (\"doe_curves.py\",))\n\n\ndef flex(decklist):\n    \"\"\"The flex slot (Reap) in pods without black permanents, and Reap with 1 or 2 of them, paired seeds.\"\"\"\n    deck, cmd = load_decklist(str(ROOT / decklist), quiet=True)\n    rows = []\n    for pilot, n in ((\"rule\", 60000), (\"plan\", 12000)):\n        seeds = [29 * 1_000_003 + i for i in range(n)]\n\n        def run(d, black=0):\n            o = Opts(mc=False, plan=pilot == \"plan\", black_permanents=black)\n            r = engine.run({\"task\": \"sim\", \"deck\": [engine.card_json(c, o) for c in d],\n                            \"commander\": engine.card_json(cmd, o), \"opts\": engine.opts_json(o), \"seeds\": seeds,\n                            \"jobs\": 0})\n            return [g[0] if g[0] is not None else o.max_turns + 1 for g in r[\"games\"]]\n        base = run(deck)\n        i = next(k for k, c in enumerate(deck) if c.name == \"Reap\")\n        rows.append({\"option\": \"Reap, no black permanents\", \"pilot\": pilot, \"games\": n, \"delta\": 0.0, \"ci\": 0.0,\n                     \"mean_turn\": sum(base) / n})\n        for label, card, black in ((\"Reap, 1 black permanent\", \"Reap\", 1), (\"Reap, 2 black permanents\", \"Reap\", 2),\n                                   (\"Road of Return\", \"Road of Return\", 0), (\"Survivors' Bond\", \"Survivors' Bond\", 0),\n                                   (\"Wildwood Rebirth\", \"Wildwood Rebirth\", 0)):\n            d = list(deck)\n            d[i] = make_card(card, d[i].uid)\n            t = run(d, black)\n            m, ci = paired(t, base)\n            rows.append({\"option\": label, \"pilot\": pilot, \"games\": n, \"delta\": m, \"ci\": ci, \"mean_turn\": sum(t) / n})\n            print(pilot, label, f\"{m:+.4f} \u00b1 {ci:.4f}\", flush=True)\n    write(\"flex_slot\", rows, ())\n\n\nCATEGORIES = [\n    # category, Goldwyn's range, the planner curves' flat range (None: not measured), cards\n    (\"Lands\", \"~42 (39 is hard)\", (42, 42), None, [\"Forest\"] * 37 + [\"Strip Mine\", \"Ominous Cemetery\", \"Trenchpost\"]),\n    (\"1-mana ramp\", \"10-15\", (10, 15), (9, 13), [\"Birds of Paradise\", \"Boreal Druid\", \"Delighted Halfling\", \"Elvish Mystic\",\n     \"Fyndhorn Elves\", \"Llanowar Elves\", \"Arbor Elf\", \"Joraga Treespeaker\", \"Rift Sower\", \"Utopia Sprawl\", \"Wild Growth\",\n     \"Sol Ring\"]),\n    (\"Bigger ramp\", \"5-7\", (5, 7), (2, 5), [\"Far Wanderings\", \"Overgrowth\", \"Emerald Medallion\"]),\n    (\"Mana doublers\", \"1-2\", (1, 2), None, [\"Keeper of Progenitus\"]),\n    (\"Combo untappers\", \"3\", (3, 3), None, [\"Early Harvest\", \"Rude Awakening\", \"Llanowar Druid\"]),\n    (\"Regrowth effects\", \"9-11\", (9, 11), (9, 13), [\"Bala Ged Recovery // Bala Ged Sanctuary\", \"Call Damage Control\",\n     \"Evolution Charm\", \"Grapple with the Past\", \"Peerless Recycling\", \"Regrowth\", \"Revive\", \"Rofellos's Gift\",\n     \"Say Its Name\", \"True Ancestry\", \"Reap\"]),\n    (\"Tutors\", \"4-10\", (4, 10), (9, 11), [\"Analyze the Pollen\", \"Archdruid's Charm\", \"Celestial Reunion\", \"Chord of Calling\",\n     \"Shared Summons\", \"Summoner's Pact\", \"Time of Need\", \"Traverse the Ulvenwald\", \"Uncage the Menagerie\", \"Worldly Tutor\"]),\n    (\"Haste enablers\", \"5 (3 with Shang-Chi)\", (3, 5), (4, 6), [\"Shang-Chi, Master of Kung Fu\", \"Lightning Greaves\",\n     \"Lavaspur Boots\", \"Skateboard\", \"Thousand-Year Elixir\"]),\n    (\"Self-mill\", \"12+\", (12, 12), (0, 2), [\"Malevolent Rumble\", \"Shriekhorn\"]),\n    (\"Interaction\", \"3+ each kind (9+)\", (9, 9), None, [\"Beast Within\", \"All Is Dust\", \"Wear Down\", \"Lizard, Connors's Curse\",\n     \"Scavenging Ooze\", \"Voracious Varmint\"]),\n    (\"Fogs and defence\", \"0-2 fogs\", (0, 2), None, [\"Spore Frog\", \"Elephant Grass\", \"Glacial Chasm\", \"Crop Rotation\"]),\n    (\"Protection\", \"\", None, None, [\"Dosan the Falling Leaf\", \"Veil of Summer\"]),\n]\n\n\ndef categories(decklist):\n    deck, cmd = load_decklist(str(ROOT / decklist), quiet=True)\n    names = sorted(c.name for c in deck)\n    listed = sorted(n for *_, cards in CATEGORIES for n in cards)\n    assert names == listed, (set(names) ^ set(listed))\n    rows = []\n    for cat, gold, grange, srange, cards in CATEGORIES:\n        rows.append({\"category\": cat, \"count\": len(cards), \"goldwyn\": gold,\n                     \"goldwyn_low\": grange[0] if grange else None, \"goldwyn_high\": grange[1] if grange else None,\n                     \"sim_low\": srange[0] if srange else None, \"sim_high\": srange[1] if srange else None,\n                     \"cards\": \", \".join(sorted(set(cards), key=cards.index)) if cat != \"Lands\" else\n                     \"37 Forest, Strip Mine, Ominous Cemetery, Trenchpost (+ Bala Ged, Traverse, Analyze: 43)\"})\n    write(\"categories\", rows, ())\n\n\ndef gift(decklist):\n    deck, cmd = load_decklist(str(ROOT / decklist), quiet=True)\n    regrowths = [c.name for c in deck if c.kind == \"regrowth\"] + [\"Forest\"]\n    rows = []\n    for pilot, n in ((\"rule\", 60000), (\"plan\", 12000)):\n        o = Opts(mc=False, plan=pilot == \"plan\")\n        seeds = [13 * 1_000_003 + i for i in range(n)]\n\n        def run(d):\n            r = engine.run({\"task\": \"sim\", \"deck\": [engine.card_json(c, o) for c in d],\n                            \"commander\": engine.card_json(cmd, o), \"opts\": engine.opts_json(o), \"seeds\": seeds,\n                            \"jobs\": 0})\n            return [g[0] if g[0] is not None else o.max_turns + 1 for g in r[\"games\"]]\n        base = run(deck)\n        names = regrowths if pilot == \"rule\" else [\"Road of Return\", \"Evolution Charm\", \"True Ancestry\"]\n        for name in names:\n            i = next(k for k, c in enumerate(deck) if c.name == name)\n            d = list(deck)\n            d[i] = make_card(\"Rofellos's Gift\", d[i].uid)\n            m, ci = paired(run(d), base)  # + = slower with the Gift\n            rows.append({\"replaced\": name, \"pilot\": \"rule\" if pilot == \"rule\" else \"planner\", \"games\": n,\n                         \"delta\": m, \"ci\": ci})\n            print(pilot, name, f\"{m:+.4f} \u00b1 {ci:.4f}\", flush=True)\n    write(\"rofellos_gift\", rows, ())\n\n\ndef lists():\n    \"\"\"Monte Carlo pilot, 4000 games each, seed 21 (same seeds for every list), as printed by\n    `python3 -m shigeki_sim <lists...> -n 4000 --seed 21` and saved in data/runs/.\"\"\"\n    import re\n    names = {\"decklist_gex.txt\": None, \"decklist_gex_v2.txt\": \"v2 (6-card change)\",\n             \"decklist_gex_optimized.txt\": \"Optimized (search)\", \"decklist_other.txt\": \"Third player's list\",\n             \"v_molt_skate.txt\": \"v3 (Skateboard over Molt Tender)\",\n             \"v_both.txt\": \"v3 \u2212 Rift Sower + Forest\", \"v4_road.txt\": \"v4, Road of Return in the Reap slot\"}\n    rows = []\n    for f, first in ((\"mc_lists_seed21.txt\", \"Previous list\"), (\"mc_v3_seed21.txt\", \"List before v3\"),\n                     (\"mc_v4_seed21.txt\", \"v4 (main list)\")):\n        text = (ROOT / \"data\" / \"runs\" / f).read_text()\n        for m in re.finditer(r\"=== (\\S+)\\s+\\((\\d+) games\\)\\nmean turn to infinite: ([\\d.]+) \u00b1 ([\\d.]+)\", text):\n            base = m.group(1).split(\"/\")[-1]\n            rows.append({\"list\": names.get(base) or first, \"games\": int(m.group(2)),\n                         \"mean_turn\": float(m.group(3)), \"ci\": float(m.group(4)), \"run\": f})\n    write(\"lists\", rows, ())\n\n\nif __name__ == \"__main__\":\n    deck = sys.argv[1] if len(sys.argv) > 1 else \"decklist_gex_v3.txt\"\n    lists()\n    curves()\n    categories(deck)\n    hand(deck)\n    flex(deck)\n",
+   "value": "\"\"\"Build the deck-stats dashboard's data files (data/dash/*.json, each {rows, meta}) from the simulator.\n\n    python3 tools/dash_data.py decklist_gex_v3.txt\n\nInputs: data/hand_stats_v3.json (tools/hand_stats.py), data/doe_curves_plan.json (tools/doe_curves.py), and\nRofellos's Gift swaps run here (rule pilot 60k and planner 12k, paired seeds).\"\"\"\nfrom __future__ import annotations\n\nimport json\nimport math\nimport sys\nfrom pathlib import Path\n\nROOT = Path(__file__).resolve().parent.parent\nsys.path.insert(0, str(ROOT))\nsys.path.insert(0, str(ROOT / \"tools\"))\nfrom shigeki_sim import engine  # noqa: E402\nfrom shigeki_sim.cards import load_decklist, make_card  # noqa: E402\nfrom shigeki_sim.opts import Opts  # noqa: E402\n\nOUT = ROOT / \"data\" / \"dash\"\nHAND = \"hand_stats_v5.json\"\nCODE = {p: (ROOT / \"tools\" / p).read_text() for p in (\"hand_stats.py\", \"doe_curves.py\", \"dash_data.py\")}\n\n\ndef write(name, rows, inputs):\n    OUT.mkdir(parents=True, exist_ok=True)\n    meta = [{\"label\": f, \"value\": CODE[f], \"type\": \"code\", \"lang\": \"python\"} for f in (\"dash_data.py\",) + inputs]\n    (OUT / f\"{name}.json\").write_text(json.dumps({\"rows\": rows, \"meta\": meta}, indent=1))\n\n\ndef paired(a, b):\n    d = [x - y for x, y in zip(a, b)]\n    n = len(d)\n    m = sum(d) / n\n    sd = math.sqrt(sum((x - m) ** 2 for x in d) / (n - 1))\n    return m, 1.96 * sd / math.sqrt(n)\n\n\ndef hand(decklist):\n    h = json.loads((ROOT / \"data\" / HAND).read_text())\n    n = h[\"games\"]\n    cum = 0\n    rows = []\n    for t, c in h[\"turns\"]:\n        cum += c\n        rows.append({\"turn\": t, \"games\": c, \"share\": c / n, \"cumulative\": cum / n})\n    write(\"kill_turns\", rows, (\"hand_stats.py\",))\n    write(\"summary\", [{\"games\": n, \"pilot\": h[\"pilot\"], \"mean_turn\": h[\"mean\"], \"ci\": h[\"ci\"],\n                       \"by_turn_4\": sum(c for t, c in h[\"turns\"] if t <= 4) / n,\n                       \"by_turn_5\": sum(c for t, c in h[\"turns\"] if t <= 5) / n,\n                       \"keep_7\": dict(h[\"mulligans\"]).get(0, 0) / n}], (\"hand_stats.py\",))\n    write(\"mulligans\", [{\"mulligans\": k, \"games\": c, \"share\": c / n} for k, c in h[\"mulligans\"]], (\"hand_stats.py\",))\n    write(\"combo_lines\", [{\"line\": k, \"games\": c, \"share\": c / n} for k, c in h[\"lines\"]], (\"hand_stats.py\",))\n    for key in (\"first7_lands\", \"kept_lands\"):\n        write(key, [{\"lands\": r[\"k\"], \"games\": r[\"n\"], \"share\": r[\"share\"], \"mean_turn\": r[\"mean\"],\n                     \"ci\": r[\"ci\"] or 0, \"mulligan_rate\": r[\"mull\"], \"by_turn_5\": r[\"le5\"]}\n                    for r in h[key] if r[\"n\"] >= 100], (\"hand_stats.py\",))\n    mu = sum(t * c for t, c in h[\"turns\"]) / n\n    sd = math.sqrt(sum(c * (t - mu) ** 2 for t, c in h[\"turns\"]) / (n - 1))\n    rows = []\n    for c in h[\"cards\"]:\n        if \"first7\" not in c or \"kept\" not in c:\n            continue\n        rows.append({\"card\": c[\"name\"], \"kind\": c[\"kind\"], \"copies\": c[\"copies\"],\n                     \"first7_share\": c[\"first7\"][\"share\"], \"first7_delta\": c[\"first7\"][\"delta\"],\n                     \"first7_ci\": c[\"first7\"][\"ci\"], \"kept_share\": c[\"kept\"][\"share\"],\n                     \"kept_mean_turn\": c[\"kept\"][\"mean_with\"],\n                     \"kept_mean_ci\": 1.96 * sd / math.sqrt(c[\"kept\"][\"n\"]),  # the deck's sd as the spread\n                     \"kept_delta\": c[\"kept\"][\"delta\"],\n                     \"kept_ci\": c[\"kept\"][\"ci\"]})\n    write(\"cards\", rows, (\"hand_stats.py\",))\n    write(\"win_ways\", h[\"win_ways\"], (\"hand_stats.py\",))\n\n\ndef curves():\n    data = json.loads((ROOT / \"data\" / \"doe_curves_plan.json\").read_text())\n    cats = [\"ramp1\", \"big_ramp\", \"regrowth\", \"tutor\", \"haste\", \"mill\"]\n    label = {\"ramp1\": \"1-mana ramp (with Halfling)\", \"big_ramp\": \"Bigger ramp\", \"regrowth\": \"Regrowth\",\n             \"tutor\": \"Tutors\", \"haste\": \"Haste\", \"mill\": \"Self-mill\"}\n    centre = (8, 3, 10, 9, 5, 1)\n    base = data[\",\".join(map(str, centre))]\n    rows = []\n    for key, ts in data.items():\n        x = tuple(int(v) for v in key.split(\",\"))\n        diff = [i for i in range(6) if x[i] != centre[i]]\n        for i in (diff or range(6)):\n            if len(diff) > 1:\n                continue\n            m, ci = paired(ts, base)\n            count = x[i] + (1 if cats[i] == \"ramp1\" else 0)\n            rows.append({\"category\": label[cats[i]], \"count\": count, \"delta\": m, \"ci\": ci,\n                         \"forests\": 78 - sum(x), \"centre\": not diff})\n    rows.sort(key=lambda r: (r[\"category\"], r[\"count\"]))\n    write(\"composition_curves\", rows, (\"doe_curves.py\",))\n\n\ndef flex(decklist):\n    \"\"\"The flex slot (Reap) in pods without black permanents, and Reap with 1 or 2 of them, paired seeds.\"\"\"\n    deck, cmd = load_decklist(str(ROOT / decklist), quiet=True)\n    rows = []\n    for pilot, n in ((\"rule\", 60000), (\"plan\", 12000)):\n        seeds = [29 * 1_000_003 + i for i in range(n)]\n\n        def run(d, black=0):\n            o = Opts(mc=False, plan=pilot == \"plan\", black_permanents=black)\n            r = engine.run({\"task\": \"sim\", \"deck\": [engine.card_json(c, o) for c in d],\n                            \"commander\": engine.card_json(cmd, o), \"opts\": engine.opts_json(o), \"seeds\": seeds,\n                            \"jobs\": 0})\n            return [g[0] if g[0] is not None else o.max_turns + 1 for g in r[\"games\"]]\n        base = run(deck)\n        i = next(k for k, c in enumerate(deck) if c.name == \"Reap\")\n        rows.append({\"option\": \"Reap, no black permanents\", \"pilot\": pilot, \"games\": n, \"delta\": 0.0, \"ci\": 0.0,\n                     \"mean_turn\": sum(base) / n})\n        for label, card, black in ((\"Reap, 1 black permanent\", \"Reap\", 1), (\"Reap, 2 black permanents\", \"Reap\", 2),\n                                   (\"Road of Return\", \"Road of Return\", 0), (\"Survivors' Bond\", \"Survivors' Bond\", 0),\n                                   (\"Wildwood Rebirth\", \"Wildwood Rebirth\", 0)):\n            d = list(deck)\n            d[i] = make_card(card, d[i].uid)\n            t = run(d, black)\n            m, ci = paired(t, base)\n            rows.append({\"option\": label, \"pilot\": pilot, \"games\": n, \"delta\": m, \"ci\": ci, \"mean_turn\": sum(t) / n})\n            print(pilot, label, f\"{m:+.4f} \u00b1 {ci:.4f}\", flush=True)\n    write(\"flex_slot\", rows, ())\n\n\nCATEGORIES = [\n    # category, Goldwyn's range, the planner curves' flat range (None: not measured), cards\n    (\"Lands\", \"~42 (39 is hard)\", (42, 42), None, [\"Forest\"] * 36 + [\"Strip Mine\", \"Ominous Cemetery\"]),\n    (\"1-mana ramp\", \"10-15\", (10, 15), (9, 13), [\"Birds of Paradise\", \"Boreal Druid\", \"Delighted Halfling\", \"Elvish Mystic\",\n     \"Fyndhorn Elves\", \"Llanowar Elves\", \"Arbor Elf\", \"Joraga Treespeaker\", \"Rift Sower\", \"Utopia Sprawl\", \"Wild Growth\",\n     \"Sol Ring\"]),\n    (\"Bigger ramp\", \"5-7\", (5, 7), (2, 5), [\"Overgrowth\", \"Emerald Medallion\"]),\n    (\"Mana doublers\", \"1-2\", (1, 2), None, [\"Keeper of Progenitus\"]),\n    (\"Combo untappers\", \"3\", (3, 3), None, [\"Early Harvest\", \"Rude Awakening\", \"Llanowar Druid\"]),\n    (\"Regrowth effects\", \"9-11\", (9, 11), (9, 13), [\"Bala Ged Recovery // Bala Ged Sanctuary\", \"Call Damage Control\",\n     \"Evolution Charm\", \"Grapple with the Past\", \"Peerless Recycling\", \"Regrowth\", \"Revive\", \"Rofellos's Gift\",\n     \"Say Its Name\", \"True Ancestry\", \"Reap\"]),\n    (\"Tutors\", \"4-10\", (4, 10), (9, 11), [\"Analyze the Pollen\", \"Archdruid's Charm\", \"Celestial Reunion\", \"Chord of Calling\",\n     \"Shared Summons\", \"Summoner's Pact\", \"Time of Need\", \"Traverse the Ulvenwald\", \"Uncage the Menagerie\", \"Worldly Tutor\"]),\n    (\"Haste enablers\", \"5 (3 with Shang-Chi)\", (3, 5), (4, 6), [\"Shang-Chi, Master of Kung Fu\", \"Lightning Greaves\",\n     \"Lavaspur Boots\", \"Skateboard\", \"Thousand-Year Elixir\"]),\n    (\"Self-mill\", \"12+\", (12, 12), (0, 2), [\"Malevolent Rumble\", \"Midnight Tilling\", \"Something Worth Saving\", \"Winding Way\",\n     \"Shriekhorn\"]),\n    (\"Interaction\", \"3+ each kind (9+)\", (9, 9), None, [\"Beast Within\", \"All Is Dust\", \"Wear Down\", \"Lizard, Connors's Curse\",\n     \"Scavenging Ooze\", \"Voracious Varmint\"]),\n    (\"Fogs and defence\", \"0-2 fogs\", (0, 2), None, [\"Spore Frog\", \"Elephant Grass\", \"Glacial Chasm\", \"Crop Rotation\"]),\n    (\"Protection\", \"\", None, None, [\"Dosan the Falling Leaf\", \"Veil of Summer\"]),\n]\n\n\ndef categories(decklist):\n    deck, cmd = load_decklist(str(ROOT / decklist), quiet=True)\n    names = sorted(c.name for c in deck)\n    listed = sorted(n for *_, cards in CATEGORIES for n in cards)\n    assert names == listed, (set(names) ^ set(listed))\n    rows = []\n    for cat, gold, grange, srange, cards in CATEGORIES:\n        rows.append({\"category\": cat, \"count\": len(cards), \"goldwyn\": gold,\n                     \"goldwyn_low\": grange[0] if grange else None, \"goldwyn_high\": grange[1] if grange else None,\n                     \"sim_low\": srange[0] if srange else None, \"sim_high\": srange[1] if srange else None,\n                     \"cards\": \", \".join(sorted(set(cards), key=cards.index)) if cat != \"Lands\" else\n                     \"36 Forest, Strip Mine, Ominous Cemetery (+ Bala Ged, Traverse, Analyze: 41)\"})\n    write(\"categories\", rows, ())\n\n\ndef gift(decklist):\n    deck, cmd = load_decklist(str(ROOT / decklist), quiet=True)\n    regrowths = [c.name for c in deck if c.kind == \"regrowth\"] + [\"Forest\"]\n    rows = []\n    for pilot, n in ((\"rule\", 60000), (\"plan\", 12000)):\n        o = Opts(mc=False, plan=pilot == \"plan\")\n        seeds = [13 * 1_000_003 + i for i in range(n)]\n\n        def run(d):\n            r = engine.run({\"task\": \"sim\", \"deck\": [engine.card_json(c, o) for c in d],\n                            \"commander\": engine.card_json(cmd, o), \"opts\": engine.opts_json(o), \"seeds\": seeds,\n                            \"jobs\": 0})\n            return [g[0] if g[0] is not None else o.max_turns + 1 for g in r[\"games\"]]\n        base = run(deck)\n        names = regrowths if pilot == \"rule\" else [\"Road of Return\", \"Evolution Charm\", \"True Ancestry\"]\n        for name in names:\n            i = next(k for k, c in enumerate(deck) if c.name == name)\n            d = list(deck)\n            d[i] = make_card(\"Rofellos's Gift\", d[i].uid)\n            m, ci = paired(run(d), base)  # + = slower with the Gift\n            rows.append({\"replaced\": name, \"pilot\": \"rule\" if pilot == \"rule\" else \"planner\", \"games\": n,\n                         \"delta\": m, \"ci\": ci})\n            print(pilot, name, f\"{m:+.4f} \u00b1 {ci:.4f}\", flush=True)\n    write(\"rofellos_gift\", rows, ())\n\n\ndef lists():\n    \"\"\"Monte Carlo pilot, 4000 games each, seed 21 (same seeds for every list), as printed by\n    `python3 -m shigeki_sim <lists...> -n 4000 --seed 21` and saved in data/runs/.\"\"\"\n    import re\n    names = {\"decklist_gex.txt\": None, \"decklist_gex_v2.txt\": \"v2 (6-card change)\",\n             \"decklist_gex_optimized.txt\": \"Optimized (search)\", \"decklist_other.txt\": \"Third player's list\",\n             \"v_molt_skate.txt\": \"v3 (Skateboard over Molt Tender)\",\n             \"v_both.txt\": \"v3 \u2212 Rift Sower + Forest\", \"v4_road.txt\": \"v4, Road of Return in the Reap slot\"}\n    rows = []\n    for f, first in ((\"mc_lists_seed21.txt\", \"Previous list\"), (\"mc_v3_seed21.txt\", \"List before v3\"),\n                     (\"mc_v4_seed21.txt\", \"v4\"), (\"mc_v5_seed21.txt\", \"v5 (main list)\")):\n        text = (ROOT / \"data\" / \"runs\" / f).read_text()\n        for m in re.finditer(r\"=== (\\S+)\\s+\\((\\d+) games\\)\\nmean turn to infinite: ([\\d.]+) \u00b1 ([\\d.]+)\", text):\n            base = m.group(1).split(\"/\")[-1]\n            rows.append({\"list\": names.get(base) or first, \"games\": int(m.group(2)),\n                         \"mean_turn\": float(m.group(3)), \"ci\": float(m.group(4)), \"run\": f})\n    write(\"lists\", rows, ())\n\n\nif __name__ == \"__main__\":\n    deck = sys.argv[1] if len(sys.argv) > 1 else \"decklist_gex_v3.txt\"\n    lists()\n    curves()\n    categories(deck)\n    hand(deck)\n    flex(deck)\n",
    "type": "code",
    "lang": "python"
   },

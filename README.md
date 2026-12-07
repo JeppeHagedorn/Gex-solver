@@ -320,10 +320,10 @@ Pilot changes (paired over the same seeds; rule = `--no-mc --no-plan`, planner =
 
 | `decklist_gex.txt` | mean turn |
 |---|---|
-| rule, `-n 10000 --seed 1 --no-mc --no-plan` | 6.153 (v4; the starting list: 6.413) |
-| rule, same, `--protect` | 9.085 |
-| planner, `-n 2000 --seed 1 --no-mc` | 5.621 (starting list 5.821) |
-| Monte Carlo, `-n 2000 --seed 11` | 5.378 (starting list 5.524) |
+| rule, `-n 10000 --seed 1 --no-mc --no-plan` | 6.168 (v5; v4 6.153; the starting list 6.413) |
+| rule, same, `--protect` | 9.167 |
+| planner, `-n 2000 --seed 1 --no-mc` | 5.643 (v4 5.621; starting list 5.821) |
+| Monte Carlo, `-n 2000 --seed 11` | 5.378 (v4 5.378; starting list 5.524) |
 
 Options added here: `--black-permanents N` (Reap returns up to N cards; default 0, Reap is blank) and `--protect`
 (a combo only counts with Dosan the Falling Leaf on the battlefield or Veil of Summer in hand; before going off the

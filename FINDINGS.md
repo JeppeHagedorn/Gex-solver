@@ -70,6 +70,24 @@ Self-mill costs about 0.01–0.02 turns a card in a goldfish, about what each we
 goldfish can't see: digging for answers and rebuilding after Shigeki is removed. Putting it in the weak cards' slots
 keeps the list at least as fast as v4 (`decklist_gex_v5a.txt`, `decklist_gex_v5b.txt`).
 
+## v5: the paper list (the main list since 2026-12-07)
+
+The owner kept more self-mill for agency and resilience (finding answers, rebuilding after Shigeki is removed),
+which the goldfish can't value. Starting from the paper list (the original list − Explore, Trenchpost, Molt Tender
++ Forest, Shared Summons, Overgrowth; 36 Forests, 5 mill + Shriekhorn), v5 = − Far Wanderings, Return of the Mole Man
++ Skateboard, Time of Need, and Rofellos's Gift over Road of Return.
+
+| (same seeds) | planner (12k) | Monte Carlo (4k) |
+|---|---|---|
+| Paper list | 5.708 | 5.415 |
+| **v5** | **5.660 (−0.048 ± 0.022)** | **5.389 (−0.026 ± 0.033)** |
+| v4 (2 mill, 37 Forests) | 5.636 (−0.073) | 5.367 (−0.048) |
+
+v5 keeps 12 one-mana ramp and four mill cards plus Shriekhorn, for about 0.02 turns against v4: roughly the price
+measured for three extra mill cards. Options measured on the way: cutting Overgrowth for Skateboard and Time of Need
+gains nothing (Overgrowth is the best bigger ramp); Time of Need alone for Far Wanderings −0.011 / −0.014;
+Return of the Mole Man → Dredger's Insight is the best upgrade inside the mill slots (about −0.027, planner).
+
 ## How we got there
 
 1. **Engine fixes and new card models** (see README, "Changes in this fork"): Emerald Medallion and other support

@@ -42,7 +42,7 @@
 
 <div class="sg" data-read lang="en">
   <h1 id="title">Shigeki deck stats</h1>
-  <p class="sg-lede" id="lede">Simulated goldfish of v4, the main list (Skateboard over Molt Tender, Rofellos's Gift over Road of Return), planner pilot, <span data-draw="n" data-source="summary" data-field="games" data-row="0">—</span> games: infinite mana on turn <span data-draw="mean" data-source="summary" data-field="mean_turn" data-row="0">—</span> on average, <span data-draw="t5" data-source="summary" data-field="by_turn_5" data-row="0">—</span> of games by turn 5.</p>
+  <p class="sg-lede" id="lede">Simulated goldfish of v5, the main list (your paper list with Skateboard and Time of Need over Far Wanderings and Return of the Mole Man, and Rofellos's Gift over Road of Return), planner pilot, <span data-draw="n" data-source="summary" data-field="games" data-row="0">—</span> games: infinite mana on turn <span data-draw="mean" data-source="summary" data-field="mean_turn" data-row="0">—</span> on average, <span data-draw="t5" data-source="summary" data-field="by_turn_5" data-row="0">—</span> of games by turn 5.</p>
 
   <div class="sg-tiles" id="tiles">
     <div class="sg-card"><div class="sg-tile-label">Mean turn to infinite mana</div><div class="sg-tile-value" data-draw="tile-mean" data-source="summary" data-field="mean_turn" data-row="0">—</div></div>
@@ -53,16 +53,16 @@
 
   <section class="sg-card sg-section" id="build">
     <h2>How the deck is built</h2>
-    <p class="sg-sub">Cards per category in v4 (each card counted once, in its main role) against Goldwyn's primer and the range the planner pilot found flat (within about 0.02 turns of the best, Forests as the trade-off). Interaction, fogs, protection and doublers can't be measured in a goldfish. Lands: <span data-draw="lands-count" data-source="categories" data-field="count" data-where="category=Lands">—</span>, 43 counting Bala Ged, Traverse and Analyze; Goldwyn runs about 42, and the simulator is flat from about 37 to 42 Forests.</p>
+    <p class="sg-sub">Cards per category in v5 (each card counted once, in its main role) against Goldwyn's primer and the range the planner pilot found flat (within about 0.02 turns of the best, Forests as the trade-off). Interaction, fogs, protection and doublers can't be measured in a goldfish. Lands: <span data-draw="lands-count" data-source="categories" data-field="count" data-where="category=Lands">—</span>, 41 counting Bala Ged, Traverse and Analyze; Goldwyn runs about 42, and the simulator is flat from about 37 to 42 Forests.</p>
     <div class="sg-legend" aria-hidden="true">
-      <span><span class="sg-key dot"></span>v4</span>
+      <span><span class="sg-key dot"></span>v5</span>
       <span><span class="sg-key" data-draw="key-gold"></span>Goldwyn's primer</span>
       <span><span class="sg-key" data-draw="key-sim"></span>Simulator, flat range</span>
     </div>
     <div class="sg-chart" data-draw="build" data-source="categories"></div>
     <div class="sg-table-wrap">
       <table class="sg-table" data-source="categories" data-row-key="category">
-        <thead><tr><th data-field="category">Category</th><th data-field="count">Cards</th><th data-field="goldwyn">Goldwyn</th><th data-field="cards">In v4</th></tr></thead>
+        <thead><tr><th data-field="category">Category</th><th data-field="count">Cards</th><th data-field="goldwyn">Goldwyn</th><th data-field="cards">In v5</th></tr></thead>
         <tbody data-draw="build-table"></tbody>
       </table>
     </div>
@@ -137,7 +137,7 @@
     </section>
     <section class="sg-card sg-section" id="flex">
       <h2>The flex slot (Reap) by pod</h2>
-      <p class="sg-sub">Change in mean turn against Reap with no black permanents to count (negative = faster; 95% interval). Dots: planner pilot, 12,000 games; rings: rule pilot, 60,000. Road of Return's commander mode (Shigeki from the command zone to hand) isn't modelled, which favours it further.</p>
+      <p class="sg-sub">Change in mean turn (v5) against Reap with no black permanents to count (negative = faster; 95% interval). Dots: planner pilot, 12,000 games; rings: rule pilot, 60,000. Road of Return's commander mode (Shigeki from the command zone to hand) isn't modelled, which favours it further.</p>
       <div class="sg-chart" data-draw="flex" data-source="flex_slot"></div>
     </section>
   </div>
@@ -369,7 +369,7 @@
     const rows = dash.data('categories').data.filter((d) => d.category !== 'Lands');
     const W = el.clientWidth || 400, rowH = 30;
     const h = rows.length * rowH + 30;
-    const s = svg(el, h, 'Cards per category in v4 against the recommended ranges');
+    const s = svg(el, h, 'Cards per category in v5 against the recommended ranges');
     const lw = Math.min(W * 0.4, textWidth(s, rows.map((d) => d.category)) + 10);
     const m = {t: 4, r: 16, b: 24, l: lw};
     const max = d3.max(rows, (d) => Math.max(+d.count, +(d.goldwyn_high ?? 0), +(d.sim_high ?? 0))) + 1;

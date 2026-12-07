@@ -4,7 +4,7 @@ Goldfish simulator for the Shigeki, Jukai Visionary EDH deck in `decklist.txt` (
 average turn the deck makes infinite mana, so decklists can be compared. User-facing docs: `README.md`.
 
 **This repository is a fork** (JeppeHagedorn/gex-solver) of auxermen/shigeki-solver at `833e122`. Its owner's list
-is `decklist_gex.txt` (v4 since 2026-12-07; the analysis and its history are in FINDINGS.md; maybeboard `maybeboard_gex.txt`, not a deck: no commander); `decklist.txt` is upstream's
+is `decklist_gex.txt` (v5 since 2026-12-07, v4 before; the analysis and its history are in FINDINGS.md; maybeboard `maybeboard_gex.txt`, not a deck: no commander); `decklist.txt` is upstream's
 list and still the reference for the baseline table below. Fork changes are listed in README "Changes in this
 fork". In this cloud container cargo *is* on the PATH (the PowerShell note below is upstream's Windows setup).
 
@@ -161,8 +161,8 @@ Rust one was checked game-for-game against it, viewer snapshots included.)
   | `python3 -m shigeki_sim decklist.txt -n 10000 --seed 1 --no-mc --no-plan` (< 1 s) | 6.440 (fork; upstream 6.447) |
   | `python3 -m shigeki_sim decklist.txt -n 10000 --seed 1 --no-mc` (~25 s) | 6.032 (fork; upstream 6.034) |
   | `python3 -m shigeki_sim decklist.txt -n 2000 --seed 11` (Monte Carlo, ~10 s + calibration) | 5.767 (upstream; not re-run in the fork) |
-  | `python3 -m shigeki_sim decklist_gex.txt -n 10000 --seed 1 --no-mc --no-plan` | 6.153 (`--protect`: 9.085) |
-  | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 1 --no-mc` | 5.621 |
+  | `python3 -m shigeki_sim decklist_gex.txt -n 10000 --seed 1 --no-mc --no-plan` | 6.168 (`--protect`: 9.167) |
+  | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 1 --no-mc` | 5.643 |
   | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 11` | 5.378 |
 
   (Fork moves on decklist.txt: Kenrith's Transformation held as blank, multi-target recursion -0.014.)
