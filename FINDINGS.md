@@ -112,10 +112,13 @@ With the Monte Carlo pilot (2,000 games, same seeds): v4 5.376, its generic twin
    deck then runs 6 of them, not 10, with six 3-mana auras in their place. A {2} equipment with equip {0}
    (Lightning Greaves) is about 0.005 a card better than {1} with equip {1}; {2} with equip {1} (Swiftfoot Boots)
    about 0.015 worse.
-5. **More of the combo pieces is worth more than any category card** (rule pilot, one card against a Forest in the
-   13-slot deck): a second Early Harvest −0.078, a second Llanowar Druid −0.044, a second Keeper −0.036; a first
-   Shang-Chi −0.064 and Sol Ring −0.050. No category card there does better than −0.011. Cards that do what those
-   five do are where to look first.
+5. **The combo pieces are the binding constraint, and there are no more of them.** One card against a Forest in the
+   13-slot deck (rule pilot): a second Early Harvest −0.078, a second Llanowar Druid −0.044, a second Keeper
+   −0.036; no category card there does better than −0.011. No such second copies exist (Early Harvest, Rude
+   Awakening, Llanowar Druid and Keeper are the whole pool), so these are prices of *reaching* a piece, not cards
+   to add. Early Harvest's is the highest because nothing in the deck searches for it: tutors find creatures only,
+   and the two spells come from the draw, the mill and a regrowth. Shang-Chi (−0.064) and Sol Ring (−0.050) are
+   the two non-combo cards priced that high, and v4 runs both.
 6. **Real cards are 0.19 turns better than their generic stand-ins at the same counts** (planner; 0.28 with the
    Monte Carlo pilot), so a generic optimum is a shape to aim for, not a speed to expect: with the best pilot the
    13-slot optimum is only 0.07 ± 0.05 ahead of v4. The gap is Sol Ring, Shang-Chi, Joraga, the two-target
