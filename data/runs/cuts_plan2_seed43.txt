@@ -1,0 +1,107 @@
+
+=== decklist_gex.txt  (12000 games)
+mean turn to infinite: 5.634 ± 0.015 (95% CI)   median: 6   sd: 0.83
+did not go infinite by turn 12: 0.0% (counted as turn 13 in mean)
+turn   %games   cumulative
+   3     0.0%      0.0%  
+   4     4.0%      4.0%  ##
+   5    43.8%     47.8%  ######################
+   6    39.8%     87.6%  ####################
+   7    10.3%     97.9%  #####
+   8     1.7%     99.5%  #
+   9     0.3%     99.8%  
+  10     0.1%    100.0%  
+  11     0.0%    100.0%  
+  12     0.0%    100.0%  
+combo lines:
+   48.2%  Llanowar Druid (frankenstein)
+   13.0%  Llanowar Druid
+    7.6%  Early Harvest+Llanowar Druid (frankenstein)
+    7.4%  Llanowar Druid+Rude Awakening (frankenstein)
+    5.7%  Early Harvest
+    5.5%  Early Harvest (frankenstein)
+    4.3%  Rude Awakening (frankenstein)
+    3.9%  Rude Awakening
+won off a tutor this turn: 46.8%
+mulligans: 0: 55.4%, 1: 25.3%, 2: 16.9%, 3: 2.4%
+
+=== /tmp/claude-0/s/783088590704/cuts/H_five.txt  (12000 games)
+mean turn to infinite: 5.564 ± 0.015 (95% CI)   median: 5   sd: 0.82
+turn   %games   cumulative
+   3     0.0%      0.0%  
+   4     5.1%      5.1%  ###
+   5    46.4%     51.5%  #######################
+   6    37.9%     89.4%  ###################
+   7     8.8%     98.2%  ####
+   8     1.5%     99.6%  #
+   9     0.2%     99.9%  
+  10     0.1%    100.0%  
+  11     0.0%    100.0%  
+  12     0.0%    100.0%  
+combo lines:
+   48.1%  Llanowar Druid (frankenstein)
+   13.7%  Llanowar Druid
+    7.4%  Early Harvest+Llanowar Druid (frankenstein)
+    6.6%  Llanowar Druid+Rude Awakening (frankenstein)
+    6.1%  Early Harvest
+    5.3%  Early Harvest (frankenstein)
+    4.4%  Rude Awakening
+    3.8%  Rude Awakening (frankenstein)
+won off a tutor this turn: 46.8%
+mulligans: 0: 49.2%, 1: 25.3%, 2: 22.6%, 3: 2.8%
+
+=== /tmp/claude-0/s/783088590704/cuts/V5a.txt  (12000 games)
+mean turn to infinite: 5.589 ± 0.015 (95% CI)   median: 5   sd: 0.82
+did not go infinite by turn 12: 0.0% (counted as turn 13 in mean)
+turn   %games   cumulative
+   3     0.0%      0.0%  
+   4     4.8%      4.8%  ##
+   5    45.3%     50.1%  #######################
+   6    38.5%     88.6%  ###################
+   7     9.7%     98.3%  #####
+   8     1.4%     99.6%  #
+   9     0.3%     99.9%  
+  10     0.1%    100.0%  
+  11     0.0%    100.0%  
+  12     0.0%    100.0%  
+combo lines:
+   48.3%  Llanowar Druid (frankenstein)
+   13.1%  Llanowar Druid
+    7.5%  Early Harvest+Llanowar Druid (frankenstein)
+    6.9%  Llanowar Druid+Rude Awakening (frankenstein)
+    5.9%  Early Harvest
+    5.5%  Early Harvest (frankenstein)
+    4.5%  Rude Awakening (frankenstein)
+    3.9%  Rude Awakening
+won off a tutor this turn: 47.7%
+mulligans: 0: 48.3%, 1: 25.8%, 2: 22.7%, 3: 3.3%
+
+=== /tmp/claude-0/s/783088590704/cuts/V5b.txt  (12000 games)
+mean turn to infinite: 5.624 ± 0.015 (95% CI)   median: 6   sd: 0.85
+did not go infinite by turn 12: 0.0% (counted as turn 13 in mean)
+turn   %games   cumulative
+   4     4.8%      4.8%  ##
+   5    43.5%     48.3%  ######################
+   6    39.2%     87.5%  ####################
+   7    10.4%     97.8%  #####
+   8     1.7%     99.5%  #
+   9     0.3%     99.9%  
+  10     0.0%     99.9%  
+  11     0.1%    100.0%  
+  12     0.0%    100.0%  
+combo lines:
+   48.3%  Llanowar Druid (frankenstein)
+   12.3%  Llanowar Druid
+    8.0%  Early Harvest+Llanowar Druid (frankenstein)
+    6.9%  Llanowar Druid+Rude Awakening (frankenstein)
+    5.8%  Early Harvest
+    5.7%  Early Harvest (frankenstein)
+    4.4%  Rude Awakening (frankenstein)
+    4.1%  Rude Awakening
+won off a tutor this turn: 46.8%
+mulligans: 0: 48.0%, 1: 24.8%, 2: 23.4%, 3: 3.8%
+
+=== comparison (vs first list)
+/tmp/claude-0/s/783088590704/cuts/H_five.txt: -0.070 turns (faster), ±0.021 -> significant
+/tmp/claude-0/s/783088590704/cuts/V5a.txt: -0.045 turns (faster), ±0.021 -> significant
+/tmp/claude-0/s/783088590704/cuts/V5b.txt: -0.010 turns (faster), ±0.021 -> NOT significant (run more games)

@@ -2752,6 +2752,10 @@ impl Game {
         if p.threshold_n != 0 && self.gy.len() >= 7 {
             n = p.threshold_n;
         }
+        if p.threshold_n != 0 {
+            lg!(self, "{}: {} ({} cards in the graveyard)", self.cd(c).name,
+                if n == p.threshold_n { "threshold, three basics" } else { "no threshold, one basic" }, self.gy.len());
+        }
         for _ in 0..n {
             let land = if p.any_land {
                 self.library.iter().rposition(|&x| self.cd(x).is_land && self.cd(x).is_forest)

@@ -50,6 +50,26 @@ About 0.18 turns faster with the best pilot (planner pilot 5.821 → 5.621, rule
 10. **What every interaction slot costs:** about 0.03 turns against a Forest, so a dozen of them cost roughly 0.4
     turns. That is the price of playing against people, and the simulator can't say if it is worth it.
 
+## After v4: weak cards, and how much mill to keep
+
+Every modelled green or colorless card was measured against a Forest in v4 (`tools/best_in_class.py`,
+`data/best_in_class.json`). v4 already runs the best in class almost everywhere; the strongest card not in it is
+Heartbeat of Spring (+0.030 against a Forest, planner), which also ramps the opponents.
+
+Five cards measured below a Forest on both pilots: Rift Sower, Boreal Druid, Far Wanderings (always cast at
+threshold by the pilots, but threshold comes on turn 4-5, and it is dead in an opening hand), Ominous Cemetery and
+Trenchpost. Worldly Tutor was neutral (planner +0.010, Monte Carlo −0.013) and stays.
+
+| v4 with the five cut (same seeds) | dedicated mill | Forests | planner (12k) | Monte Carlo (4k) |
+|---|---|---|---|---|
+| + 5 Forests | 2 | 42 | −0.070 ± 0.021 | −0.072 ± 0.033 |
+| v5a: + Midnight Tilling, Something Worth Saving, Dredger's Insight, 2 Forests | 5 | 39 | −0.045 ± 0.021 | −0.037 ± 0.033 |
+| v5b: v5a with Winding Way for a Forest | 6 | 38 | −0.010 ± 0.021 | −0.068 ± 0.032 |
+
+Self-mill costs about 0.01–0.02 turns a card in a goldfish, about what each weak card cost, and buys what the
+goldfish can't see: digging for answers and rebuilding after Shigeki is removed. Putting it in the weak cards' slots
+keeps the list at least as fast as v4 (`decklist_gex_v5a.txt`, `decklist_gex_v5b.txt`).
+
 ## How we got there
 
 1. **Engine fixes and new card models** (see README, "Changes in this fork"): Emerald Medallion and other support
