@@ -22,6 +22,9 @@ fork". In this cloud container cargo *is* on the PATH (the PowerShell note below
 - `cards.py`: MDFCs use the front face's type line; `blank_land` exports a land as a non-land blank (Glacial Chasm).
 - Tools: `tools/ab.py` (paired A/B: engine reads env var `AB` in a temporary check), `tools/swaps.py` (each
   candidate in place of a goldfish-blank slot, comparable with `card_value.py`).
+- `--protect` (`Opts::protect`, `protected`, `protect_then_check` at the top of `check_once`) and
+  `--black-permanents` (Python only: `engine.card_json(c, opts)` rewrites Reap into a regrowth with N slots; pass
+  opts wherever cards are exported). Dosan / Veil kinds are never cast without `--protect`.
 - Measured, not kept: Winding Way always-land (+0.002), always-creature (+0.010), creature-only-when-missing-a-piece
   (same as the kept rule). Crop Rotation as ramp (−0.006 ± 0.005, so it's held).
 
@@ -133,9 +136,14 @@ Rust one was checked game-for-game against it, viewer snapshots included.)
 
   | command | current mean turn |
   |---|---|
-  | `python3 -m shigeki_sim decklist.txt -n 10000 --seed 1 --no-mc --no-plan` (< 1 s) | 6.447 |
-  | `python3 -m shigeki_sim decklist.txt -n 10000 --seed 1 --no-mc` (~25 s) | 6.034 |
-  | `python3 -m shigeki_sim decklist.txt -n 2000 --seed 11` (Monte Carlo, ~10 s + calibration) | 5.767 |
+  | `python3 -m shigeki_sim decklist.txt -n 10000 --seed 1 --no-mc --no-plan` (< 1 s) | 6.440 (fork; upstream 6.447) |
+  | `python3 -m shigeki_sim decklist.txt -n 10000 --seed 1 --no-mc` (~25 s) | 6.032 (fork; upstream 6.034) |
+  | `python3 -m shigeki_sim decklist.txt -n 2000 --seed 11` (Monte Carlo, ~10 s + calibration) | 5.767 (upstream; not re-run in the fork) |
+  | `python3 -m shigeki_sim decklist_gex.txt -n 10000 --seed 1 --no-mc --no-plan` | 6.416 (`--protect`: 9.221) |
+  | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 1 --no-mc` | 5.824 |
+  | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 11` | 5.526 |
+
+  (Fork moves on decklist.txt: Kenrith's Transformation held as blank, multi-target recursion -0.014.)
 
   Update this table and README's table when they move.
 - Speed-ups must not change any game: compare per-game results (turn, line) for a few thousand seeds before and

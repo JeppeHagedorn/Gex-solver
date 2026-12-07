@@ -299,9 +299,16 @@ Pilot changes (paired over the same seeds; rule = `--no-mc --no-plan`, planner =
 
 | `decklist_gex.txt` | mean turn |
 |---|---|
-| rule, `-n 10000 --seed 1 --no-mc --no-plan` | 6.415 |
-| planner, `-n 2000 --seed 1 --no-mc` | 5.83 |
-| Monte Carlo, `-n 400 --seed 11` (smoke test) | 5.53 |
+| rule, `-n 10000 --seed 1 --no-mc --no-plan` | 6.416 |
+| rule, same, `--protect` | 9.221 (29% not by turn 12) |
+| planner, `-n 2000 --seed 1 --no-mc` | 5.824 |
+| Monte Carlo, `-n 2000 --seed 11` | 5.526 |
+
+Options added here: `--black-permanents N` (Reap returns up to N cards; default 0, Reap is blank) and `--protect`
+(a combo only counts with Dosan the Falling Leaf on the battlefield or Veil of Summer in hand; before going off the
+pilot casts, tutors or regrows Dosan, or regrows Veil, when the combo still starts after paying for it). Both are
+also flags of `tools/card_value.py`, `tools/swaps.py` and `tools/replay.py`. Glacial Chasm is only ever fetched by
+Crop Rotation as damage protection, so with no opponents both are held.
 
 ## Adding / changing cards
 
