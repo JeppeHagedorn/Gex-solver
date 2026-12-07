@@ -755,6 +755,51 @@ def test_rofellos_gift_returns_shigeki_from_the_graveyard():
     assert g.after["shigeki"]["zone"] == "hand"
     assert [c[1] for c in g.after["gy"]] == ["Wild Growth", "Rofellos's Gift"]
 
+
+# --- cards added for the gex list (decklist_gex.txt)
+
+def test_thousand_year_elixir_gives_activation_haste():
+    # the Shang-Chi Druid loop works with Elixir instead (no restricted mana)
+    g = state(11, hand=["Llanowar Druid"], gy=["Regrowth"], artifacts=["Thousand-Year Elixir"])
+    assert find_combo(g) is not None
+    g = state(11, hand=["Llanowar Druid"], gy=["Regrowth"])
+    assert find_combo(g) is None
+    g = state(2, sz="bf", artifacts=["Thousand-Year Elixir"])
+    g.s_sick, g.floated = True, True
+    g.library = ["Forest"] * 8
+    assert g.run({"op": "spin"})[-1]["value"] is True
+
+
+def test_chord_puts_druid_onto_the_battlefield_and_uncage_takes_two():
+    g = state(5, hand=["Chord of Calling"])
+    g.library = ["Forest", "Llanowar Druid", "Forest"]
+    assert g.run({"op": "tutor", "card": "Chord of Calling", "target": "Llanowar Druid"})[-1]["value"] is True
+    assert any(c["name"] == "Llanowar Druid" for c in g.after["creatures"]) and g.after["pool"]["g"] == 0
+    g = state(4, hand=["Chord of Calling"])
+    g.library = ["Llanowar Druid"]
+    assert g.run({"op": "tutor", "card": "Chord of Calling", "target": "Llanowar Druid"})[-1]["value"] is False
+    g = state(4, hand=["Uncage the Menagerie"])
+    g.library = ["Forest", "Llanowar Druid", "Shang-Chi, Master of Kung Fu", "Keeper of Progenitus"]
+    assert g.run({"op": "tutor", "card": "Uncage the Menagerie", "target": "Llanowar Druid"})[-1]["value"] is True
+    assert sorted(c[1] for c in g.after["hand"]) == ["Llanowar Druid", "Shang-Chi, Master of Kung Fu"]
+
+
+def test_worldly_tutor_at_end_of_turn_puts_keeper_on_top():
+    g = state(1, hand=["Worldly Tutor"])
+    g.library = ["Keeper of Progenitus", "Forest", "Forest"]
+    g.run({"op": "end_turn"}, {"op": "begin_turn"})
+    assert any(c[1] == "Keeper of Progenitus" for c in g.after["hand"])
+
+
+def test_explore_gives_an_extra_land_drop_and_mole_man_mills_on_landfall():
+    g = state(4, hand=["Explore", "Forest", "Forest"])
+    g.library = ["Forest"] * 6
+    g.enchantments = ["Return of the Mole Man"]
+    out = g.run({"op": "land_drop"}, {"op": "cantrip"}, {"op": "land_drop"}, {"op": "land_drop"})
+    assert [o["value"] for o in out] == [True, True, True, False]  # one extra drop, not two
+    assert len(g.after["lands"]) == 6
+    assert sum(c[1] == "Forest" for c in g.after["gy"]) == 4  # two landfalls, two cards each
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_"):

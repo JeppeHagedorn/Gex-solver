@@ -284,6 +284,7 @@ struct Snap {
     enchantments: Vec<Perm>,
     exile: Vec<C>,
     known_bottom: usize,
+    known_top: usize,
     sz: Zone,
     s_sick: bool,
     s_hasted: bool,
@@ -423,6 +424,8 @@ pub struct Game {
     pub lost: bool,
     pub turn: i32,
     pub land_played: bool,
+    /// additional land drops left this turn (Explore)
+    pub extra_land: i32,
     pub shriek_used: bool,
     pub result: Option<ComboRes>,
     pub mulligans: i32,
@@ -432,6 +435,8 @@ pub struct Game {
     pub snaps: bool,                // with log: also record a full state snapshot per entry (the viewer)
     pub search: Option<Box<Search>>,
     pub known_bottom: usize,
+    /// cards on top of the library the pilot knows (Worldly Tutor): determinize leaves them in place
+    pub known_top: usize,
     pub quiet: bool,
     /// this turn's land taps and the plays that need lands tapped after them (see Ledger)
     pub ledger: Ledger,
@@ -485,6 +490,7 @@ impl Game {
             lost: false,
             turn: 0,
             land_played: false,
+            extra_land: 0,
             shriek_used: false,
             result: None,
             mulligans: 0,
@@ -494,6 +500,7 @@ impl Game {
             snaps: false,
             search: None,
             known_bottom: 0,
+            known_top: 0,
             quiet: false,
             ledger: Ledger::default(),
             whatif_pool_g: None,
@@ -552,6 +559,7 @@ impl Game {
             lost: self.lost,
             turn: self.turn,
             land_played: self.land_played,
+            extra_land: self.extra_land,
             shriek_used: self.shriek_used,
             result: self.result.clone(),
             mulligans: self.mulligans,
@@ -561,6 +569,7 @@ impl Game {
             snaps: false,
             search: None,
             known_bottom: self.known_bottom,
+            known_top: self.known_top,
             quiet: self.quiet,
             ledger: self.ledger.clone(),
             whatif_pool_g: self.whatif_pool_g,
@@ -580,10 +589,13 @@ impl Game {
     pub fn determinize(&mut self) {
         crate::prof!(19);
         let k = self.known_bottom;
-        let mut top: Vec<C> = self.library[k..].to_vec();
-        self.rng().shuffle(&mut top);
+        let t = self.library.len().saturating_sub(self.known_top).max(k);
+        let known: Vec<C> = self.library[t..].to_vec();
+        let mut mid: Vec<C> = self.library[k..t].to_vec();
+        self.rng().shuffle(&mut mid);
         self.library.truncate(k);
-        self.library.extend(top);
+        self.library.extend(mid);
+        self.library.extend(known);
     }
 
     /// Make a choice: rules pick `default`, with search the rollouts pick. Returns the chosen option.
@@ -763,6 +775,11 @@ impl Game {
 
     pub fn creature_haste(&self) -> bool {
         self.creatures.iter().any(|p| p.card.map_or(false, |c| self.cd(c).kind == Kind::ShangChi))
+            || self.artifacts.iter().any(|p| p.card.map_or(false, |c| self.cd(c).kind == Kind::Elixir))
+    }
+
+    fn mole_men(&self) -> i32 {
+        self.enchantments.iter().filter(|p| self.cd(p.card.unwrap()).kind == Kind::MoleMan).count() as i32
     }
 
     pub fn heartbeats(&self) -> i32 {
@@ -826,6 +843,7 @@ impl Game {
 
     fn draw(&mut self) {
         if let Some(c) = self.library.pop() {
+            self.known_top = self.known_top.saturating_sub(1);
             self.hand.push(c);
         } else {
             self.lost = true;
@@ -840,6 +858,7 @@ impl Game {
         for _ in 0..k {
             out.push(self.library.pop().unwrap());
         }
+        self.known_top = self.known_top.saturating_sub(k);
         out
     }
 
@@ -849,6 +868,7 @@ impl Game {
         self.rng().shuffle(&mut lib);
         self.library = lib;
         self.known_bottom = 0;
+        self.known_top = 0;
     }
 
     fn has_kind(&self, zone: &[C], kind: Kind) -> bool {
@@ -911,6 +931,12 @@ impl Game {
             p.tapped = tapped;
             self.lands.push(p);
         }
+        let n = self.mole_men();
+        if n > 0 {
+            let m = self.mill(2 * n);
+            self.gy.extend_from_slice(&m);
+            lg!(self, "Return of the Mole Man: mill {}", self.names(&m));
+        }
     }
 
     fn fetch_basic(&mut self) -> Option<C> {
@@ -949,7 +975,13 @@ impl Game {
         if is_ramp1(cc) {
             return 90;
         }
+        // support permanents used to fall through to 5 (bottomed like blanks): gex list, paired, rule -0.051 +- 0.005
+        // (30k), planner -0.043 +- 0.012 (4k), with the want_score change below
         match cc.kind {
+            Kind::Medallion => 50,
+            Kind::Elixir | Kind::ShangChi => 35,
+            Kind::TopTutor => 45,
+            Kind::MoleMan => 20,
             Kind::Fetch => 60,
             Kind::Mill => 50,
             Kind::Tutor => 45,
@@ -1137,6 +1169,7 @@ impl Game {
         self.pool_c = 0;
         self.pool_a = 0;
         self.land_played = false;
+        self.extra_land = 0;
         self.shriek_used = false;
         self.floated = false;
         self.ledger = Ledger::default();
@@ -1291,6 +1324,7 @@ impl Game {
 
     pub fn end_turn(&mut self) {
         crate::prof!(21);
+        self.top_tutor_eot();
         for i in 0..self.creatures.len() {
             let p = &self.creatures[i];
             if p.card.map_or(false, |c| self.cd(c).kind == Kind::Hierarch) && !p.renowned && !p.sick {
@@ -1428,7 +1462,7 @@ impl Game {
             }
             if res.is_none() {
                 for c in self.hand.clone() {
-                    if !matches!(self.cd(c).kind, Kind::Medallion | Kind::Heartbeat | Kind::ShangChi) {
+                    if !matches!(self.cd(c).kind, Kind::Medallion | Kind::Heartbeat | Kind::ShangChi | Kind::Elixir) {
                         continue;
                     }
                     let mut probe = self.clone_game();
@@ -1472,7 +1506,8 @@ impl Game {
                     match cc.p.mode {
                         Mode::Traverse | Mode::Analyze => traverse_or_analyze = true,
                         Mode::Reunion => reunion = true,
-                        Mode::Archdruid | Mode::Rhythm | Mode::Evolution | Mode::Summons | Mode::Pact | Mode::None => {}
+                        Mode::Archdruid | Mode::Rhythm | Mode::Evolution | Mode::Summons | Mode::Pact | Mode::Chord
+                        | Mode::Uncage | Mode::None => {}
                     }
                 }
             }
@@ -1801,7 +1836,7 @@ impl Game {
 
     fn a_support(&mut self) -> bool {
         for c in self.hand.clone() {
-            if !matches!(self.cd(c).kind, Kind::Medallion | Kind::Heartbeat | Kind::Orb | Kind::ShangChi)
+            if !matches!(self.cd(c).kind, Kind::Medallion | Kind::Heartbeat | Kind::Orb | Kind::ShangChi | Kind::Elixir | Kind::MoleMan)
                 || self.support_held.contains(&c)
                 || !self.affordable(c, 0, true)
             {
@@ -1861,7 +1896,7 @@ impl Game {
 
     fn a_creature_tutor(&mut self) -> bool {
         for t in self.hand.clone() {
-            if !matches!(self.cd(t).p.mode, Mode::Archdruid | Mode::Rhythm | Mode::Summons | Mode::Pact) {
+            if !matches!(self.cd(t).p.mode, Mode::Archdruid | Mode::Rhythm | Mode::Summons | Mode::Pact | Mode::Chord | Mode::Uncage) {
                 continue;
             }
             let mut targets: Vec<C> = self.library.iter().copied()
@@ -1915,6 +1950,9 @@ impl Game {
         let c = lands.iter().copied().find(|&c| self.cd(c).is_forest).unwrap_or(lands[0]);
         remove_first(&mut self.hand, c);
         self.add_land(c, false);
+        if self.land_played {
+            self.extra_land -= 1;
+        }
         self.land_played = true;
         lg!(self, "play land {}", self.cd(c).name);
     }
@@ -2109,7 +2147,7 @@ impl Game {
     /// turn's land drop; it enters untapped and taps for mana like the rest.
     fn a_land_drop(&mut self) -> bool {
         crate::prof!(36);
-        if self.land_played || !self.hand.iter().any(|&c| self.cd(c).is_land) {
+        if (self.land_played && self.extra_land == 0) || !self.hand.iter().any(|&c| self.cd(c).is_land) {
             return false;
         }
         self.play_land();
@@ -2680,6 +2718,13 @@ impl Game {
     fn want_score(&self, c: C) -> i32 {
         let cc = self.cd(c);
         let k = cc.kind;
+        // haste for activations (Elixir, Shang-Chi) does what haste equipment does; Medallion used to score 1
+        if matches!(k, Kind::Elixir | Kind::ShangChi) {
+            return if !(self.has_kind(&self.hand, Kind::HasteEquip) || self.eq_on_bf().is_some()) { 90 } else { 3 };
+        }
+        if k == Kind::Medallion {
+            return if self.discount() == 0 && !self.has_kind(&self.hand, k) { 55 } else { 3 };
+        }
         if k == Kind::HasteEquip {
             return if !(self.has_kind(&self.hand, Kind::HasteEquip) || self.eq_on_bf().is_some()) { 90 } else { 3 };
         }
@@ -2714,8 +2759,14 @@ impl Game {
         if p.spawn != 0 {
             self.spawns += p.spawn;
         }
-        if p.take == Take::LandsAll {
-            let got: Vec<C> = top.iter().copied().filter(|&x| self.cd(x).is_land).collect();
+        if p.take == Take::LandsAll || p.take == Take::Choice {
+            // Winding Way names creature or land before the reveal: land when there's none in hand, else creature
+            // (paired, 30k rule games: always land +0.002, always creature +0.010, creature only when Keeper or an
+            // untapper is missing: same)
+            let creature = p.take == Take::Choice && self.hand.iter().any(|&x| self.cd(x).is_land);
+            let got: Vec<C> = top.iter().copied()
+                .filter(|&x| if creature { self.cd(x).is_creature } else { self.cd(x).is_land })
+                .collect();
             for &x in &got {
                 remove_first(&mut top, x);
                 self.hand.push(x);
@@ -2932,6 +2983,10 @@ impl Game {
             Mode::Rhythm => Some(((tc.mv - self.discount()).max(0), 2, true)),
             Mode::Summons => Some((self.spell_gen(self.cd(t)), 2, false)),
             Mode::Pact if tc.is_green => Some((0, 0, false)),
+            // X = the creature's mana value; Medallion lowers X like any generic cost. Convoke not modelled.
+            Mode::Chord => Some(((tc.mv - self.discount()).max(0), 3, true)),
+            Mode::Uncage if tc.mv >= 1 => Some(((tc.mv - self.discount()).max(0), 2, false)),
+            Mode::Uncage => None,
             Mode::Pact | Mode::Evolution | Mode::None => None,
         }
     }
@@ -2981,6 +3036,25 @@ impl Game {
         } else {
             self.hand.push(target);
         }
+        if self.cd(t).p.mode == Mode::Uncage {
+            // up to X creatures with mana value X and different names
+            let mv = self.cd(target).mv;
+            let mut got = vec![target];
+            while (got.len() as i32) < mv {
+                let next = self.tutor_pick(|g, c| {
+                    g.cd(c).is_creature && g.cd(c).mv == mv && !got.iter().any(|&x| g.cd(x).name_id == g.cd(c).name_id)
+                });
+                match next {
+                    Some(x) => {
+                        remove_first(&mut self.library, x);
+                        self.hand.push(x);
+                        got.push(x);
+                        lg!(self, "Uncage the Menagerie also -> {}", self.cd(x).name);
+                    }
+                    None => break,
+                }
+            }
+        }
         if self.cd(t).p.mode == Mode::Summons {
             if let Some(second) = self.summons_second(target) {
                 remove_first(&mut self.library, second);
@@ -3000,6 +3074,50 @@ impl Game {
         }
         if onto && self.creature_haste() {
             self.float_all();
+        }
+    }
+
+    /// The library creature a tutor takes first (the rule pilot's order), among those passing `ok`.
+    fn tutor_pick(&self, ok: impl Fn(&Game, C) -> bool) -> Option<C> {
+        let mut targets: Vec<C> = self.library.iter().copied().filter(|&c| ok(self, c)).collect();
+        targets.sort_by_key(|&c| {
+            let kind = self.cd(c).kind;
+            let priority = match kind {
+                Kind::Keeper if self.keepers() == 0 && !self.has_kind(&self.hand, kind) => 100,
+                Kind::Druid if !self.hand.iter().chain(&self.gy).any(|&x| is_untap_kind(self.cd(x).kind)) => 95,
+                Kind::ShangChi if self.eq_on_bf().is_none() => 90,
+                _ => self.want_score(c),
+            };
+            -priority
+        });
+        targets.first().copied()
+    }
+
+    /// Worldly Tutor at the end of the turn, with mana left over: the creature goes on top and is drawn next turn.
+    fn top_tutor_eot(&mut self) {
+        if self.result.is_some() || self.lost {
+            return;
+        }
+        for t in self.hand.clone() {
+            let tc = self.cd(t);
+            if tc.kind != Kind::TopTutor || !self.can_pay(self.spell_gen(tc), tc.green) {
+                continue;
+            }
+            let target = match self.tutor_pick(|g, c| g.cd(c).is_creature) {
+                Some(x) => x,
+                None => return,
+            };
+            remove_first(&mut self.hand, t);
+            self.pay(self.spell_gen(tc), tc.green);
+            remove_first(&mut self.library, target);
+            if self.whatif_depth == 0 {
+                self.shuffle();
+            }
+            self.library.push(target);
+            self.known_top += 1;
+            self.gy.push(t);
+            lg!(self, "end of turn: {} -> {} on top", tc.name, self.cd(target).name);
+            return;
         }
     }
 
@@ -3039,6 +3157,7 @@ impl Game {
             enchantments: self.enchantments.clone(),
             exile: self.exile.clone(),
             known_bottom: self.known_bottom,
+            known_top: self.known_top,
             sz: self.sz,
             s_sick: self.s_sick,
             s_hasted: self.s_hasted,
@@ -3065,6 +3184,7 @@ impl Game {
         self.enchantments = s.enchantments;
         self.exile = s.exile;
         self.known_bottom = s.known_bottom;
+        self.known_top = s.known_top;
         self.sz = s.sz;
         self.s_sick = s.s_sick;
         self.s_hasted = s.s_hasted;
@@ -3189,7 +3309,7 @@ impl Game {
         };
         let delir = self.delirium();
         let tutor = cheapest(self, &|c: &Card| c.kind == Kind::Tutor
-            && (matches!(c.p.mode, Mode::Reunion | Mode::Archdruid | Mode::Rhythm | Mode::Summons | Mode::Pact)
+            && (matches!(c.p.mode, Mode::Reunion | Mode::Archdruid | Mode::Rhythm | Mode::Summons | Mode::Pact | Mode::Chord | Mode::Uncage)
                 || (c.p.mode == Mode::Traverse && delir)));
         let keeper = self.gy.iter().copied().find(|&c| self.cd(c).kind == Kind::Keeper);
         if tutor.is_none() && keeper.is_none() {
@@ -3502,6 +3622,9 @@ impl Game {
                 self.pay(self.spell_gen(cc), cc.green);
                 self.draw();
                 self.gy.push(c);
+                if cc.p.extra_land {
+                    self.extra_land += 1;
+                }
                 lg!(self, "cast {}", cc.name);
                 return true;
             }
@@ -4358,6 +4481,12 @@ pub fn run_position(db: &'static Db, opts: &'static Opts, pos: &serde_json::Valu
                 Value::Null
             }
             "main_loop" => json!(g.main_loop()),
+            "land_drop" => json!(g.a_land_drop()),
+            "cantrip" => json!(g.a_cantrip()),
+            "end_turn" => {
+                g.end_turn();
+                Value::Null
+            }
             "check" => json!(g.check()),
             "float_all" => {
                 g.float_all();

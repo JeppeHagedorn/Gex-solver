@@ -24,12 +24,19 @@ KINDS: dict[str, tuple[str, dict]] = {
     # --- lands
     "Forest": ("land", {}),
     "Demolition Field": ("land", {}),
+    "Strip Mine": ("land", {}),
+    "Ominous Cemetery": ("land", {}),
+    "Trenchpost": ("land", {}),
+    # enters and sacrifices a land, taps for nothing: never played (cards.py exports it as a non-land blank)
+    "Glacial Chasm": ("blank_land", {}),
     # --- one-mana ramp
     "Llanowar Elves": ("dork", {"mana": 1}),
     "Elvish Mystic": ("dork", {"mana": 1}),
     "Fyndhorn Elves": ("dork", {"mana": 1}),
     "Birds of Paradise": ("dork", {"mana": 1}),
     "Boreal Druid": ("dork", {"mana": 1, "colorless": True}),
+    # colorless, or any color for legendary spells only (Shigeki): modelled as colorless (conservative)
+    "Delighted Halfling": ("dork", {"mana": 1, "colorless": True}),
     "Rift Sower": ("dork", {"mana": 1, "suspend": 2}),
     "Arbor Elf": ("arbor", {}),
     "Joraga Treespeaker": ("joraga", {}),
@@ -41,6 +48,10 @@ KINDS: dict[str, tuple[str, dict]] = {
     "Mesmeric Orb": ("orb", {}),
     "Shang-Chi, Master of Kung Fu": ("shang_chi", {}),
     "Rofellos's Gift": ("gift", {}),
+    # activation haste for creatures (Shigeki's spin, Llanowar Druid); its {1},{T} untap is not modelled
+    "Thousand-Year Elixir": ("elixir", {}),
+    # landfall: mill two
+    "Return of the Mole Man": ("mole_man", {}),
     "Wild Growth": ("land_aura", {"bonus": 1}),
     "Utopia Sprawl": ("land_aura", {"bonus": 1, "forest_only": True}),
     "Overgrowth": ("land_aura", {"bonus": 2}),
@@ -75,6 +86,11 @@ KINDS: dict[str, tuple[str, dict]] = {
     "Season of Renewal": ("regrowth", {"target": "season", "slots": 2}),
     "Wildwood Rebirth": ("regrowth", {"target": "creature"}),
     "Evolution Charm": ("regrowth", {"target": "creature", "mode": "evolution"}),
+    # MDFC: only the Recovery side is modelled (not played as a tapped land)
+    "Bala Ged Recovery // Bala Ged Sanctuary": ("regrowth", {"target": "any"}),
+    # the commander-to-hand mode / entwine is not modelled
+    "Road of Return": ("regrowth", {"target": "permanent"}),
+    "Nature's Spiral": ("regrowth", {"target": "permanent"}),
     # --- self mill. take: permanent | land | lands_all
     "Mulch": ("mill", {"n": 4, "take": "lands_all"}),
     "Midnight Tilling": ("mill", {"n": 4, "take": "permanent"}),
@@ -83,6 +99,8 @@ KINDS: dict[str, tuple[str, dict]] = {
     "Malevolent Rumble": ("mill", {"n": 4, "take": "permanent", "spawn": 1}),
     "Satyr Wayfinder": ("mill", {"n": 4, "take": "land"}),
     "Town Greeter": ("mill", {"n": 4, "take": "land"}),
+    # creature or land, named before the reveal (land with no land in hand)
+    "Winding Way": ("mill", {"n": 4, "take": "choice"}),
     "Shriekhorn": ("shriekhorn", {"charges": 3, "n": 2}),
     # --- haste equipment
     "Lightning Greaves": ("haste_equip", {"equip": 0}),
@@ -102,8 +120,13 @@ KINDS: dict[str, tuple[str, dict]] = {
     "Shared Summons": ("tutor", {"mode": "summons"}),
     "Summoner's Pact": ("tutor", {"mode": "pact"}),
     "The Huntsman's Redemption": ("saga_tutor", {}),
+    "Chord of Calling": ("tutor", {"mode": "chord"}),
+    "Uncage the Menagerie": ("tutor", {"mode": "uncage"}),
+    # creature on top of the library, cast at the end of the turn with spare mana
+    "Worldly Tutor": ("top_tutor", {}),
     # --- misc
     "Kenrith's Transformation": ("cantrip", {}),
+    "Explore": ("cantrip", {"extra_land": True}),
     # creatures with no goldfish text: castable as sacrifice fodder
     "Spore Frog": ("body", {}),
     "Voracious Varmint": ("body", {}),
@@ -112,7 +135,11 @@ KINDS: dict[str, tuple[str, dict]] = {
 
 # Known cards that do nothing in a goldfish game (no notice printed for these)
 KNOWN_BLANK = {"Beast Within", "Lignify", "Lizard, Connors's Curse", "Trickster's Elk",
-               "Oblivion Stone", "Wear Down", "Autumn's Veil", "Fog", "Seedtime"}
+               "Oblivion Stone", "Wear Down", "Autumn's Veil", "Fog", "Seedtime",
+               # gex list: interaction / protection, nothing to do in a goldfish
+               "All Is Dust", "Dosan the Falling Leaf", "Elephant Grass", "Veil of Summer",
+               # Reap returns X cards, X = black permanents of an opponent: 0 in a goldfish
+               "Reap"}
 
 # Cards that count as lands for mulligan/land-count purposes
 LANDISH = {"Traverse the Ulvenwald", "Analyze the Pollen"}
@@ -166,7 +193,8 @@ def make_card(name: str, uid: int = 0) -> Card:
     mana_cost = o["mana_cost"] if o["mana_cost"] is not None else (o["faces"][0]["mana_cost"] if o.get("faces") else "")
     c.gen, c.green = parse_cost(mana_cost)
     c.mv = int(o.get("cmc") or 0)
-    tl = o["type_line"] or ""
+    # a modal double-faced card has its front face's characteristics everywhere but the battlefield
+    tl = (o["faces"][0]["type_line"] if o.get("faces") else o["type_line"]) or ""
     left, _, right = tl.partition("—")
     c.types = frozenset(left.split())
     c.subtypes = frozenset(right.split())
@@ -182,6 +210,10 @@ def make_card(name: str, uid: int = 0) -> Card:
     c.is_legendary = "Legendary" in c.types
     c.is_elf = "Elf" in c.subtypes
     kind, p = KINDS.get(name, ("land" if c.is_land else "blank", {}))
+    if kind == "blank_land":
+        # a land the pilot must never play (Glacial Chasm): still a Land for delirium, never for land drops
+        kind = "blank"
+        c.is_land = c.is_basic = c.is_forest = False
     c.kind = kind
     c.p = p
     return c
