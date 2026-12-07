@@ -44,7 +44,10 @@ def ensure_built(quiet=False):
         raise RuntimeError("cargo build failed:\n" + r.stderr[-4000:])
 
 
-def card_json(c):
+def card_json(c, opts=None):
+    if c.name == "Reap" and opts is not None and getattr(opts, "black_permanents", 0) > 0:
+        # Reap: up to X cards of any kind, X = black permanents of the targeted opponent
+        return {**card_json(c), "kind": "regrowth", "p": {"target": "any", "slots": opts.black_permanents}}
     return {"uid": c.uid, "name": c.name, "gen": c.gen, "green": c.green, "mv": c.mv,
             "types": sorted(c.types), "subtypes": sorted(c.subtypes), "is_land": c.is_land, "is_basic": c.is_basic,
             "is_forest": c.is_forest, "is_creature": c.is_creature, "is_permanent": c.is_permanent,
@@ -56,7 +59,7 @@ def opts_json(o):
             "keeper_early": o.keeper_early, "mulligan": o.mulligan, "mc": o.mc, "mc_rollouts": o.mc_rollouts,
             "mc_mulligan": o.mc_mulligan, "plan": o.plan, "plan_samples": o.plan_samples,
             "plan_horizon": o.plan_horizon, "keeper_combo_only": o.keeper_combo_only,
-            "mull_pilot": o.mull_pilot,
+            "mull_pilot": o.mull_pilot, "protect": o.protect,
             "mull_table": {str(k): v for k, v in o.mull_table.items()} if o.mull_table else None}
 
 
@@ -71,7 +74,7 @@ def run(req):
 
 def request(path, opts, task, **kw):
     deck, cmd = load_decklist(path, quiet=True)
-    return run({"task": task, "deck": [card_json(c) for c in deck], "commander": card_json(cmd),
+    return run({"task": task, "deck": [card_json(c, opts) for c in deck], "commander": card_json(cmd),
                 "opts": opts_json(opts), **kw})
 
 

@@ -85,6 +85,10 @@ def main():
     ap.add_argument("--keeper-combo-only", action="store_true",
                     help="Keeper of Progenitus may only enter the battlefield on the turn you go infinite")
     ap.add_argument("--no-plan", action="store_true", help="turn off the lookahead planner (about 10x faster)")
+    ap.add_argument("--protect", action="store_true",
+                    help="a combo only counts with Dosan the Falling Leaf on the battlefield or Veil of Summer in hand")
+    ap.add_argument("--black-permanents", type=int, default=0, metavar="N",
+                    help="Reap returns up to N cards (black permanents of an opponent; default 0: Reap is blank)")
     ap.add_argument("--plan-horizon", type=int, default=2,
                     help="planner scores plans by 'infinite within N turns', counting this one (default 2)")
     ap.add_argument("--plan-samples", type=int, default=48, help="sampled draws per plan (default 48; 12 is 4x faster for --no-mc, ~0.02 turns worse)")
@@ -94,7 +98,7 @@ def main():
                 hierarch_connect=a.hierarch_connect, mc=not a.no_mc, mc_rollouts=a.mc_rollouts,
                 mc_mulligan=not a.mc_rules_mulligan, plan=not a.no_plan, plan_horizon=a.plan_horizon,
                 keeper_combo_only=a.keeper_combo_only,
-                plan_samples=a.plan_samples)
+                plan_samples=a.plan_samples, protect=a.protect, black_permanents=a.black_permanents)
 
     def deck_opts(path):
         if not opts.mc or not opts.mc_mulligan:

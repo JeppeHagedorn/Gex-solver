@@ -30,12 +30,15 @@ def main():
     ap.add_argument("--keeper-combo-only", action="store_true")
     ap.add_argument("--no-mulligan", action="store_true")
     ap.add_argument("--max-turns", type=int, default=12)
+    ap.add_argument("--protect", action="store_true")
+    ap.add_argument("--black-permanents", type=int, default=0)
     ap.add_argument("--diag", type=int, metavar="TURN", help="print the combo check's verdict after each step of TURN")
     ap.add_argument("--all", action="store_true", help="also print 'play land' / 'tap everything' steps")
     a = ap.parse_args()
 
     opts = Opts(max_turns=a.max_turns, mc=not a.no_mc, plan=not a.no_plan,
-                keeper_combo_only=a.keeper_combo_only, mulligan=not a.no_mulligan)
+                keeper_combo_only=a.keeper_combo_only, mulligan=not a.no_mulligan,
+                protect=a.protect, black_permanents=a.black_permanents)
     if opts.mc:  # same mulligan table as the viewer and CLI (cached in data/mulligan_tables.json)
         opts = dataclasses.replace(opts, mull_table=calibrate_cached(a.deck, opts, log=lambda *x: None))
     tr = engine.trace(a.deck, a.seed, opts, snaps=a.diag is not None)

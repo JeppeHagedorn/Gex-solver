@@ -40,9 +40,11 @@ def main():
     ap.add_argument("--with", dest="repl", default=None, help="replace with this card instead of a blank")
     ap.add_argument("--only", nargs="*", default=None, help="only these cards")
     ap.add_argument("--jobs", type=int, default=0)
+    ap.add_argument("--protect", action="store_true")
+    ap.add_argument("--black-permanents", type=int, default=0)
     a = ap.parse_args()
 
-    opts = Opts(mc=a.pilot == "mc", plan=a.pilot != "rule")
+    opts = Opts(mc=a.pilot == "mc", plan=a.pilot != "rule", protect=a.protect, black_permanents=a.black_permanents)
     if a.pilot == "mc":
         from shigeki_sim.mulligan import calibrate_cached
         opts = dataclasses.replace(opts, mull_table=calibrate_cached(a.decklist, opts, log=lambda *x: None))
@@ -51,11 +53,11 @@ def main():
     max_t = opts.max_turns + 1
 
     def run(cards):
-        out = engine.run({"task": "sim", "deck": cards, "commander": engine.card_json(cmd),
+        out = engine.run({"task": "sim", "deck": cards, "commander": engine.card_json(cmd, opts),
                           "opts": engine.opts_json(opts), "seeds": seeds, "jobs": a.jobs})
         return [g[0] if g[0] is not None else max_t for g in out["games"]]
 
-    base_json = [engine.card_json(c) for c in deck]
+    base_json = [engine.card_json(c, opts) for c in deck]
     t0 = time.time()
     base = run(base_json)
     mean0 = sum(base) / len(base)
@@ -74,7 +76,7 @@ def main():
             r = make_card(a.repl, deck[i].uid)
             if r.name == name:
                 continue
-            cards[i] = engine.card_json(r)
+            cards[i] = engine.card_json(r, opts)
         else:
             cards[i] = blank_json(deck[i].uid)
         res = run(cards)

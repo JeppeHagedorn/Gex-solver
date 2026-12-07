@@ -18,5 +18,7 @@ class Opts:
     plan_samples: int = 48              # sampled draws per plan (12 is 4x faster for the planner pilot, ~0.02 turns worse)
     plan_horizon: int = 2               # plans are scored by "infinite within this many turns" (incl. this one)
     keeper_combo_only: bool = False     # Keeper may only enter the battlefield on the turn we go infinite
+    protect: bool = False               # a combo only counts with Dosan on the battlefield or Veil of Summer in hand
+    black_permanents: int = 0           # Reap returns this many cards (black permanents of the targeted opponent)
     mull_pilot: int = 0                 # mulligan rollouts' pilot: 0 rule, 1 planner, 2 planner + Monte Carlo
     mull_table: dict | None = None      # expected turn after mulliganing to depth n (mulligan.calibrate_cached)

@@ -25,6 +25,8 @@ pub struct Opts {
     pub mull_table: Option<Vec<Option<f64>>>,
     /// pilot of the mulligan rollouts (keep values, calibration): 0 rule pilot, 1 planner, 2 planner + Monte Carlo
     pub mull_pilot: u8,
+    /// a combo only counts when protected: Dosan the Falling Leaf on the battlefield or Veil of Summer in hand
+    pub protect: bool,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -982,6 +984,7 @@ impl Game {
             Kind::Elixir | Kind::ShangChi => 35,
             Kind::TopTutor => 45,
             Kind::MoleMan => 20,
+            Kind::Dosan | Kind::Veil if self.opts.protect => 40,
             Kind::Fetch => 60,
             Kind::Mill => 50,
             Kind::Tutor => 45,
@@ -1431,9 +1434,74 @@ impl Game {
         true
     }
 
+    /// --protect: Dosan on the battlefield (no instants on our turn) or Veil of Summer in hand (cast with the
+    /// loop's mana in response to a counterspell; its {G} is not reserved)
+    fn protected(&self) -> bool {
+        self.creatures.iter().any(|p| p.card.map_or(false, |c| self.cd(c).kind == Kind::Dosan))
+            || self.has_kind(&self.hand, Kind::Veil)
+    }
+
+    /// --protect, not protected yet: cast Dosan from hand, tutor it (onto the battlefield, or to hand and cast) or
+    /// regrow Dosan (then cast) or Veil of Summer from the graveyard, when the combo still starts after paying.
+    fn protect_then_check(&mut self) -> bool {
+        // (tutor or regrowth, the protection card)
+        let mut ways: Vec<(Option<C>, C)> = Vec::new();
+        if let Some(d) = self.hand.iter().copied().find(|&c| self.cd(c).kind == Kind::Dosan) {
+            ways.push((None, d));
+        } else if let Some(d) = self.library.iter().copied().find(|&c| self.cd(c).kind == Kind::Dosan) {
+            for t in self.hand.clone() {
+                if self.cd(t).kind == Kind::Tutor && self.tutor_options(t, d).map_or(false, |o| self.can_pay(o.0, o.1)) {
+                    ways.push((Some(t), d));
+                }
+            }
+        }
+        for x in self.gy.clone() {
+            if !matches!(self.cd(x).kind, Kind::Dosan | Kind::Veil) {
+                continue;
+            }
+            for r in self.hand.clone() {
+                let rc = self.cd(r);
+                if rc.kind == Kind::Regrowth && rc.p.mill == 0 && regrowth_ok(rc, self.cd(x)) {
+                    ways.push((Some(r), x));
+                }
+            }
+        }
+        for (t, d) in ways {
+            let go = |g: &mut Game| -> bool {
+                if let Some(t) = t {
+                    if g.cd(t).kind == Kind::Regrowth {
+                        if !g.m_regrow(t, d) {
+                            return false;
+                        }
+                        return g.cd(d).kind == Kind::Veil || g.m_cast(d);
+                    }
+                    let o = g.tutor_options(t, d).unwrap();
+                    g.do_tutor(t, d, o);
+                    if o.2 {
+                        return true;
+                    }
+                }
+                g.m_cast(d)
+            };
+            let mut probe = self.clone_game();
+            probe.quiet = true;
+            probe.whatif_depth += 1;
+            if !go(&mut probe) || !probe.check_once() {
+                continue;
+            }
+            go(self);
+            lg!(self, "protection first ({}): no instants on our turn / no counterspells while we go off", self.cd(d).name);
+            return self.check_once();
+        }
+        false
+    }
+
     fn check_once(&mut self) -> bool {
         if self.lost {
             return false;
+        }
+        if self.opts.protect && self.result.is_none() && !self.protected() {
+            return self.protect_then_check();
         }
         crate::prof!(18);
         if self.result.is_some() {
@@ -1840,7 +1908,8 @@ impl Game {
 
     fn a_support(&mut self) -> bool {
         for c in self.hand.clone() {
-            if !matches!(self.cd(c).kind, Kind::Medallion | Kind::Heartbeat | Kind::Orb | Kind::ShangChi | Kind::Elixir | Kind::MoleMan)
+            let dosan = self.cd(c).kind == Kind::Dosan && self.opts.protect && !self.protected();
+            if !(dosan || matches!(self.cd(c).kind, Kind::Medallion | Kind::Heartbeat | Kind::Orb | Kind::ShangChi | Kind::Elixir | Kind::MoleMan))
                 || self.support_held.contains(&c)
                 || !self.affordable(c, 0, true)
             {
@@ -3101,6 +3170,7 @@ impl Game {
                 Kind::Keeper if self.keepers() == 0 && !self.has_kind(&self.hand, kind) => 100,
                 Kind::Druid if !self.hand.iter().chain(&self.gy).any(|&x| is_untap_kind(self.cd(x).kind)) => 95,
                 Kind::ShangChi if self.eq_on_bf().is_none() => 90,
+                Kind::Dosan if self.opts.protect && !self.protected() && !self.has_kind(&self.hand, kind) => 85,
                 _ => self.want_score(c),
             };
             -priority

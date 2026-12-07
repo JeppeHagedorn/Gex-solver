@@ -3,6 +3,28 @@
 Goldfish simulator for the Shigeki, Jukai Visionary EDH deck in `decklist.txt` (plan: `primer.txt`). Goal: the
 average turn the deck makes infinite mana, so decklists can be compared. User-facing docs: `README.md`.
 
+**This repository is a fork** (JeppeHagedorn/gex-solver) of auxermen/shigeki-solver at `833e122`. Its owner's list
+is `decklist_gex.txt` (maybeboard `maybeboard_gex.txt`, not a deck: no commander); `decklist.txt` is upstream's
+list and still the reference for the baseline table below. Fork changes are listed in README "Changes in this
+fork". In this cloud container cargo *is* on the PATH (the PowerShell note below is upstream's Windows setup).
+
+## Fork notes
+- New kinds: `elixir` (activation haste, artifact or creature: `creature_haste`), `mole_man` (landfall mill 2 in
+  `add_land`), `top_tutor` (Worldly Tutor, `top_tutor_eot` from `end_turn`; `known_top` keeps it on top through
+  `determinize`, and draw / mill / shuffle shrink or reset it). Tutor modes `chord` (onto the battlefield), `uncage`
+  (`do_tutor` adds more same-MV creatures via `tutor_pick`), `weird` (X = 1), `legend` (Shang-Chi only). Mill
+  `take: choice` (Winding Way) / `none`. Cantrip `extra_land` (`Game::extra_land`, reset each turn).
+- `extra_recursion(r, used)`: the other slots of a multi-target regrowth (slots, `land_slots`, `fetch_modes`) after
+  `a_regrow_shigeki` / `a_regrowth_value`; `a_big_recursion` casts Pull Through / Confluence for value. Because
+  `a_regrow_shigeki` (a `PLAIN_ACTS` id) can now return other cards, `mill_first` gives up when the aura it found
+  was returned only on its copy (it panicked in `cast_land_aura`).
+- `bottom_value` / `want_score` cover Medallion, Elixir, Shang-Chi, Worldly, Mole Man (they fell to the defaults).
+- `cards.py`: MDFCs use the front face's type line; `blank_land` exports a land as a non-land blank (Glacial Chasm).
+- Tools: `tools/ab.py` (paired A/B: engine reads env var `AB` in a temporary check), `tools/swaps.py` (each
+  candidate in place of a goldfish-blank slot, comparable with `card_value.py`).
+- Measured, not kept: Winding Way always-land (+0.002), always-creature (+0.010), creature-only-when-missing-a-piece
+  (same as the kept rule). Crop Rotation as ramp (−0.006 ± 0.005, so it's held).
+
 ## Layout
 The engine is Rust (`engine/`); Python (`shigeki_sim/`) is the card data, CLI, viewer server and tools, and talks to
 the engine through `shigeki_sim/engine.py` (JSON over stdin/stdout; it runs `cargo build --release` itself when

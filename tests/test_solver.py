@@ -26,6 +26,7 @@ class Pos:
         self.pool_g = self.pool_c = self.forests_floated = 0
         self.pool_a = self.pact_due = 0
         self.land_played = False
+        self.opts = Opts()
         self.after = None
 
     def run(self, *ops):
@@ -57,9 +58,9 @@ class Pos:
             if "cards" in op:
                 op["cards"] = [next(i for i, card in enumerate(deck) if card.name == name) for name in op["cards"]]
             req_ops.append(op)
-        out = engine.run({"task": "position", "deck": [engine.card_json(c) for c in deck],
+        out = engine.run({"task": "position", "deck": [engine.card_json(c, self.opts) for c in deck],
                           "commander": engine.card_json(make_card("Shigeki, Jukai Visionary", 1)),
-                          "opts": engine.opts_json(Opts()), "position": pos, "ops": req_ops})["results"]
+                          "opts": engine.opts_json(self.opts), "position": pos, "ops": req_ops})["results"]
         self.after = out[-1]["state"]
         return out
 
@@ -816,6 +817,34 @@ def test_pull_through_the_weft_and_verdant_confluence():
     g.library = ["Forest"] * 5
     g.run({"op": "main_loop"})
     assert len(g.after["lands"]) == 9 and any(c[1] == "Keeper of Progenitus" for c in g.after["hand"])  # Shigeki, Keeper, a basic
+
+
+def test_reap_needs_black_permanents():
+    g = state(11, hand=["Llanowar Druid"], gy=["Reap"], creatures=["Shang-Chi, Master of Kung Fu"])
+    assert find_combo(g) is None  # no black permanents: Reap returns nothing
+    g = state(11, hand=["Llanowar Druid"], gy=["Reap"], creatures=["Shang-Chi, Master of Kung Fu"])
+    g.opts = Opts(black_permanents=1)
+    assert find_combo(g) is not None
+
+
+def test_protect_casts_dosan_or_regrows_veil_before_going_off():
+    def pos():
+        g = state(12, hand=["Llanowar Druid"], gy=["Regrowth"], creatures=["Shang-Chi, Master of Kung Fu"])
+        g.floated, g.opts = True, Opts(protect=True)
+        return g
+    g = pos()
+    assert g.run({"op": "check"})[-1]["value"] is False  # unprotected
+    g = pos()
+    g.pool_g = 2
+    g.hand.append("Dosan the Falling Leaf")
+    assert g.run({"op": "check"})[-1]["value"] is False  # can't pay for Dosan
+    g = pos()
+    g.hand.append("Dosan the Falling Leaf")
+    assert g.run({"op": "check"})[-1]["value"] is True
+    assert any(c["name"] == "Dosan the Falling Leaf" for c in g.after["creatures"])
+    g = pos()
+    g.hand.append("Veil of Summer")
+    assert g.run({"op": "check"})[-1]["value"] is True
 
 if __name__ == "__main__":
     for name, f in list(globals().items()):

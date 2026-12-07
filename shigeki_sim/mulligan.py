@@ -30,6 +30,8 @@ def calibrate_cached(path, opts, jobs=0, log=print):
         h.update(f.read_bytes())
     h.update(repr((opts.max_turns, opts.draw_first_turn, opts.hierarch_connect, opts.keeper_early,
                    opts.keeper_combo_only, opts.mc_rollouts)).encode())
+    if opts.protect or opts.black_permanents:
+        h.update(repr((opts.protect, opts.black_permanents)).encode())
     if opts.mull_pilot:
         h.update(repr((opts.mull_pilot, opts.plan, opts.plan_samples, opts.plan_horizon)).encode())
     key = h.hexdigest()

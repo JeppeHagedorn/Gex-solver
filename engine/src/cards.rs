@@ -9,7 +9,7 @@ pub enum Kind {
     Shigeki, Land, Dork, Arbor, Joraga, Hierarch, Molt, Rock, LandAura, Fetch, Untapper, Druid, Keeper,
     Regrowth, Mill, Shriekhorn, HasteEquip, Tutor, SagaTutor, Cantrip, Body, Blank,
     Medallion, Heartbeat, Orb, ShangChi, Gift,
-    Elixir, MoleMan, TopTutor,
+    Elixir, MoleMan, TopTutor, Dosan, Veil,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -135,6 +135,7 @@ fn kind_of(s: &str) -> Kind {
         "medallion" => Kind::Medallion, "heartbeat" => Kind::Heartbeat, "orb" => Kind::Orb,
         "shang_chi" => Kind::ShangChi, "gift" => Kind::Gift,
         "elixir" => Kind::Elixir, "mole_man" => Kind::MoleMan, "top_tutor" => Kind::TopTutor,
+        "dosan" => Kind::Dosan, "veil" => Kind::Veil,
         other => panic!("unknown card kind {other}"),
     }
 }

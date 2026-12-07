@@ -149,6 +149,9 @@ KINDS: dict[str, tuple[str, dict]] = {
     "Worldly Tutor": ("top_tutor", {}),
     "Weird Harvest": ("tutor", {"mode": "weird"}),
     "Time of Need": ("tutor", {"mode": "legend"}),
+    # --- protection: only with --protect (a combo counts only with Dosan out or Veil in hand); else never cast
+    "Dosan the Falling Leaf": ("dosan", {}),
+    "Veil of Summer": ("veil", {}),
     # --- misc
     # held for a real creature (removal), like the other interaction; as a 2-mana cantrip it is goldfish ramp-neutral
     "Kenrith's Transformation": ("blank", {}),
@@ -163,8 +166,8 @@ KINDS: dict[str, tuple[str, dict]] = {
 KNOWN_BLANK = {"Beast Within", "Lignify", "Lizard, Connors's Curse", "Trickster's Elk",
                "Oblivion Stone", "Wear Down", "Autumn's Veil", "Fog", "Seedtime",
                # gex list: interaction / protection, nothing to do in a goldfish
-               "All Is Dust", "Dosan the Falling Leaf", "Elephant Grass", "Veil of Summer",
-               # Reap returns X cards, X = black permanents of an opponent: 0 in a goldfish
+               "All Is Dust", "Elephant Grass",
+               # Reap returns X cards, X = black permanents of an opponent: blank unless --black-permanents N
                "Reap",
                # gex maybeboard: interaction / out of scope for a goldfish
                "Abundance", "Blessed Respite", "Fecund Greenshell", "Foundation Breaker", "Gemrazer",

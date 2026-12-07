@@ -45,6 +45,8 @@ struct OptsJson {
     mull_table: Option<std::collections::BTreeMap<String, f64>>,
     #[serde(default)]
     mull_pilot: u8,
+    #[serde(default)]
+    protect: bool,
 }
 
 #[derive(Deserialize)]
@@ -94,6 +96,7 @@ fn to_opts(o: OptsJson) -> Opts {
         keeper_combo_only: o.keeper_combo_only,
         mull_table,
         mull_pilot: o.mull_pilot,
+        protect: o.protect,
     }
 }
 

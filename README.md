@@ -2,6 +2,17 @@
 
 Monte Carlo estimate of **the turn this Shigeki deck makes infinite mana**, for comparing decklists.
 
+> **This copy** is a fork of [auxermen/shigeki-solver](https://github.com/auxermen/shigeki-solver) (imported at
+> `833e122`), set up for the list in `decklist_gex.txt` (maybeboard: `maybeboard_gex.txt`). What it adds is
+> listed under [Changes in this fork](#changes-in-this-fork). Quick start for this list:
+>
+> ```
+> python3 -m shigeki_sim decklist_gex.txt                                   # Monte Carlo pilot
+> python3 tools/card_value.py decklist_gex.txt -n 40000                     # turns each card saves (rule pilot)
+> python3 tools/swaps.py decklist_gex.txt maybeboard_gex.txt -n 40000       # turns each maybeboard card would save
+> python3 tools/ab.py decklist_gex.txt X -n 20000                           # paired A/B of an engine switch (AB=X)
+> ```
+
 ```
 python3 -m shigeki_sim decklist.txt                      # 10,000 games, all CPU cores, Monte Carlo pilot (~1 min)
 python3 -m shigeki_sim decklist.txt --no-mc              # rule-based pilot: ~25 s, ~0.25 turns slower
@@ -245,6 +256,53 @@ mostly keeps hands with an untapper in them. Caveats:
 * Colorless mana is tracked for Sol Ring, Demolition Field, Boreal Druid and Eldrazi Spawn. "Any color" mana counts as green.
 * About 0.1 turns is the smallest difference worth trusting at 20k games. Check the "significant" line.
 
+## Changes in this fork
+
+Card support (oracle text checked on Scryfall):
+
+* **Thousand-Year Elixir** (`elixir`): activation haste for creatures, like Shang-Chi without the mana (Shigeki's
+  spin, Llanowar Druid). Its `{1},{T}` untap is not modelled. **Surrak and Goreclaw** uses the same kind (haste for
+  creatures entering after it).
+* **Return of the Mole Man** (`mole_man`): every land entering mills two.
+* **Chord of Calling** (tutor `chord`, X = the creature's mana value, onto the battlefield; convoke not modelled),
+  **Uncage the Menagerie** (`uncage`: up to X creatures with mana value X, e.g. Llanowar Druid + Shang-Chi for 4),
+  **Weird Harvest** (`weird`, X = 1 only), **Time of Need** (`legend`: Shang-Chi).
+* **Worldly Tutor** (`top_tutor`): cast at the end of the turn with spare mana; the creature is drawn next turn.
+  The Monte Carlo pilot's reshuffles keep a known top card in place (`known_top`).
+* **Explore** (`cantrip` with `extra_land`), **Winding Way** (mill `take: choice`: names land with no land in hand,
+  else creature; always-land and always-creature measured worse), **Aftermath Analyst** (mill only; the sacrifice
+  is not modelled).
+* **Bala Ged Recovery** (regrowth; the land side is not played), **Road of Return** (regrowth of a permanent; the
+  commander-to-hand mode and entwine are not modelled), **Pull Through the Weft** (two permanents + up to two
+  graveyard lands onto the battlefield), **Verdant Confluence** (three modes: permanents worth a mode, the rest fetch
+  basics), plus Revive the Shire, Nature's Spiral, Unnatural Restoration, Survivors' Bond.
+* **Delighted Halfling** as a colorless dork (conservative: it makes any color for Shigeki); Strip Mine, Ominous
+  Cemetery, Trenchpost, Command Beacon, Eden as colorless lands; **Glacial Chasm** is never played.
+* Ramp from the maybeboard: Fertile Ground, Wolfwillow Haven, Shimmerwilds Growth (land auras), Untamed Wilds,
+  Shared Roots, Glimpse the Core, Sakura-Tribe Elder (basic fetches), Roots of Wisdom, Dredger's Insight (mills).
+* Modal double-faced cards use their front face's types (Bala Ged Recovery used to read as a land).
+* **Held**: Crop Rotation (cast as ramp it measured −0.006 ± 0.005 turns on the gex list) and Kenrith's
+  Transformation are blank, like the other interaction. Reap is blank (no opponents with black permanents).
+  Not modelled at all: Krosan Restorer, Restore, Tooth and Nail, Wrenn and Seven, Codex Shredder.
+
+Pilot changes (paired over the same seeds; rule = `--no-mc --no-plan`, planner = `--no-mc`):
+
+* **Support permanents valued**: Emerald Medallion, Thousand-Year Elixir, Shang-Chi, Worldly Tutor and Mole Man
+  used to fall through to the default bottom value (bottomed after a mulligan like a blank) and a want score of 1
+  (never taken from Midnight Tilling and the like, never a regrowth target); the Monte Carlo rollouts inherit this.
+  Gex list: rule −0.051 ± 0.005 (30k games), planner −0.043 ± 0.012 (4k).
+* **Multi-target recursion**: Call Damage Control, Season of Renewal, gifted Peerless Recycling, Pull Through the
+  Weft and Verdant Confluence used their extra slots only inside the combo; regrowing Shigeki or a value target now
+  also returns the best other legal cards (and Pull's lands / Confluence's basics). Gex list: rule −0.013 ± 0.002,
+  planner −0.012 ± 0.006; `decklist.txt`: rule −0.014 ± 0.002.
+* The `{0}` equip crash (Lightning Greaves) was already fixed upstream at the import.
+
+| `decklist_gex.txt` | mean turn |
+|---|---|
+| rule, `-n 10000 --seed 1 --no-mc --no-plan` | 6.415 |
+| planner, `-n 2000 --seed 1 --no-mc` | 5.83 |
+| Monte Carlo, `-n 400 --seed 11` (smoke test) | 5.53 |
+
 ## Adding / changing cards
 
 1. Put the card in a decklist and run `python3 tools/fetch_oracle.py yourlist.txt`. This adds its cost and type
@@ -257,6 +315,7 @@ mostly keeps hands with an untapper in them. Caveats:
    ```
    Templates: `dork`, `rock`, `land_aura`, `fetch`, `untapper`, `druid`, `keeper`, `regrowth`, `mill`,
    `shriekhorn`, `haste_equip`, `tutor`, `saga_tutor`, `cantrip`, `body`, `land`, `medallion`, `heartbeat`, `orb`,
-   `shang_chi`, `gift`. Cards without an entry are "blank" (never cast), and the run prints a note listing them.
+   `shang_chi`, `gift`, `elixir`, `mole_man`, `top_tutor`, `blank_land`. Regrowth params `slots`, `land_slots`,
+   `fetch_modes`; tutor modes `chord`, `uncage`, `weird`, `legend`; mill `take: choice | none`; cantrip `extra_land`. Cards without an entry are "blank" (never cast), and the run prints a note listing them.
 3. Cards that don't fit a template need code in `engine/src/game.rs` (and in `engine/src/solver.rs` if they affect
    combos), plus their kind in `engine/src/cards.rs`.
