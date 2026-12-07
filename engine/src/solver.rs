@@ -496,7 +496,7 @@ fn find_combo_raw(g: &Game, mut diag: Option<&mut Diag>) -> Option<ComboRes> {
                         }
                         let mut net = base - cost(r0) - 2;
                         let mut r0_druid = None;
-                        if cd(r0).p.slots == 2 {
+                        if cd(r0).p.slots >= 2 {
                             for &u in s.iter() {
                                 if cd(u).kind == Kind::Druid && regrowth_ok(cd(r0), cd(u)) {
                                     r0_druid = Some(u);

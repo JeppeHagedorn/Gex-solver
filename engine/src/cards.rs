@@ -19,10 +19,10 @@ pub enum What { Basics, Forests, All }
 pub enum Target { Any, Green, Permanent, Creature, CreatureLand, Cdc, Season, None }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum Take { Permanent, Land, LandsAll, Choice }
+pub enum Take { Permanent, Land, LandsAll, Choice, Nothing }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum Mode { Traverse, Analyze, Reunion, Archdruid, Rhythm, Evolution, Summons, Pact, Chord, Uncage, None }
+pub enum Mode { Traverse, Analyze, Reunion, Archdruid, Rhythm, Evolution, Summons, Pact, Chord, Uncage, Weird, Legend, None }
 
 /// Card params (cards.py KINDS). Absent keys are 0 / false / None, matching how the Python code tests them
 /// (`p.get(...)` truthiness; every present numeric value is non-zero, checked on load).
@@ -54,6 +54,10 @@ pub struct Params {
     pub equip: i32,
     pub mode: Mode,
     pub extra_land: bool,
+    /// Pull Through the Weft: lands returned from the graveyard to the battlefield tapped
+    pub land_slots: i32,
+    /// Verdant Confluence: modes not spent on regrowth fetch a basic land tapped
+    pub fetch_modes: bool,
 }
 
 pub const T_LAND: u16 = 1;
@@ -148,7 +152,7 @@ fn params(p: &serde_json::Map<String, Value>) -> Params {
     for (k, v) in p.iter() {
         let known = matches!(k.as_str(), "mana" | "colorless" | "suspend" | "bonus" | "forest_only" | "n" | "tapped" | "threshold_n"
             | "kicked_n" | "to_hand" | "alt_sac" | "sac_land" | "sac_lands" | "any_land" | "forest_search" | "what" | "target" | "slots" | "clue" | "mill"
-            | "take" | "spawn" | "charges" | "equip" | "mode" | "extra_land");
+            | "take" | "spawn" | "charges" | "equip" | "mode" | "extra_land" | "land_slots" | "fetch_modes");
         assert!(known, "unknown card param {k}");
         // a 0 used to mean "absent" in Python's truthiness checks; equip is only ever used as a cost (Lightning
         // Greaves: equip {0})
@@ -196,6 +200,7 @@ fn params(p: &serde_json::Map<String, Value>) -> Params {
             Some("land") => Take::Land,
             Some("lands_all") => Take::LandsAll,
             Some("choice") => Take::Choice,
+            Some("none") => Take::Nothing,
             Some("permanent") | None => Take::Permanent,
             Some(o) => panic!("take={o}"),
         },
@@ -213,10 +218,14 @@ fn params(p: &serde_json::Map<String, Value>) -> Params {
             Some("pact") => Mode::Pact,
             Some("chord") => Mode::Chord,
             Some("uncage") => Mode::Uncage,
+            Some("weird") => Mode::Weird,
+            Some("legend") => Mode::Legend,
             None => Mode::None,
             Some(o) => panic!("mode={o}"),
         },
         extra_land: flag("extra_land"),
+        land_slots: int("land_slots"),
+        fetch_modes: flag("fetch_modes"),
     }
 }
 

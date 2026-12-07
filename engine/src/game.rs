@@ -775,7 +775,7 @@ impl Game {
 
     pub fn creature_haste(&self) -> bool {
         self.creatures.iter().any(|p| p.card.map_or(false, |c| self.cd(c).kind == Kind::ShangChi))
-            || self.artifacts.iter().any(|p| p.card.map_or(false, |c| self.cd(c).kind == Kind::Elixir))
+            || self.artifacts.iter().chain(&self.creatures).any(|p| p.card.map_or(false, |c| self.cd(c).kind == Kind::Elixir))
     }
 
     fn mole_men(&self) -> i32 {
@@ -1507,7 +1507,7 @@ impl Game {
                         Mode::Traverse | Mode::Analyze => traverse_or_analyze = true,
                         Mode::Reunion => reunion = true,
                         Mode::Archdruid | Mode::Rhythm | Mode::Evolution | Mode::Summons | Mode::Pact | Mode::Chord
-                        | Mode::Uncage | Mode::None => {}
+                        | Mode::Uncage | Mode::Weird | Mode::Legend | Mode::None => {}
                     }
                 }
             }
@@ -1685,6 +1685,10 @@ impl Game {
                 Some(a) => {
                     let after = auras(&plain);
                     if let Some(&c) = before.iter().find(|c| !after.contains(c)) {
+                        // a multi-target regrowth of Shigeki may have returned it on the copy: not a plain order
+                        if !self.hand.contains(&c) {
+                            return false;
+                        }
                         break (a, Some(c));
                     }
                     if Self::MILL_ACTS.contains(&a) && can_mill {
@@ -1896,7 +1900,8 @@ impl Game {
 
     fn a_creature_tutor(&mut self) -> bool {
         for t in self.hand.clone() {
-            if !matches!(self.cd(t).p.mode, Mode::Archdruid | Mode::Rhythm | Mode::Summons | Mode::Pact | Mode::Chord | Mode::Uncage) {
+            if !matches!(self.cd(t).p.mode, Mode::Archdruid | Mode::Rhythm | Mode::Summons | Mode::Pact | Mode::Chord | Mode::Uncage
+                | Mode::Weird | Mode::Legend) {
                 continue;
             }
             let mut targets: Vec<C> = self.library.iter().copied()
@@ -2759,6 +2764,11 @@ impl Game {
         if p.spawn != 0 {
             self.spawns += p.spawn;
         }
+        if p.take == Take::Nothing {
+            self.gy.extend_from_slice(&top);
+            lg!(self, "cast {} milled {}", cc.name, self.names(&top));
+            return;
+        }
         if p.take == Take::LandsAll || p.take == Take::Choice {
             // Winding Way names creature or land before the reveal: land when there's none in hand, else creature
             // (paired, 30k rule games: always land +0.002, always creature +0.010, creature only when Keeper or an
@@ -2987,6 +2997,11 @@ impl Game {
             Mode::Chord => Some(((tc.mv - self.discount()).max(0), 3, true)),
             Mode::Uncage if tc.mv >= 1 => Some(((tc.mv - self.discount()).max(0), 2, false)),
             Mode::Uncage => None,
+            // Weird Harvest with X = 1 (X = 2 for two creatures is not modelled)
+            Mode::Weird => Some(((1 - self.discount()).max(0), 2, false)),
+            // Time of Need: a legendary creature; the only one the pilot wants is Shang-Chi
+            Mode::Legend if tc.kind == Kind::ShangChi => Some((self.spell_gen(self.cd(t)), 1, false)),
+            Mode::Legend => None,
             Mode::Pact | Mode::Evolution | Mode::None => None,
         }
     }
@@ -3309,7 +3324,8 @@ impl Game {
         };
         let delir = self.delirium();
         let tutor = cheapest(self, &|c: &Card| c.kind == Kind::Tutor
-            && (matches!(c.p.mode, Mode::Reunion | Mode::Archdruid | Mode::Rhythm | Mode::Summons | Mode::Pact | Mode::Chord | Mode::Uncage)
+            && (matches!(c.p.mode, Mode::Reunion | Mode::Archdruid | Mode::Rhythm | Mode::Summons | Mode::Pact | Mode::Chord | Mode::Uncage
+                | Mode::Weird)
                 || (c.p.mode == Mode::Traverse && delir)));
         let keeper = self.gy.iter().copied().find(|&c| self.cd(c).kind == Kind::Keeper);
         if tutor.is_none() && keeper.is_none() {
@@ -3506,8 +3522,38 @@ impl Game {
         self.creatures.push(Perm { card: None, token: true, sick: true, tapped: false, level: 0, renowned: false, bonus: 0, counters: 0 });
     }
 
+    /// Pull Through the Weft / Verdant Confluence for value: the best nonland permanents back to hand, plus lands
+    /// from the graveyard onto the battlefield (Pull) or basics fetched with the modes left over (Confluence).
+    fn a_big_recursion(&mut self) -> bool {
+        for r in self.hand.clone() {
+            let rc = self.cd(r);
+            if rc.kind != Kind::Regrowth || (rc.p.land_slots == 0 && !rc.p.fetch_modes) || !self.affordable(r, 0, true) {
+                continue;
+            }
+            let worth = self.gy.iter().filter(|&&x| {
+                let xc = self.cd(x);
+                (xc.is_land && rc.p.land_slots > 0)
+                    || (regrowth_ok(rc, xc) && !xc.is_land
+                        && (self.want_score(x) >= 35 || matches!(xc.kind, Kind::Druid | Kind::Keeper)))
+            }).count();
+            if worth < 2 && !rc.p.fetch_modes {
+                continue;
+            }
+            remove_first(&mut self.hand, r);
+            self.pay(self.spell_gen(rc), rc.green);
+            lg!(self, "cast {}", rc.name);
+            self.extra_recursion(r, 0);
+            self.gy.push(r);
+            return true;
+        }
+        false
+    }
+
     fn a_regrowth_value(&mut self) -> bool {
         crate::prof!(32);
+        if self.a_big_recursion() {
+            return true;
+        }
         if self.sz == Zone::Gy {
             return false;
         }
@@ -3551,12 +3597,13 @@ impl Game {
                 let finish = |g: &mut Game, x: Option<&Opt>| {
                     let xc = x.unwrap().card.unwrap();
                     remove_first(&mut g.gy, xc);
-                    g.gy.push(r);
                     g.hand.push(xc);
+                    lg!(g, "regrow {} with {}", g.cd(xc).name, rc.name);
+                    g.extra_recursion(r, 1);
+                    g.gy.push(r);
                     if rc.p.clue {
                         g.clues += 1;
                     }
-                    lg!(g, "regrow {} with {}", g.cd(xc).name, rc.name);
                 };
                 let options: Vec<Opt> = cands.iter().map(|&x| Opt::card(self, x)).collect();
                 let def = Opt::card(self, b);
@@ -4122,6 +4169,8 @@ impl Game {
                 self.pay(self.spell_gen(rc), rc.green);
                 let m = if rc.p.mill != 0 { self.mill(rc.p.mill) } else { Vec::new() };
                 self.gy.extend_from_slice(&m);
+                // paired: gex list rule -0.013 +- 0.002 (40k), planner -0.012 +- 0.006 (4k); decklist.txt rule -0.014
+                self.extra_recursion(r, 1);
                 self.gy.push(r);
                 if rc.p.clue {
                     self.clues += 1;
@@ -4136,6 +4185,56 @@ impl Game {
             }
         }
         false
+    }
+
+    /// A multi-target recursion spell (Call Damage Control, Season of Renewal, Peerless Recycling with its gift,
+    /// Pull Through the Weft, Verdant Confluence) after `used` of its slots went to Shigeki: the other slots return
+    /// the best legal graveyard cards, Pull Through the Weft also puts lands onto the battlefield and Verdant
+    /// Confluence fetches basics with the modes not worth a regrowth. They used to return Shigeki alone.
+    fn extra_recursion(&mut self, r: C, used: i32) {
+        let rc = self.cd(r);
+        let slots = (rc.p.slots - used).max(0) as usize;
+        let mut cands: Vec<C> = self.gy.iter().copied()
+            .filter(|&x| x != r && regrowth_ok(rc, self.cd(x)) && self.cd(x).kind != Kind::Blank
+                && !(rc.p.land_slots > 0 && self.cd(x).is_land))
+            .collect();
+        cands.sort_by_key(|&x| -(self.want_score(x) + regrow_value(self.cd(x).kind)));
+        let worth = |g: &Game, x: C| g.want_score(x) >= 35 || matches!(g.cd(x).kind, Kind::Druid | Kind::Keeper)
+            || regrow_value(g.cd(x).kind) > 0;
+        let mut got: Vec<C> = Vec::new();
+        for x in cands {
+            if got.len() >= slots {
+                break;
+            }
+            if rc.p.fetch_modes && !worth(self, x) {
+                break;
+            }
+            got.push(x);
+        }
+        for &x in &got {
+            remove_first(&mut self.gy, x);
+            self.hand.push(x);
+        }
+        let lands: Vec<C> = self.gy.iter().copied().filter(|&x| self.cd(x).is_land).take(rc.p.land_slots as usize).collect();
+        for &x in &lands {
+            remove_first(&mut self.gy, x);
+            self.add_land(x, true);
+        }
+        let mut fetched = Vec::new();
+        if rc.p.fetch_modes {
+            for _ in got.len()..slots {
+                if let Some(b) = self.fetch_basic() {
+                    self.add_land(b, true);
+                    fetched.push(b);
+                }
+            }
+            if !fetched.is_empty() && self.whatif_depth == 0 {
+                self.shuffle();
+            }
+        }
+        if !got.is_empty() || !lands.is_empty() || !fetched.is_empty() {
+            lg!(self, "{} also: return {}, lands {} {}", rc.name, self.names(&got), self.names(&lands), self.names(&fetched));
+        }
     }
 
     fn m_tutor(&mut self, t: C, kind: Kind) -> bool {

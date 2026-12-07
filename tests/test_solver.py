@@ -492,14 +492,14 @@ def test_evolution_charm_recovers_a_creature_or_finds_a_basic_land():
     assert any(card[1] == "Evolution Charm" for card in g.after["gy"])
 
 
-def test_crop_rotation_sacrifices_a_land_and_finds_any_land():
+def test_crop_rotation_is_held_as_protection():
+    # cast as ramp (sacrifice a land, find any land) it measured -0.006 +- 0.005 turns: held instead
     g = state(1, hand=["Crop Rotation"], sz="gy")
     g.floated = True
     g.library = ["Demolition Field"]
     g.run({"op": "main_loop"})
-    assert [land["name"] for land in g.after["lands"]] == ["Demolition Field"]
-    assert g.after["pool"]["g"] == 0 and g.after["pool"]["c"] == 1
-    assert any(card[1] == "Forest" for card in g.after["gy"])
+    assert [land["name"] for land in g.after["lands"]] == ["Forest"]
+    assert [c[1] for c in g.after["hand"]] == ["Crop Rotation"]
 
 
 def test_planar_engineering_sacrifices_two_and_enters_tapped():
@@ -799,6 +799,23 @@ def test_explore_gives_an_extra_land_drop_and_mole_man_mills_on_landfall():
     assert [o["value"] for o in out] == [True, True, True, False]  # one extra drop, not two
     assert len(g.after["lands"]) == 6
     assert sum(c[1] == "Forest" for c in g.after["gy"]) == 4  # two landfalls, two cards each
+
+
+def test_pull_through_the_weft_and_verdant_confluence():
+    # both loop like Season of Renewal: Shigeki and the Druid come back together
+    g = state(11, hand=["Llanowar Druid"], gy=["Pull Through the Weft"], creatures=["Shang-Chi, Master of Kung Fu"])
+    assert find_combo(g) is not None
+    g = state(7, sz="gy", hand=["Pull Through the Weft"])
+    g.floated = True
+    g.gy = ["Forest", "Forest", "Keeper of Progenitus"]
+    g.run({"op": "main_loop"})
+    assert len(g.after["lands"]) == 9 and any(c[1] == "Keeper of Progenitus" for c in g.after["hand"])
+    g = state(8, sz="gy", hand=["Verdant Confluence"])
+    g.floated = True
+    g.gy = ["Keeper of Progenitus", "Spore Frog"]
+    g.library = ["Forest"] * 5
+    g.run({"op": "main_loop"})
+    assert len(g.after["lands"]) == 9 and any(c[1] == "Keeper of Progenitus" for c in g.after["hand"])  # Shigeki, Keeper, a basic
 
 if __name__ == "__main__":
     for name, f in list(globals().items()):

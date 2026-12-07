@@ -52,11 +52,16 @@ KINDS: dict[str, tuple[str, dict]] = {
     "Thousand-Year Elixir": ("elixir", {}),
     # landfall: mill two
     "Return of the Mole Man": ("mole_man", {}),
+    # creatures entering after it gain haste (Shigeki's recast, Llanowar Druid): modelled as activation haste
+    "Surrak and Goreclaw": ("elixir", {}),
     "Wild Growth": ("land_aura", {"bonus": 1}),
     "Utopia Sprawl": ("land_aura", {"bonus": 1, "forest_only": True}),
     "Overgrowth": ("land_aura", {"bonus": 2}),
     "Dawn's Reflection": ("land_aura", {"bonus": 2}),
     "Market Festival": ("land_aura", {"bonus": 2}),
+    "Fertile Ground": ("land_aura", {"bonus": 1}),
+    "Wolfwillow Haven": ("land_aura", {"bonus": 1}),
+    "Shimmerwilds Growth": ("land_aura", {"bonus": 1}),
     # --- land ramp. n = lands to battlefield
     "Search for Tomorrow": ("fetch", {"n": 1, "tapped": False, "suspend": 2}),
     "Far Wanderings": ("fetch", {"n": 1, "tapped": True, "threshold_n": 3}),
@@ -66,8 +71,14 @@ KINDS: dict[str, tuple[str, dict]] = {
     "Nature's Lore": ("fetch", {"n": 1, "forest_search": True}),
     "Three Visits": ("fetch", {"n": 1, "forest_search": True}),
     "Skyshroud Claim": ("fetch", {"n": 2, "forest_search": True}),
-    "Crop Rotation": ("fetch", {"n": 1, "sac_lands": 1, "any_land": True}),
+    # held as protection (land-destruction answer): cast as ramp it measured -0.006 +- 0.005 turns on the gex list
+    "Crop Rotation": ("blank", {}),
     "Planar Engineering": ("fetch", {"n": 4, "tapped": True, "sac_lands": 2}),
+    "Untamed Wilds": ("fetch", {"n": 1, "tapped": False}),
+    "Shared Roots": ("fetch", {"n": 1, "tapped": True}),
+    "Glimpse the Core": ("fetch", {"n": 1, "tapped": True}),
+    # cast and sacrificed at once (a basic, tapped)
+    "Sakura-Tribe Elder": ("fetch", {"n": 1, "tapped": True}),
     # --- combo untappers. what: which lands get untapped
     "Early Harvest": ("untapper", {"what": "basics"}),
     "Rude Awakening": ("untapper", {"what": "all"}),
@@ -91,6 +102,13 @@ KINDS: dict[str, tuple[str, dict]] = {
     # the commander-to-hand mode / entwine is not modelled
     "Road of Return": ("regrowth", {"target": "permanent"}),
     "Nature's Spiral": ("regrowth", {"target": "permanent"}),
+    "Revive the Shire": ("regrowth", {"target": "permanent"}),
+    # one Human and one non-Human: Shigeki and the Druid are both non-Human, so one target in practice
+    "Survivors' Bond": ("regrowth", {"target": "creature"}),
+    "Unnatural Restoration": ("regrowth", {"target": "permanent"}),
+    "Pull Through the Weft": ("regrowth", {"target": "permanent", "slots": 2, "land_slots": 2}),
+    # three modes: permanent regrowths, the rest fetch basics tapped (+1/+1 counters never chosen)
+    "Verdant Confluence": ("regrowth", {"target": "permanent", "slots": 3, "fetch_modes": True}),
     # --- self mill. take: permanent | land | lands_all
     "Mulch": ("mill", {"n": 4, "take": "lands_all"}),
     "Midnight Tilling": ("mill", {"n": 4, "take": "permanent"}),
@@ -101,6 +119,11 @@ KINDS: dict[str, tuple[str, dict]] = {
     "Town Greeter": ("mill", {"n": 4, "take": "land"}),
     # creature or land, named before the reveal (land with no land in hand)
     "Winding Way": ("mill", {"n": 4, "take": "choice"}),
+    # returns a land or Elf from the whole graveyard: modelled as taking a land from the three milled
+    "Roots of Wisdom": ("mill", {"n": 3, "take": "land"}),
+    "Dredger's Insight": ("mill", {"n": 4, "take": "permanent"}),
+    # the {3}{G} sacrifice (all graveyard lands to the battlefield) is not modelled
+    "Aftermath Analyst": ("mill", {"n": 3, "take": "none"}),
     "Shriekhorn": ("shriekhorn", {"charges": 3, "n": 2}),
     # --- haste equipment
     "Lightning Greaves": ("haste_equip", {"equip": 0}),
@@ -124,8 +147,11 @@ KINDS: dict[str, tuple[str, dict]] = {
     "Uncage the Menagerie": ("tutor", {"mode": "uncage"}),
     # creature on top of the library, cast at the end of the turn with spare mana
     "Worldly Tutor": ("top_tutor", {}),
+    "Weird Harvest": ("tutor", {"mode": "weird"}),
+    "Time of Need": ("tutor", {"mode": "legend"}),
     # --- misc
-    "Kenrith's Transformation": ("cantrip", {}),
+    # held for a real creature (removal), like the other interaction; as a 2-mana cantrip it is goldfish ramp-neutral
+    "Kenrith's Transformation": ("blank", {}),
     "Explore": ("cantrip", {"extra_land": True}),
     # creatures with no goldfish text: castable as sacrifice fodder
     "Spore Frog": ("body", {}),
@@ -139,7 +165,12 @@ KNOWN_BLANK = {"Beast Within", "Lignify", "Lizard, Connors's Curse", "Trickster'
                # gex list: interaction / protection, nothing to do in a goldfish
                "All Is Dust", "Dosan the Falling Leaf", "Elephant Grass", "Veil of Summer",
                # Reap returns X cards, X = black permanents of an opponent: 0 in a goldfish
-               "Reap"}
+               "Reap",
+               # gex maybeboard: interaction / out of scope for a goldfish
+               "Abundance", "Blessed Respite", "Fecund Greenshell", "Foundation Breaker", "Gemrazer",
+               "Groundchuck & Dirtbag", "Heritage Reclamation", "Insidious Fungus", "Kamahl's Will",
+               "Lammastide Weave", "Nature's Claim", "Primal Command", "Sands of Delirium", "Saproling Cluster",
+               "Ugin, the Spirit Dragon"}
 
 # Cards that count as lands for mulligan/land-count purposes
 LANDISH = {"Traverse the Ulvenwald", "Analyze the Pollen"}
