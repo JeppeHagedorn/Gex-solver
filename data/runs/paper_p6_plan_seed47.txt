@@ -1,0 +1,55 @@
+
+=== /tmp/claude-0/s/783088590704/cuts/P0.txt  (12000 games)
+mean turn to infinite: 5.708 ± 0.016 (95% CI)   median: 6   sd: 0.87
+did not go infinite by turn 12: 0.0% (counted as turn 13 in mean)
+turn   %games   cumulative
+   3     0.0%      0.0%  
+   4     3.8%      3.8%  ##
+   5    40.3%     44.1%  ####################
+   6    40.9%     85.0%  ####################
+   7    12.2%     97.2%  ######
+   8     2.2%     99.4%  #
+   9     0.4%     99.8%  
+  10     0.2%    100.0%  
+  11     0.0%    100.0%  
+  12     0.0%    100.0%  
+combo lines:
+   48.2%  Llanowar Druid (frankenstein)
+   11.1%  Llanowar Druid
+    7.3%  Early Harvest+Llanowar Druid (frankenstein)
+    6.5%  Llanowar Druid+Rude Awakening (frankenstein)
+    6.3%  Early Harvest
+    6.2%  Early Harvest (frankenstein)
+    5.3%  Rude Awakening (frankenstein)
+    4.3%  Rude Awakening
+won off a tutor this turn: 47.7%
+mulligans: 0: 54.7%, 1: 23.9%, 2: 18.3%, 3: 3.1%
+
+=== /tmp/claude-0/s/783088590704/cuts/P6.txt  (12000 games)
+mean turn to infinite: 5.698 ± 0.016 (95% CI)   median: 6   sd: 0.88
+did not go infinite by turn 12: 0.0% (counted as turn 13 in mean)
+turn   %games   cumulative
+   3     0.0%      0.0%  
+   4     3.8%      3.8%  ##
+   5    41.2%     45.0%  #####################
+   6    40.5%     85.5%  ####################
+   7    11.5%     97.0%  ######
+   8     2.3%     99.2%  #
+   9     0.6%     99.8%  
+  10     0.1%     99.9%  
+  11     0.0%    100.0%  
+  12     0.0%    100.0%  
+combo lines:
+   48.9%  Llanowar Druid (frankenstein)
+   11.6%  Llanowar Druid
+    7.2%  Early Harvest+Llanowar Druid (frankenstein)
+    6.6%  Llanowar Druid+Rude Awakening (frankenstein)
+    6.0%  Early Harvest
+    5.9%  Early Harvest (frankenstein)
+    4.7%  Rude Awakening (frankenstein)
+    4.3%  Rude Awakening
+won off a tutor this turn: 47.7%
+mulligans: 0: 54.6%, 1: 24.5%, 2: 17.7%, 3: 3.2%
+
+=== comparison (vs first list)
+/tmp/claude-0/s/783088590704/cuts/P6.txt: -0.011 turns (faster), ±0.022 -> NOT significant (run more games)
