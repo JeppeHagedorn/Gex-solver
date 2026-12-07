@@ -1,0 +1,110 @@
+{
+ "rows": [
+  {
+   "replaced": "Bala Ged Recovery // Bala Ged Sanctuary",
+   "pilot": "rule",
+   "games": 60000,
+   "delta": -0.005716666666666667,
+   "ci": 0.0024447966711943748
+  },
+  {
+   "replaced": "Call Damage Control",
+   "pilot": "rule",
+   "games": 60000,
+   "delta": 0.022183333333333333,
+   "ci": 0.0019091230927249414
+  },
+  {
+   "replaced": "Evolution Charm",
+   "pilot": "rule",
+   "games": 60000,
+   "delta": -0.01285,
+   "ci": 0.0021979516337643818
+  },
+  {
+   "replaced": "Grapple with the Past",
+   "pilot": "rule",
+   "games": 60000,
+   "delta": 0.003766666666666667,
+   "ci": 0.002311552098239977
+  },
+  {
+   "replaced": "Peerless Recycling",
+   "pilot": "rule",
+   "games": 60000,
+   "delta": 0.02225,
+   "ci": 0.0018763726620250577
+  },
+  {
+   "replaced": "Regrowth",
+   "pilot": "rule",
+   "games": 60000,
+   "delta": 0.0005666666666666667,
+   "ci": 0.0019993609695649235
+  },
+  {
+   "replaced": "Revive",
+   "pilot": "rule",
+   "games": 60000,
+   "delta": -0.0025833333333333333,
+   "ci": 0.0019984584468411837
+  },
+  {
+   "replaced": "Road of Return",
+   "pilot": "rule",
+   "games": 60000,
+   "delta": -0.014383333333333333,
+   "ci": 0.001431612406261074
+  },
+  {
+   "replaced": "Say Its Name",
+   "pilot": "rule",
+   "games": 60000,
+   "delta": 0.00365,
+   "ci": 0.002359765391269632
+  },
+  {
+   "replaced": "True Ancestry",
+   "pilot": "rule",
+   "games": 60000,
+   "delta": -0.010816666666666667,
+   "ci": 0.0014768852711947895
+  },
+  {
+   "replaced": "Forest",
+   "pilot": "rule",
+   "games": 60000,
+   "delta": 0.004366666666666666,
+   "ci": 0.003041861424301319
+  },
+  {
+   "replaced": "Road of Return",
+   "pilot": "planner",
+   "games": 12000,
+   "delta": -0.007666666666666666,
+   "ci": 0.003376421505303816
+  },
+  {
+   "replaced": "Evolution Charm",
+   "pilot": "planner",
+   "games": 12000,
+   "delta": -0.009333333333333334,
+   "ci": 0.004004181710967888
+  },
+  {
+   "replaced": "True Ancestry",
+   "pilot": "planner",
+   "games": 12000,
+   "delta": -0.005916666666666666,
+   "ci": 0.0037196387933392935
+  }
+ ],
+ "meta": [
+  {
+   "label": "dash_data.py",
+   "value": "\"\"\"Build the deck-stats dashboard's data files (data/dash/*.json, each {rows, meta}) from the simulator.\n\n    python3 tools/dash_data.py decklist_gex_v3.txt\n\nInputs: data/hand_stats_v3.json (tools/hand_stats.py), data/doe_curves_plan.json (tools/doe_curves.py), and\nRofellos's Gift swaps run here (rule pilot 60k and planner 12k, paired seeds).\"\"\"\nfrom __future__ import annotations\n\nimport json\nimport math\nimport sys\nfrom pathlib import Path\n\nROOT = Path(__file__).resolve().parent.parent\nsys.path.insert(0, str(ROOT))\nsys.path.insert(0, str(ROOT / \"tools\"))\nfrom shigeki_sim import engine  # noqa: E402\nfrom shigeki_sim.cards import load_decklist, make_card  # noqa: E402\nfrom shigeki_sim.opts import Opts  # noqa: E402\n\nOUT = ROOT / \"data\" / \"dash\"\nCODE = {p: (ROOT / \"tools\" / p).read_text() for p in (\"hand_stats.py\", \"doe_curves.py\", \"dash_data.py\")}\n\n\ndef write(name, rows, inputs):\n    OUT.mkdir(parents=True, exist_ok=True)\n    meta = [{\"label\": f, \"value\": CODE[f], \"type\": \"code\", \"lang\": \"python\"} for f in (\"dash_data.py\",) + inputs]\n    (OUT / f\"{name}.json\").write_text(json.dumps({\"rows\": rows, \"meta\": meta}, indent=1))\n\n\ndef paired(a, b):\n    d = [x - y for x, y in zip(a, b)]\n    n = len(d)\n    m = sum(d) / n\n    sd = math.sqrt(sum((x - m) ** 2 for x in d) / (n - 1))\n    return m, 1.96 * sd / math.sqrt(n)\n\n\ndef hand(decklist):\n    h = json.loads((ROOT / \"data\" / \"hand_stats_v3.json\").read_text())\n    n = h[\"games\"]\n    cum = 0\n    rows = []\n    for t, c in h[\"turns\"]:\n        cum += c\n        rows.append({\"turn\": t, \"games\": c, \"share\": c / n, \"cumulative\": cum / n})\n    write(\"kill_turns\", rows, (\"hand_stats.py\",))\n    write(\"summary\", [{\"games\": n, \"pilot\": h[\"pilot\"], \"mean_turn\": h[\"mean\"], \"ci\": h[\"ci\"],\n                       \"by_turn_4\": sum(c for t, c in h[\"turns\"] if t <= 4) / n,\n                       \"by_turn_5\": sum(c for t, c in h[\"turns\"] if t <= 5) / n,\n                       \"keep_7\": dict(h[\"mulligans\"]).get(0, 0) / n}], (\"hand_stats.py\",))\n    write(\"mulligans\", [{\"mulligans\": k, \"games\": c, \"share\": c / n} for k, c in h[\"mulligans\"]], (\"hand_stats.py\",))\n    write(\"combo_lines\", [{\"line\": k, \"games\": c, \"share\": c / n} for k, c in h[\"lines\"]], (\"hand_stats.py\",))\n    for key in (\"first7_lands\", \"kept_lands\"):\n        write(key, [{\"lands\": r[\"k\"], \"games\": r[\"n\"], \"share\": r[\"share\"], \"mean_turn\": r[\"mean\"],\n                     \"ci\": r[\"ci\"] or 0, \"mulligan_rate\": r[\"mull\"], \"by_turn_5\": r[\"le5\"]}\n                    for r in h[key] if r[\"n\"] >= 100], (\"hand_stats.py\",))\n    mu = sum(t * c for t, c in h[\"turns\"]) / n\n    sd = math.sqrt(sum(c * (t - mu) ** 2 for t, c in h[\"turns\"]) / (n - 1))\n    rows = []\n    for c in h[\"cards\"]:\n        if \"first7\" not in c or \"kept\" not in c:\n            continue\n        rows.append({\"card\": c[\"name\"], \"kind\": c[\"kind\"], \"copies\": c[\"copies\"],\n                     \"first7_share\": c[\"first7\"][\"share\"], \"first7_delta\": c[\"first7\"][\"delta\"],\n                     \"first7_ci\": c[\"first7\"][\"ci\"], \"kept_share\": c[\"kept\"][\"share\"],\n                     \"kept_mean_turn\": c[\"kept\"][\"mean_with\"],\n                     \"kept_mean_ci\": 1.96 * sd / math.sqrt(c[\"kept\"][\"n\"]),  # the deck's sd as the spread\n                     \"kept_delta\": c[\"kept\"][\"delta\"],\n                     \"kept_ci\": c[\"kept\"][\"ci\"]})\n    write(\"cards\", rows, (\"hand_stats.py\",))\n\n\ndef curves():\n    data = json.loads((ROOT / \"data\" / \"doe_curves_plan.json\").read_text())\n    cats = [\"ramp1\", \"big_ramp\", \"regrowth\", \"tutor\", \"haste\", \"mill\"]\n    label = {\"ramp1\": \"1-mana ramp (with Halfling)\", \"big_ramp\": \"Bigger ramp\", \"regrowth\": \"Regrowth\",\n             \"tutor\": \"Tutors\", \"haste\": \"Haste\", \"mill\": \"Self-mill\"}\n    centre = (8, 3, 10, 9, 5, 1)\n    base = data[\",\".join(map(str, centre))]\n    rows = []\n    for key, ts in data.items():\n        x = tuple(int(v) for v in key.split(\",\"))\n        diff = [i for i in range(6) if x[i] != centre[i]]\n        for i in (diff or range(6)):\n            if len(diff) > 1:\n                continue\n            m, ci = paired(ts, base)\n            count = x[i] + (1 if cats[i] == \"ramp1\" else 0)\n            rows.append({\"category\": label[cats[i]], \"count\": count, \"delta\": m, \"ci\": ci,\n                         \"forests\": 78 - sum(x), \"centre\": not diff})\n    rows.sort(key=lambda r: (r[\"category\"], r[\"count\"]))\n    write(\"composition_curves\", rows, (\"doe_curves.py\",))\n\n\ndef gift(decklist):\n    deck, cmd = load_decklist(str(ROOT / decklist), quiet=True)\n    regrowths = [c.name for c in deck if c.kind == \"regrowth\"] + [\"Forest\"]\n    rows = []\n    for pilot, n in ((\"rule\", 60000), (\"plan\", 12000)):\n        o = Opts(mc=False, plan=pilot == \"plan\")\n        seeds = [13 * 1_000_003 + i for i in range(n)]\n\n        def run(d):\n            r = engine.run({\"task\": \"sim\", \"deck\": [engine.card_json(c, o) for c in d],\n                            \"commander\": engine.card_json(cmd, o), \"opts\": engine.opts_json(o), \"seeds\": seeds,\n                            \"jobs\": 0})\n            return [g[0] if g[0] is not None else o.max_turns + 1 for g in r[\"games\"]]\n        base = run(deck)\n        names = regrowths if pilot == \"rule\" else [\"Road of Return\", \"Evolution Charm\", \"True Ancestry\"]\n        for name in names:\n            i = next(k for k, c in enumerate(deck) if c.name == name)\n            d = list(deck)\n            d[i] = make_card(\"Rofellos's Gift\", d[i].uid)\n            m, ci = paired(run(d), base)  # + = slower with the Gift\n            rows.append({\"replaced\": name, \"pilot\": \"rule\" if pilot == \"rule\" else \"planner\", \"games\": n,\n                         \"delta\": m, \"ci\": ci})\n            print(pilot, name, f\"{m:+.4f} \u00b1 {ci:.4f}\", flush=True)\n    write(\"rofellos_gift\", rows, ())\n\n\ndef lists():\n    \"\"\"Monte Carlo pilot, 4000 games each, seed 21 (same seeds for every list), as printed by\n    `python3 -m shigeki_sim <lists...> -n 4000 --seed 21` and saved in data/runs/.\"\"\"\n    import re\n    names = {\"decklist_gex.txt\": None, \"decklist_gex_v2.txt\": \"v2 (6-card change)\",\n             \"decklist_gex_optimized.txt\": \"Optimized (search)\", \"decklist_other.txt\": \"Third player's list\",\n             \"v_molt_skate.txt\": \"v3: current \u2212 Molt Tender + Skateboard\",\n             \"v_both.txt\": \"Current \u2212 Molt \u2212 Rift Sower + Skateboard + Forest\"}\n    rows = []\n    for f, first in ((\"mc_lists_seed21.txt\", \"Previous list\"), (\"mc_v3_seed21.txt\", \"Current list\")):\n        text = (ROOT / \"data\" / \"runs\" / f).read_text()\n        for m in re.finditer(r\"=== (\\S+)\\s+\\((\\d+) games\\)\\nmean turn to infinite: ([\\d.]+) \u00b1 ([\\d.]+)\", text):\n            base = m.group(1).split(\"/\")[-1]\n            rows.append({\"list\": names.get(base) or first, \"games\": int(m.group(2)),\n                         \"mean_turn\": float(m.group(3)), \"ci\": float(m.group(4)), \"run\": f})\n    write(\"lists\", rows, ())\n\n\nif __name__ == \"__main__\":\n    deck = sys.argv[1] if len(sys.argv) > 1 else \"decklist_gex_v3.txt\"\n    lists()\n    curves()\n    hand(deck)\n    gift(deck)\n",
+   "type": "code",
+   "lang": "python"
+  }
+ ]
+}

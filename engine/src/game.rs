@@ -432,6 +432,9 @@ pub struct Game {
     pub luck: Option<C>,
     /// Wrenn and Seven activated this turn
     pub wrenn_used: bool,
+    /// the first seven cards drawn and the hand kept after mulligans (recorded games only: hand statistics)
+    pub first7: Vec<C>,
+    pub kept: Vec<C>,
     pub shriek_used: bool,
     pub result: Option<ComboRes>,
     pub mulligans: i32,
@@ -499,6 +502,8 @@ impl Game {
             extra_land: 0,
             luck: None,
             wrenn_used: false,
+            first7: Vec::new(),
+            kept: Vec::new(),
             shriek_used: false,
             result: None,
             mulligans: 0,
@@ -570,6 +575,8 @@ impl Game {
             extra_land: self.extra_land,
             luck: self.luck,
             wrenn_used: self.wrenn_used,
+            first7: Vec::new(),
+            kept: Vec::new(),
             shriek_used: self.shriek_used,
             result: self.result.clone(),
             mulligans: self.mulligans,
@@ -1033,6 +1040,9 @@ impl Game {
         loop {
             self.shuffle();
             self.hand = (0..7).map(|_| self.library.pop().unwrap()).collect();
+            if n == 0 && self.log.is_some() {
+                self.first7 = self.hand.clone();
+            }
             let hs = self.hand_score();
             lands = hs.0;
             ramp = hs.1;
@@ -1068,6 +1078,9 @@ impl Game {
             }
             lg!(g, "opening hand #{}: {} lands, {} one-mana ramp -> KEEP {}", n + 1, lands, ramp, info2);
         }));
+        if self.log.is_some() {
+            self.kept = self.hand.clone();
+        }
     }
 
     fn rule_bottoms(&self, to_bottom: usize) -> Vec<C> {
@@ -1999,9 +2012,14 @@ impl Game {
         false
     }
 
+    /// Rofellos's Gift returns a card only for a green card revealed from hand (other than itself).
+    pub fn gift_ok(&self, r: C) -> bool {
+        !self.cd(r).p.gift || self.hand.iter().any(|&x| x != r && self.cd(x).is_green)
+    }
+
     fn a_gift(&mut self) -> bool {
         for c in self.hand.clone() {
-            if self.cd(c).kind != Kind::Gift || !self.affordable(c, 0, true) {
+            if !self.cd(c).p.gift || !self.affordable(c, 0, true) {
                 continue;
             }
             let n = self.hand.iter().filter(|&&x| x != c && self.cd(x).is_green).count()
@@ -4490,7 +4508,8 @@ impl Game {
             return false;
         }
         let cmd = self.cd(self.cmd);
-        let mut regs: Vec<C> = self.hand.iter().copied().filter(|&r| self.cd(r).kind == Kind::Regrowth && regrowth_ok(self.cd(r), cmd)).collect();
+        let mut regs: Vec<C> = self.hand.iter().copied()
+            .filter(|&r| self.cd(r).kind == Kind::Regrowth && regrowth_ok(self.cd(r), cmd) && self.gift_ok(r)).collect();
         regs.sort_by_key(|&r| self.cd(r).cost());
         for r in regs {
             let rc = self.cd(r);

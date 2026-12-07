@@ -138,10 +138,15 @@ fn play_one(db: &'static Db, opts: &'static Opts, seed: u64, record: bool, snaps
         Some(r) => (Value::from(r.line.clone()), r.tutored.clone().map(Value::from).unwrap_or(Value::Null)),
         None => (Value::Null, Value::Null),
     };
-    let stats: serde_json::Map<String, Value> = match &g.search {
+    let mut stats: serde_json::Map<String, Value> = match &g.search {
         Some(s) => s.stats.iter().map(|(k, v)| (k.to_string(), json!(v))).collect(),
         None => serde_json::Map::new(),
     };
+    if record {
+        let uid = |c: &u16| db.cards[*c as usize].uid;
+        stats.insert("first7".into(), json!(g.first7.iter().map(uid).collect::<Vec<_>>()));
+        stats.insert("kept".into(), json!(g.kept.iter().map(uid).collect::<Vec<_>>()));
+    }
     let result = g.result.as_ref().map(game::combo_json).unwrap_or(Value::Null);
     (json!([turn, line, g.mulligans, tut, stats]), g.log.take(), result)
 }

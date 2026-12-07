@@ -39,6 +39,7 @@ pub fn regrowth_ok(r: &Card, c: &Card) -> bool {
         Target::CreatureLand => c.is_creature || c.is_land,
         Target::Cdc => c.is_creature || c.types & (crate::cards::T_ARTIFACT | crate::cards::T_ENCHANTMENT) != 0 || c.is_land,
         Target::Season => c.is_creature || c.types & crate::cards::T_ENCHANTMENT != 0,
+        Target::Enchantment => c.types & crate::cards::T_ENCHANTMENT != 0,
         Target::None => false,
     }
 }
@@ -363,7 +364,7 @@ fn find_combo_raw(g: &Game, mut diag: Option<&mut Diag>) -> Option<ComboRes> {
         block(&mut diag, "no Regrowth effect in hand or graveyard");
         return None;
     }
-    if g.sz == Zone::Gy && !hand.iter().any(|&c| cd(c).kind == Kind::Regrowth) {
+    if g.sz == Zone::Gy && !hand.iter().any(|&c| cd(c).kind == Kind::Regrowth && g.gift_ok(c)) {
         block(&mut diag, "Shigeki is in the graveyard and no Regrowth in hand");
         return None;
     }
@@ -714,7 +715,7 @@ fn prefix_ok(g: &Game, setup: &Setup, druid_bf: Option<usize>, forests: i32) -> 
         Zone::Gy => {
             let mut r: Option<C> = None;
             for &c in &g.hand {
-                if cd(c).kind == Kind::Regrowth && r.map_or(true, |b| cd(c).cost() < cd(b).cost()) {
+                if cd(c).kind == Kind::Regrowth && g.gift_ok(c) && r.map_or(true, |b| cd(c).cost() < cd(b).cost()) {
                     r = Some(c);
                 }
             }
@@ -900,7 +901,7 @@ fn simulate_inner(
         Zone::Gy => {
             let mut r: Option<C> = None;
             for &c in &g.hand {
-                if cd(c).kind == Kind::Regrowth && r.map_or(true, |b| cd(c).cost() < cd(b).cost()) {
+                if cd(c).kind == Kind::Regrowth && g.gift_ok(c) && r.map_or(true, |b| cd(c).cost() < cd(b).cost()) {
                     r = Some(c);
                 }
             }

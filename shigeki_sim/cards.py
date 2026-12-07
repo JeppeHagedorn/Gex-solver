@@ -63,7 +63,8 @@ KINDS: dict[str, tuple[str, dict]] = {
     "Heartbeat of Spring": ("heartbeat", {}),
     "Mesmeric Orb": ("orb", {}),
     "Shang-Chi, Master of Kung Fu": ("shang_chi", {}),
-    "Rofellos's Gift": ("gift", {}),
+    # a regrowth of enchantments (Shigeki is one) for {G}; reveals green cards from hand (game.rs gift_ok / a_gift)
+    "Rofellos's Gift": ("regrowth", {"target": "enchantment", "gift": True}),
     # activation haste for creatures (Shigeki's spin, Llanowar Druid); its {1},{T} untap is not modelled
     "Thousand-Year Elixir": ("elixir", {}),
     # landfall: mill two

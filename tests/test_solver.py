@@ -909,6 +909,13 @@ def test_bala_ged_land_side_and_wrenn_and_seven():
     g.run({"op": "land_drop"})
     assert sum(c[1] == "Forest" for c in g.after["hand"]) == 2 and len(g.after["gy"]) == 2
 
+
+def test_rofellos_gift_is_the_cheapest_shigeki_regrowth_in_the_loop():
+    # Channel X=2 returns Early Harvest + the Gift; the Gift reveals Early Harvest to return Shigeki: 10 mana a loop
+    assert find_combo(state(11, hand=["Early Harvest"], gy=["Rofellos's Gift"])) is not None
+    assert find_combo(state(10, hand=["Early Harvest"], gy=["Rofellos's Gift"])) is None
+    assert find_combo(state(11, hand=["Early Harvest"], gy=["Regrowth"])) is None
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_"):

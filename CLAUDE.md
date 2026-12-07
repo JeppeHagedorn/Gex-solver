@@ -28,6 +28,12 @@ fork". In this cloud container cargo *is* on the PATH (the PowerShell note below
 - `tools/doe.py`: mixture design over category counts (fixed slots `FIXED`, best-first fill `ORDER`); results in
   `data/doe_*.json`. A full quadratic underfits (steps per card); cumulative per-level dummies + pairwise
   interactions fit to R^2 0.99.
+- Rofellos's Gift is a `regrowth` with `target: enchantment` + `gift` (it used to be kind `gift`, invisible to the
+  solver: it never formed a loop). `gift_ok` needs another green card in hand (solver's from-graveyard start and
+  `a_regrow_shigeki`); `a_gift` keeps the multi-return value play. Early Harvest loop from 11 Forests (Regrowth 12).
+  Gift for Road of Return / Evolution Charm: rule −0.015, planner −0.008 ± 0.003 / −0.009 ± 0.004.
+- `tools/hand_stats.py` (traces record `first7` / `kept` in the game's stats map) and `tools/dash_data.py` build the
+  deck-stats dashboard's data (`data/dash/`).
 - `tools/categories.py`: deck-composition local search over Goldwyn's categories (−1 of A, +1 of B; screen on one
   seed block, confirm the best 3 on another).
 - `extra_recursion(r, used)`: the other slots of a multi-target regrowth (slots, `land_slots`, `fetch_modes`) after

@@ -16,7 +16,7 @@ pub enum Kind {
 pub enum What { Basics, Forests, All }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum Target { Any, Green, Permanent, Creature, CreatureLand, Cdc, Season, None }
+pub enum Target { Any, Green, Permanent, Creature, CreatureLand, Cdc, Season, Enchantment, None }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Take { Permanent, Land, LandsAll, Choice, Nothing }
@@ -66,6 +66,8 @@ pub struct Params {
     pub gy_lands: bool,
     /// modal double-faced card whose back is a green land that enters tapped (Bala Ged Sanctuary)
     pub mdfc_land: bool,
+    /// Rofellos's Gift: a regrowth of enchantments (Shigeki included) that needs another green card in hand to reveal
+    pub gift: bool,
 }
 
 pub const T_LAND: u16 = 1;
@@ -163,7 +165,7 @@ fn params(p: &serde_json::Map<String, Value>) -> Params {
         let known = matches!(k.as_str(), "mana" | "colorless" | "suspend" | "bonus" | "forest_only" | "n" | "tapped" | "threshold_n"
             | "kicked_n" | "to_hand" | "alt_sac" | "sac_land" | "sac_lands" | "any_land" | "forest_search" | "what" | "target" | "slots" | "clue" | "mill"
             | "take" | "spawn" | "charges" | "equip" | "mode" | "extra_land" | "land_slots" | "fetch_modes" | "green_mana" | "imprint_land"
-            | "gy_lands" | "mdfc_land");
+            | "gy_lands" | "mdfc_land" | "gift");
         assert!(known, "unknown card param {k}");
         // a 0 used to mean "absent" in Python's truthiness checks; equip is only ever used as a cost (Lightning
         // Greaves: equip {0})
@@ -201,6 +203,7 @@ fn params(p: &serde_json::Map<String, Value>) -> Params {
             Some("creature_land") => Target::CreatureLand,
             Some("cdc") => Target::Cdc,
             Some("season") => Target::Season,
+            Some("enchantment") => Target::Enchantment,
             None => Target::None,
             Some(o) => panic!("target={o}"),
         },
@@ -244,6 +247,7 @@ fn params(p: &serde_json::Map<String, Value>) -> Params {
         imprint_land: flag("imprint_land"),
         gy_lands: flag("gy_lands"),
         mdfc_land: flag("mdfc_land"),
+        gift: flag("gift"),
     }
 }
 

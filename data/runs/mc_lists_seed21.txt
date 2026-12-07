@@ -1,0 +1,171 @@
+calibrating mulligan values for decklist_gex.txt ...
+  mulligan to depth 7: keep rate 100%
+  mulligan to depth 6: keep rate 99%
+  mulligan to depth 5: keep rate 96%
+  mulligan to depth 4: keep rate 97%
+  mulligan to depth 3: keep rate 85%
+  mulligan to depth 2: keep rate 74%
+  mulligan to depth 1: keep rate 53%
+  free mulligan (new 7): expected turn 6.37
+  mulligan to 6: expected turn 6.59
+  mulligan to 5: expected turn 6.94
+  mulligan to 4: expected turn 7.41
+  mulligan to 3: expected turn 8.04
+  mulligan to 2: expected turn 8.61
+  mulligan to 1: expected turn 9.48
+  mulligan to 0 (always keep): expected turn 10.85
+
+=== decklist_gex.txt  (4000 games)
+mean turn to infinite: 5.531 ± 0.023 (95% CI)   median: 5   sd: 0.76
+turn   %games   cumulative
+   4     5.0%      5.0%  ##
+   5    46.9%     51.9%  #######################
+   6    39.2%     91.1%  ####################
+   7     8.0%     99.0%  ####
+   8     0.8%     99.9%  
+   9     0.1%    100.0%  
+  10     0.0%    100.0%  
+  11     0.0%    100.0%  
+  12     0.0%    100.0%  
+combo lines:
+   45.3%  Llanowar Druid (frankenstein)
+    9.7%  Llanowar Druid
+    9.3%  Early Harvest+Llanowar Druid (frankenstein)
+    8.2%  Llanowar Druid+Rude Awakening (frankenstein)
+    6.6%  Early Harvest
+    6.2%  Early Harvest (frankenstein)
+    5.4%  Rude Awakening (frankenstein)
+    4.1%  Rude Awakening
+won off a tutor this turn: 44.0%
+mulligans: 0: 37.1%, 1: 33.4%, 2: 22.1%, 3: 6.5%, 4: 0.8%, 5: 0.1%
+Monte Carlo: 4.9 card choices/game, rules overridden in 29%; mulligan decisions overridden in 32%; 796 rollouts/game
+calibrating mulligan values for decklist_gex_v2.txt ...
+  mulligan to depth 7: keep rate 100%
+  mulligan to depth 6: keep rate 100%
+  mulligan to depth 5: keep rate 97%
+  mulligan to depth 4: keep rate 96%
+  mulligan to depth 3: keep rate 85%
+  mulligan to depth 2: keep rate 76%
+  mulligan to depth 1: keep rate 62%
+  free mulligan (new 7): expected turn 6.12
+  mulligan to 6: expected turn 6.36
+  mulligan to 5: expected turn 6.70
+  mulligan to 4: expected turn 7.15
+  mulligan to 3: expected turn 7.75
+  mulligan to 2: expected turn 8.31
+  mulligan to 1: expected turn 9.17
+  mulligan to 0 (always keep): expected turn 10.47
+
+=== decklist_gex_v2.txt  (4000 games)
+mean turn to infinite: 5.356 ± 0.022 (95% CI)   median: 5   sd: 0.72
+turn   %games   cumulative
+   4     7.9%      7.9%  ####
+   5    54.6%     62.5%  ###########################
+   6    32.1%     94.7%  ################
+   7     4.8%     99.4%  ##
+   8     0.5%    100.0%  
+   9     0.1%    100.0%  
+  10     0.0%    100.0%  
+  11     0.0%    100.0%  
+  12     0.0%    100.0%  
+combo lines:
+   47.0%  Llanowar Druid (frankenstein)
+   12.3%  Llanowar Druid
+   10.2%  Early Harvest+Llanowar Druid (frankenstein)
+    8.8%  Llanowar Druid+Rude Awakening (frankenstein)
+    5.8%  Early Harvest
+    4.7%  Early Harvest (frankenstein)
+    3.5%  Rude Awakening
+    3.4%  Rude Awakening (frankenstein)
+won off a tutor this turn: 44.6%
+mulligans: 0: 36.8%, 1: 35.0%, 2: 21.1%, 3: 6.2%, 4: 0.9%
+Monte Carlo: 4.4 card choices/game, rules overridden in 30%; mulligan decisions overridden in 31%; 739 rollouts/game
+calibrating mulligan values for decklist_gex_optimized.txt ...
+  mulligan to depth 7: keep rate 100%
+  mulligan to depth 6: keep rate 100%
+  mulligan to depth 5: keep rate 98%
+  mulligan to depth 4: keep rate 96%
+  mulligan to depth 3: keep rate 86%
+  mulligan to depth 2: keep rate 71%
+  mulligan to depth 1: keep rate 59%
+  free mulligan (new 7): expected turn 5.98
+  mulligan to 6: expected turn 6.23
+  mulligan to 5: expected turn 6.56
+  mulligan to 4: expected turn 6.98
+  mulligan to 3: expected turn 7.62
+  mulligan to 2: expected turn 8.14
+  mulligan to 1: expected turn 8.94
+  mulligan to 0 (always keep): expected turn 10.20
+
+=== decklist_gex_optimized.txt  (4000 games)
+mean turn to infinite: 5.327 ± 0.023 (95% CI)   median: 5   sd: 0.73
+turn   %games   cumulative
+   3     0.0%      0.0%  
+   4     9.2%      9.2%  #####
+   5    54.7%     63.9%  ###########################
+   6    30.9%     94.8%  ###############
+   7     4.6%     99.4%  ##
+   8     0.5%     99.9%  
+   9     0.1%    100.0%  
+  10     0.0%    100.0%  
+  11     0.0%    100.0%  
+  12     0.0%    100.0%  
+combo lines:
+   50.2%  Llanowar Druid (frankenstein)
+   10.6%  Llanowar Druid
+   10.2%  Early Harvest+Llanowar Druid (frankenstein)
+    8.0%  Llanowar Druid+Rude Awakening (frankenstein)
+    5.5%  Early Harvest
+    4.8%  Early Harvest (frankenstein)
+    3.2%  Early Harvest+Rude Awakening (frankenstein)
+    3.0%  Rude Awakening (frankenstein)
+won off a tutor this turn: 45.6%
+mulligans: 0: 34.5%, 1: 35.9%, 2: 20.7%, 3: 7.3%, 4: 1.6%, 5: 0.1%
+Monte Carlo: 4.1 card choices/game, rules overridden in 29%; mulligan decisions overridden in 28%; 658 rollouts/game
+calibrating mulligan values for decklist_other.txt ...
+  mulligan to depth 7: keep rate 100%
+  mulligan to depth 6: keep rate 100%
+  mulligan to depth 5: keep rate 98%
+  mulligan to depth 4: keep rate 95%
+  mulligan to depth 3: keep rate 82%
+  mulligan to depth 2: keep rate 68%
+  mulligan to depth 1: keep rate 51%
+  free mulligan (new 7): expected turn 6.33
+  mulligan to 6: expected turn 6.55
+  mulligan to 5: expected turn 6.93
+  mulligan to 4: expected turn 7.42
+  mulligan to 3: expected turn 8.03
+  mulligan to 2: expected turn 8.60
+  mulligan to 1: expected turn 9.42
+  mulligan to 0 (always keep): expected turn 10.69
+
+=== decklist_other.txt  (4000 games)
+mean turn to infinite: 5.638 ± 0.029 (95% CI)   median: 6   sd: 0.93
+turn   %games   cumulative
+   3     0.1%      0.1%  
+   4     7.5%      7.6%  ####
+   5    40.6%     48.2%  ####################
+   6    35.9%     84.1%  ##################
+   7    12.7%     96.8%  ######
+   8     2.7%     99.5%  #
+   9     0.4%     99.9%  
+  10     0.1%    100.0%  
+  11     0.0%    100.0%  
+  12     0.0%    100.0%  
+combo lines:
+   45.7%  Llanowar Druid (frankenstein)
+   11.8%  Early Harvest
+    9.9%  Rude Awakening
+    8.0%  Early Harvest+Llanowar Druid (frankenstein)
+    6.3%  Llanowar Druid
+    5.6%  Llanowar Druid+Rude Awakening (frankenstein)
+    4.7%  Early Harvest+Rude Awakening (frankenstein)
+    3.7%  Early Harvest (frankenstein)
+won off a tutor this turn: 40.0%
+mulligans: 0: 34.9%, 1: 31.5%, 2: 21.3%, 3: 10.4%, 4: 1.8%, 5: 0.2%
+Monte Carlo: 3.9 card choices/game, rules overridden in 29%; mulligan decisions overridden in 31%; 578 rollouts/game
+
+=== comparison (vs first list)
+decklist_gex_v2.txt: -0.176 turns (faster), ±0.032 -> significant
+decklist_gex_optimized.txt: -0.204 turns (faster), ±0.033 -> significant
+decklist_other.txt: +0.106 turns (slower), ±0.037 -> significant
