@@ -236,12 +236,12 @@ pub fn handle(input: &str) -> String {
             let seeds = req.seeds;
             let snaps = req.snaps;
             let games = par_map(seeds.len(), jobs, |i| {
-                let (gm, log, _) = play_one(db, opts, seeds[i], true, snaps);
+                let (gm, log, result) = play_one(db, opts, seeds[i], true, snaps);
                 let log = log.unwrap_or_default();
                 // without snapshots: the play-by-play text (turn, text), for tools that grep the games
                 let text: Vec<Value> = if snaps { vec![] } else { log.iter().map(|e| json!([e.turn, e.text])).collect() };
                 let steps: Vec<Value> = log.into_iter().filter_map(|e| e.snap).collect();
-                json!({ "game": gm, "steps": steps, "log": text })
+                json!({ "game": gm, "steps": steps, "log": text, "result": result })
             });
             json!({ "games": games })
         }

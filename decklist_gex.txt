@@ -30,7 +30,6 @@
 1 Llanowar Druid
 1 Llanowar Elves
 1 Malevolent Rumble
-1 Molt Tender
 1 Ominous Cemetery
 1 Overgrowth
 1 Peerless Recycling
@@ -38,13 +37,14 @@
 1 Regrowth
 1 Revive
 1 Rift Sower
-1 Road of Return
+1 Rofellos's Gift
 1 Rude Awakening
 1 Say Its Name
 1 Scavenging Ooze
 1 Shang-Chi, Master of Kung Fu
 1 Shared Summons
 1 Shriekhorn
+1 Skateboard
 1 Sol Ring
 1 Spore Frog
 1 Strip Mine

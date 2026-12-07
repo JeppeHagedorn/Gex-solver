@@ -1,0 +1,81 @@
+# Shigeki (gex list): what the simulator found, and how
+
+All numbers are from the goldfish simulator in this repository: no opponents, no interaction, a game ends on the
+turn an infinite mana loop can start. "Turns" = the mean of that turn; negative = faster. Interaction, protection,
+fogs and win-cons are worth exactly 0 here, so they were held fixed and only priced. Dashboard with every chart:
+https://claude.ai/artifact/HVXTD12FPrBJxeXW7GtPmy (private until shared).
+
+## Result
+
+| List (Monte Carlo pilot, 4,000 games, same seeds) | mean turn |
+|---|---|
+| Starting list | 5.531 |
+| − Mole Man, Winding Way, Midnight Tilling, Something Worth Saving, Explore; + Shared Summons, Time of Need, Overgrowth, 2 Forest | 5.402 |
+| v3: + Skateboard − Molt Tender | 5.359 |
+| **v4 (now `decklist_gex.txt`): + Rofellos's Gift − Road of Return** | **5.354** |
+| v4 with Road of Return in the Reap slot (pods without black permanents) | 5.335 |
+
+About 0.18 turns faster with the best pilot (planner pilot 5.821 → 5.621, rule pilot 6.413 → 6.153, same seeds).
+
+## Findings
+
+1. **Self-mill: cut everything but Malevolent Rumble.** Past one or two dedicated mill cards, each costs about
+   0.01–0.02 turns against a Forest (planner curve: 1 card ±0, 3 cards +0.024, 5 cards +0.053). Shigeki's own spin
+   mills three a turn, and the mill regrowths (Grapple, Say Its Name) dig too. Rumble is the exception: its Spawn
+   pays a mana back. Shriekhorn stays as a win-con (its speed cost is about 0.01, within noise). This is the one clear
+   disagreement with Goldwyn's primer (12+).
+2. **More tutors: the strongest lever.** Each tutor below 9 costs a lot (6: +0.112, 7: +0.068, 8: +0.021) and 10–11
+   are still slightly faster (−0.009, −0.023). A creature tutor is also a haste piece (Shang-Chi) and finds
+   Llanowar Druid or Keeper. v4 runs 10. Green Sun's Zenith, Natural Order and Finale of Devastation were the best
+   cards from outside the deck (+0.035 to +0.05 turns against a Forest), better per euro than any fast mana.
+3. **Haste: 4–6** (3 costs +0.030; a 7th, Surrak, +0.041). Skateboard is the cheapest addition.
+4. **1-mana ramp: 9–13 is flat**, so 12 is fine; below 8 it costs (5: +0.103). The pilot mulligans for a turn-1
+   ramp piece, which is why turn-1 ramp shows up in 88% of games, not the 66% the hypergeometric gives.
+   Molt Tender and Rift Sower are the weakest (tied); Molt went.
+5. **Bigger ramp: 2–5, and the kind matters.** Auras that make a Forest tap for more (Overgrowth, Market Festival,
+   Wild Growth, Utopia Sprawl) beat land-fetch ramp (Far Wanderings, Harrow, Sakura-Tribe Elder: 0.02–0.03 worse
+   than a Forest), because Early Harvest, Rude Awakening, Llanowar Druid and Keeper all scale with Forests.
+6. **Regrowth: 9 or more** (8: +0.039, 7: +0.088). **Rofellos's Gift** is the cheapest Shigeki regrowth ({G}): the
+   Early Harvest loop goes infinite from 11 Forests with it, 12 with Regrowth. In place of Road of Return or
+   Evolution Charm: −0.008 / −0.009 turns (planner).
+7. **Lands: a wide plateau.** Fewer than about 37 Forests costs; 37–42 is flat. Three lands in the first seven is the
+   fastest opener (mean 5.56); one land or six are the slowest.
+8. **Flex slot (Reap):** with two black permanents in the pod Reap is worth −0.069, with one −0.043; with none, Road
+   of Return (−0.027), Wildwood Rebirth (−0.026) and Survivors' Bond (−0.025) are all clearly better than a dead
+   Reap. Road's commander mode isn't modelled, which favours it further.
+9. **How v4 wins:** 77% of wins are frankenstein lines (extra regrowths re-buy an untapper); Llanowar Druid is in
+   about 80% of winning loops and alone in 61%. A tutor found a piece in the winning turn in 46% of games.
+   The best opening-hand cards: Sol Ring (−0.27 turns when in the first seven), Keeper (−0.20), Joraga, Celestial
+   Reunion, Shared Summons, Arbor Elf.
+10. **What every interaction slot costs:** about 0.03 turns against a Forest, so a dozen of them cost roughly 0.4
+    turns. That is the price of playing against people, and the simulator can't say if it is worth it.
+
+## How we got there
+
+1. **Engine fixes and new card models** (see README, "Changes in this fork"): Emerald Medallion and other support
+   permanents were valued as blanks; multi-target regrowths used only one slot; Rofellos's Gift was invisible to the
+   combo solver; Bala Ged was never played as a land; Thousand-Year Elixir's untap, Wrenn and Seven and about 30
+   other cards were added. Each fix was measured on fixed seeds and kept only if it held up.
+2. **Paired comparisons.** Every comparison replays the same shuffled games (common random numbers), so a 0.01-turn
+   difference is measurable in 10–60k games.
+3. **Three pilots.** The rule pilot is fast and was used to explore; the 2-turn planner and the Monte Carlo pilot
+   (rollouts at each decision) confirm. Lesson learned: the rule pilot exaggerates composition effects about
+   twofold (planner ≈ 2.3 + 0.54 × rule over 51 decks), and it first suggested cutting ramp and the Elixir; the
+   planner showed both are fine.
+4. **Card values and swaps.** Each card replaced by a Forest or a blank (`tools/card_value.py`); candidates from the
+   maybeboard and outside the deck dropped into a slot (`tools/swaps.py`).
+5. **Composition.** A greedy search over Goldwyn's categories (`tools/categories.py`), then a design of experiments:
+   801 random decks with a fitted response surface (`tools/doe.py`, R² 0.99), and finally one-factor curves around
+   the optimum with the planner, 6,000 games per point (`tools/doe_curves.py`).
+6. **Specific questions**, each run with all three pilots on the user's list: Molt vs Rift Sower vs Skateboard,
+   Rofellos's Gift against every regrowth, the Reap slot by pod, Shriekhorn's speed cost.
+7. **Opening hands and win types** from 40,000 recorded planner games (`tools/hand_stats.py`, `tools/dash_data.py`).
+
+## Limits
+
+- A goldfish: no removal, counters, stax or combat. Dorks are worth less in real games (sweepers), which only
+  strengthens the case for Forests over weak ramp.
+- Not valued: interaction, protection (Dosan, Veil, Halfling's uncounterable spells), win-cons (Shriekhorn),
+  Survivors' Bond's two-for-one, Road of Return's commander mode, Wildwood's instant speed.
+- The pilots are good but not perfect players; the Monte Carlo pilot is the best and the slowest.
+- Each planner curve point is ±0.02 turns, so "flat" means within about 0.02.

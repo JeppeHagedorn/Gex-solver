@@ -48,7 +48,8 @@ def main():
                         "seeds": seeds[k:k + 5000], "jobs": 0, "snaps": False})
         for g in r["games"]:
             t = g["game"][0] if g["game"][0] is not None else o.max_turns + 1
-            games.append((t, g["game"][1], g["game"][2], g["game"][4]["first7"], g["game"][4]["kept"]))
+            games.append((t, g["game"][1], g["game"][2], g["game"][4]["first7"], g["game"][4]["kept"],
+                          g.get("result"), g["game"][3]))
         print(f"{len(games)}/{a.n}", flush=True)
     turns = [g[0] for g in games]
     mean = sum(turns) / len(turns)
@@ -75,6 +76,29 @@ def main():
                          "le5": sum(x[0] <= 5 for x in gs) / len(gs)})
         return rows
 
+    # how the deck wins: one row per (dimension, value)
+    ways = defaultdict(list)
+    for g in games:
+        r = g[5]
+        if not r:
+            ways[("Line", "Not infinite by turn 12")].append(g[0])
+            continue
+        unt = "+".join(sorted(r["untappers"]))
+        frank = "frankenstein" in (r["line"] or "")
+        ways[("Line", unt + (" (frankenstein)" if frank else ""))].append(g[0])
+        ways[("Untapper", unt)].append(g[0])
+        ways[("Loop type", "Frankenstein (regrowths re-buy untappers)" if frank else "Single loop")].append(g[0])
+        k = r.get("keeper")
+        ways[("Keeper of Progenitus", "Not used" if not k else ("Cast or tutored in the combo turn" if k != "on battlefield" else "Already on the battlefield"))].append(g[0])
+        ways[("Card that regrows Shigeki", r["shigeki_regrowth"])].append(g[0])
+        n_extra = len(r.get("extra_regrowths") or [])
+        ways[("Extra regrowths in the loop", str(n_extra) if n_extra < 3 else "3+")].append(g[0])
+        eq = r.get("equipment")
+        ways[("Haste equipment used", eq.split(" from ")[0] if eq else "None needed")].append(g[0])
+        ways[("Shigeki channelled to the command zone", "Yes" if r.get("czc") else "No")].append(g[0])
+        ways[("A tutor found a piece this turn", "Yes" if g[6] else "No")].append(g[0])
+    out["win_ways"] = [{"dimension": d, "value": v, "games": len(ts), "share": len(ts) / len(games),
+                        "mean_turn": sum(ts) / len(ts)} for (d, v), ts in sorted(ways.items(), key=lambda kv: -len(kv[1]))]
     out["first7_lands"] = group(lambda g: sum(landish(by_uid[u]) for u in g[3]))
     out["first7_real_lands"] = group(lambda g: sum(by_uid[u].is_land for u in g[3]))
     out["kept_lands"] = group(lambda g: sum(landish(by_uid[u]) for u in g[4]))

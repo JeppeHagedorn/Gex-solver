@@ -19,6 +19,7 @@ from shigeki_sim.cards import load_decklist, make_card  # noqa: E402
 from shigeki_sim.opts import Opts  # noqa: E402
 
 OUT = ROOT / "data" / "dash"
+HAND = "hand_stats_v4.json"
 CODE = {p: (ROOT / "tools" / p).read_text() for p in ("hand_stats.py", "doe_curves.py", "dash_data.py")}
 
 
@@ -37,7 +38,7 @@ def paired(a, b):
 
 
 def hand(decklist):
-    h = json.loads((ROOT / "data" / "hand_stats_v3.json").read_text())
+    h = json.loads((ROOT / "data" / HAND).read_text())
     n = h["games"]
     cum = 0
     rows = []
@@ -69,6 +70,7 @@ def hand(decklist):
                      "kept_delta": c["kept"]["delta"],
                      "kept_ci": c["kept"]["ci"]})
     write("cards", rows, ("hand_stats.py",))
+    write("win_ways", h["win_ways"], ("hand_stats.py",))
 
 
 def curves():
@@ -91,6 +93,74 @@ def curves():
                          "forests": 78 - sum(x), "centre": not diff})
     rows.sort(key=lambda r: (r["category"], r["count"]))
     write("composition_curves", rows, ("doe_curves.py",))
+
+
+def flex(decklist):
+    """The flex slot (Reap) in pods without black permanents, and Reap with 1 or 2 of them, paired seeds."""
+    deck, cmd = load_decklist(str(ROOT / decklist), quiet=True)
+    rows = []
+    for pilot, n in (("rule", 60000), ("plan", 12000)):
+        seeds = [29 * 1_000_003 + i for i in range(n)]
+
+        def run(d, black=0):
+            o = Opts(mc=False, plan=pilot == "plan", black_permanents=black)
+            r = engine.run({"task": "sim", "deck": [engine.card_json(c, o) for c in d],
+                            "commander": engine.card_json(cmd, o), "opts": engine.opts_json(o), "seeds": seeds,
+                            "jobs": 0})
+            return [g[0] if g[0] is not None else o.max_turns + 1 for g in r["games"]]
+        base = run(deck)
+        i = next(k for k, c in enumerate(deck) if c.name == "Reap")
+        rows.append({"option": "Reap, no black permanents", "pilot": pilot, "games": n, "delta": 0.0, "ci": 0.0,
+                     "mean_turn": sum(base) / n})
+        for label, card, black in (("Reap, 1 black permanent", "Reap", 1), ("Reap, 2 black permanents", "Reap", 2),
+                                   ("Road of Return", "Road of Return", 0), ("Survivors' Bond", "Survivors' Bond", 0),
+                                   ("Wildwood Rebirth", "Wildwood Rebirth", 0)):
+            d = list(deck)
+            d[i] = make_card(card, d[i].uid)
+            t = run(d, black)
+            m, ci = paired(t, base)
+            rows.append({"option": label, "pilot": pilot, "games": n, "delta": m, "ci": ci, "mean_turn": sum(t) / n})
+            print(pilot, label, f"{m:+.4f} ± {ci:.4f}", flush=True)
+    write("flex_slot", rows, ())
+
+
+CATEGORIES = [
+    # category, Goldwyn's range, the planner curves' flat range (None: not measured), cards
+    ("Lands", "~42 (39 is hard)", (42, 42), None, ["Forest"] * 37 + ["Strip Mine", "Ominous Cemetery", "Trenchpost"]),
+    ("1-mana ramp", "10-15", (10, 15), (9, 13), ["Birds of Paradise", "Boreal Druid", "Delighted Halfling", "Elvish Mystic",
+     "Fyndhorn Elves", "Llanowar Elves", "Arbor Elf", "Joraga Treespeaker", "Rift Sower", "Utopia Sprawl", "Wild Growth",
+     "Sol Ring"]),
+    ("Bigger ramp", "5-7", (5, 7), (2, 5), ["Far Wanderings", "Overgrowth", "Emerald Medallion"]),
+    ("Mana doublers", "1-2", (1, 2), None, ["Keeper of Progenitus"]),
+    ("Combo untappers", "3", (3, 3), None, ["Early Harvest", "Rude Awakening", "Llanowar Druid"]),
+    ("Regrowth effects", "9-11", (9, 11), (9, 13), ["Bala Ged Recovery // Bala Ged Sanctuary", "Call Damage Control",
+     "Evolution Charm", "Grapple with the Past", "Peerless Recycling", "Regrowth", "Revive", "Rofellos's Gift",
+     "Say Its Name", "True Ancestry", "Reap"]),
+    ("Tutors", "4-10", (4, 10), (9, 11), ["Analyze the Pollen", "Archdruid's Charm", "Celestial Reunion", "Chord of Calling",
+     "Shared Summons", "Summoner's Pact", "Time of Need", "Traverse the Ulvenwald", "Uncage the Menagerie", "Worldly Tutor"]),
+    ("Haste enablers", "5 (3 with Shang-Chi)", (3, 5), (4, 6), ["Shang-Chi, Master of Kung Fu", "Lightning Greaves",
+     "Lavaspur Boots", "Skateboard", "Thousand-Year Elixir"]),
+    ("Self-mill", "12+", (12, 12), (0, 2), ["Malevolent Rumble", "Shriekhorn"]),
+    ("Interaction", "3+ each kind (9+)", (9, 9), None, ["Beast Within", "All Is Dust", "Wear Down", "Lizard, Connors's Curse",
+     "Scavenging Ooze", "Voracious Varmint"]),
+    ("Fogs and defence", "0-2 fogs", (0, 2), None, ["Spore Frog", "Elephant Grass", "Glacial Chasm", "Crop Rotation"]),
+    ("Protection", "", None, None, ["Dosan the Falling Leaf", "Veil of Summer"]),
+]
+
+
+def categories(decklist):
+    deck, cmd = load_decklist(str(ROOT / decklist), quiet=True)
+    names = sorted(c.name for c in deck)
+    listed = sorted(n for *_, cards in CATEGORIES for n in cards)
+    assert names == listed, (set(names) ^ set(listed))
+    rows = []
+    for cat, gold, grange, srange, cards in CATEGORIES:
+        rows.append({"category": cat, "count": len(cards), "goldwyn": gold,
+                     "goldwyn_low": grange[0] if grange else None, "goldwyn_high": grange[1] if grange else None,
+                     "sim_low": srange[0] if srange else None, "sim_high": srange[1] if srange else None,
+                     "cards": ", ".join(sorted(set(cards), key=cards.index)) if cat != "Lands" else
+                     "37 Forest, Strip Mine, Ominous Cemetery, Trenchpost (+ Bala Ged, Traverse, Analyze: 43)"})
+    write("categories", rows, ())
 
 
 def gift(decklist):
@@ -125,10 +195,11 @@ def lists():
     import re
     names = {"decklist_gex.txt": None, "decklist_gex_v2.txt": "v2 (6-card change)",
              "decklist_gex_optimized.txt": "Optimized (search)", "decklist_other.txt": "Third player's list",
-             "v_molt_skate.txt": "v3: current − Molt Tender + Skateboard",
-             "v_both.txt": "Current − Molt − Rift Sower + Skateboard + Forest"}
+             "v_molt_skate.txt": "v3 (Skateboard over Molt Tender)",
+             "v_both.txt": "v3 − Rift Sower + Forest", "v4_road.txt": "v4, Road of Return in the Reap slot"}
     rows = []
-    for f, first in (("mc_lists_seed21.txt", "Previous list"), ("mc_v3_seed21.txt", "Current list")):
+    for f, first in (("mc_lists_seed21.txt", "Previous list"), ("mc_v3_seed21.txt", "List before v3"),
+                     ("mc_v4_seed21.txt", "v4 (main list)")):
         text = (ROOT / "data" / "runs" / f).read_text()
         for m in re.finditer(r"=== (\S+)\s+\((\d+) games\)\nmean turn to infinite: ([\d.]+) ± ([\d.]+)", text):
             base = m.group(1).split("/")[-1]
@@ -141,5 +212,6 @@ if __name__ == "__main__":
     deck = sys.argv[1] if len(sys.argv) > 1 else "decklist_gex_v3.txt"
     lists()
     curves()
+    categories(deck)
     hand(deck)
-    gift(deck)
+    flex(deck)

@@ -26,13 +26,23 @@
   .sg-small .sg-chart { min-height: 170px; }
   .sg-small h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0; }
   .sg-fail { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+  .sg-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); }
+  .sg-key { display: inline-block; width: 18px; height: 8px; border-radius: 4px; margin-right: 6px; vertical-align: middle; }
+  .sg-key.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--color-fg); }
+  .sg-table-wrap { overflow-x: auto; margin-top: var(--cds-gap-md); }
+  .sg-table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); }
+  .sg-table th, .sg-table td { text-align: left; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .sg-table th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+  .sg-table td.num { font-variant-numeric: tabular-nums; text-align: right; }
+  .sg-small .sg-panel h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+  .sg-small .sg-panel .sg-chart { min-height: 60px; }
   .sg details { margin-top: var(--cds-gap-lg); }
   .sg details p, .sg details li { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); max-width: 60rem; }
 </style>
 
 <div class="sg" data-read lang="en">
   <h1 id="title">Shigeki deck stats</h1>
-  <p class="sg-lede" id="lede">Simulated goldfish of v3 (your current list with Skateboard in for Molt Tender), planner pilot, <span data-draw="n" data-source="summary" data-field="games" data-row="0">—</span> games: infinite mana on turn <span data-draw="mean" data-source="summary" data-field="mean_turn" data-row="0">—</span> on average, <span data-draw="t5" data-source="summary" data-field="by_turn_5" data-row="0">—</span> of games by turn 5.</p>
+  <p class="sg-lede" id="lede">Simulated goldfish of v4, the main list (Skateboard over Molt Tender, Rofellos's Gift over Road of Return), planner pilot, <span data-draw="n" data-source="summary" data-field="games" data-row="0">—</span> games: infinite mana on turn <span data-draw="mean" data-source="summary" data-field="mean_turn" data-row="0">—</span> on average, <span data-draw="t5" data-source="summary" data-field="by_turn_5" data-row="0">—</span> of games by turn 5.</p>
 
   <div class="sg-tiles" id="tiles">
     <div class="sg-card"><div class="sg-tile-label">Mean turn to infinite mana</div><div class="sg-tile-value" data-draw="tile-mean" data-source="summary" data-field="mean_turn" data-row="0">—</div></div>
@@ -41,16 +51,39 @@
     <div class="sg-card"><div class="sg-tile-label">Keeps its first 7</div><div class="sg-tile-value" data-draw="tile-keep" data-source="summary" data-field="keep_7" data-row="0">—</div></div>
   </div>
 
+  <section class="sg-card sg-section" id="build">
+    <h2>How the deck is built</h2>
+    <p class="sg-sub">Cards per category in v4 (each card counted once, in its main role) against Goldwyn's primer and the range the planner pilot found flat (within about 0.02 turns of the best, Forests as the trade-off). Interaction, fogs, protection and doublers can't be measured in a goldfish. Lands: <span data-draw="lands-count" data-source="categories" data-field="count" data-where="category=Lands">—</span>, 43 counting Bala Ged, Traverse and Analyze; Goldwyn runs about 42, and the simulator is flat from about 37 to 42 Forests.</p>
+    <div class="sg-legend" aria-hidden="true">
+      <span><span class="sg-key dot"></span>v4</span>
+      <span><span class="sg-key" data-draw="key-gold"></span>Goldwyn's primer</span>
+      <span><span class="sg-key" data-draw="key-sim"></span>Simulator, flat range</span>
+    </div>
+    <div class="sg-chart" data-draw="build" data-source="categories"></div>
+    <div class="sg-table-wrap">
+      <table class="sg-table" data-source="categories" data-row-key="category">
+        <thead><tr><th data-field="category">Category</th><th data-field="count">Cards</th><th data-field="goldwyn">Goldwyn</th><th data-field="cards">In v4</th></tr></thead>
+        <tbody data-draw="build-table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sg-card sg-section" id="wins">
+    <h2>How the deck wins</h2>
+    <p class="sg-sub">Share of the 40,000 games by how the winning loop was put together; point at a bar for its mean turn to infinite. Frankenstein lines use extra regrowths to re-buy an untapper inside the loop: <span data-draw="frank" data-source="win_ways" data-field="share" data-where="dimension=Loop%20type&amp;value=Frankenstein%20(regrowths%20re-buy%20untappers)">—</span> of wins.</p>
+    <div class="sg-small" data-draw="wins" data-source="win_ways"></div>
+  </section>
+
   <div class="sg-grid">
     <section class="sg-card sg-section" id="turns">
       <h2>When the deck goes infinite</h2>
       <p class="sg-sub">Share of games by the turn infinite mana starts.</p>
       <div class="sg-chart" data-draw="turns" data-source="kill_turns"></div>
     </section>
-    <section class="sg-card sg-section" id="lines">
-      <h2>Which combo line wins</h2>
-      <p class="sg-sub">Share of games won by each line (the untapper that starts the loop).</p>
-      <div class="sg-chart" data-draw="lines" data-source="combo_lines"></div>
+    <section class="sg-card sg-section" id="mulligans">
+      <h2>Mulligans</h2>
+      <p class="sg-sub">Share of games by the hand kept (the first mulligan is free). The pilot keeps a 7 or 6 only with 2–5 lands and a one-mana ramp piece (one land and two ramp pieces also keeps).</p>
+      <div class="sg-chart" data-draw="mulls" data-source="mulligans"></div>
     </section>
   </div>
 
@@ -102,10 +135,10 @@
       <p class="sg-sub">Monte Carlo pilot, 4,000 games each on the same seeds: mean turn to infinite (95% interval).</p>
       <div class="sg-chart" data-draw="lists" data-source="lists"></div>
     </section>
-    <section class="sg-card sg-section" id="gift">
-      <h2>Rofellos's Gift in place of each regrowth</h2>
-      <p class="sg-sub">Change in mean turn with the Gift in that card's slot (positive = slower; 95% interval). Rule pilot 60,000 games; the three cheapest cuts again with the planner (12,000 games), drawn as rings.</p>
-      <div class="sg-chart" data-draw="gift" data-source="rofellos_gift"></div>
+    <section class="sg-card sg-section" id="flex">
+      <h2>The flex slot (Reap) by pod</h2>
+      <p class="sg-sub">Change in mean turn against Reap with no black permanents to count (negative = faster; 95% interval). Dots: planner pilot, 12,000 games; rings: rule pilot, 60,000. Road of Return's commander mode (Shigeki from the command zone to hand) isn't modelled, which favours it further.</p>
+      <div class="sg-chart" data-draw="flex" data-source="flex_slot"></div>
     </section>
   </div>
 
@@ -229,11 +262,12 @@
     columns(el, rows, {x: (d) => 'T' + d.turn, y: (d) => +d.share, yFmt: d3.format('.0%'), label: 'Share of games by turn infinite mana starts',
       tipLines: (d) => [`turn ${d.turn}: ${d3.format(',')(+d.games)} games`, `${pct(+d.cumulative)} by this turn`]});
   });
-  dash.draw('lines', (el) => {
-    if (!status(el, ['combo_lines'])) return;
-    const rows = dash.data('combo_lines').data.filter((d) => +d.share >= 0.002);
-    dots(el, rows, {name: (d) => d.line, v: (d) => +d.share, ci: () => 0, fmt: d3.format('.0%'), zero: 0, label: 'Share of games won by each combo line',
-      tipLines: (d) => [d.line, `${d3.format(',')(+d.games)} games`]});
+  dash.draw('mulls', (el) => {
+    if (!status(el, ['mulligans'])) return;
+    const rows = dash.data('mulligans').data.slice().sort((a, b) => +a.mulligans - +b.mulligans);
+    columns(el, rows, {x: (d) => (+d.mulligans === 0 ? 'first 7' : +d.mulligans === 1 ? 'free mull, 7' : `${8 - +d.mulligans} cards`), y: (d) => +d.share,
+      yFmt: d3.format('.0%'), color: 1, label: 'Share of games by mulligans taken',
+      tipLines: (d) => [`${d.mulligans} mulligan${+d.mulligans === 1 ? '' : 's'}`, `${d3.format(',')(+d.games)} games`]});
   });
 
   let landsMode = 'first7_lands';
@@ -314,12 +348,114 @@
     dots(el, rows, {name: (d) => d.list, v: (d) => +d.mean_turn, ci: (d) => +d.ci, fmt: d3.format('.2f'), rowH: 26,
       label: 'Mean turn to infinite for each list', tipLines: (d) => [d.list, `${d3.format(',')(+d.games)} games, ± ${d3.format('.3f')(+d.ci)}`]});
   });
-  dash.draw('gift', (el) => {
-    if (!status(el, ['rofellos_gift'])) return;
-    const rows = dash.data('rofellos_gift').data.map((d) => ({...d, label: `${d.replaced}${d.pilot === 'planner' ? ' (planner)' : ''}`}))
-      .sort((a, b) => +a.delta - +b.delta);
-    dots(el, rows, {name: (d) => d.label, v: (d) => +d.delta, ci: (d) => +d.ci, fmt: d3.format('+.3f'), zero: 0, ring: (d) => d.pilot === 'planner',
-      label: 'Change in mean turn with Rofellos’s Gift in place of each card', tipLines: (d) => [`Gift for ${d.replaced}`, `${d.pilot} pilot, ${d3.format(',')(+d.games)} games`, `± ${d3.format('.3f')(+d.ci)}`]});
+  dash.draw('flex', (el) => {
+    if (!status(el, ['flex_slot'])) return;
+    const rows = dash.data('flex_slot').data.filter((d) => d.option !== 'Reap, no black permanents')
+      .map((d) => ({...d, label: `${d.option}${d.pilot === 'rule' ? ' (rule)' : ''}`}))
+      .sort((a, b) => (a.pilot === b.pilot ? +a.delta - +b.delta : a.pilot === 'plan' ? -1 : 1));
+    dots(el, rows, {name: (d) => d.label, v: (d) => +d.delta, ci: (d) => +d.ci, fmt: d3.format('+.3f'), zero: 0, ring: (d) => d.pilot === 'rule',
+      label: 'Change in mean turn for each option in the flex slot', tipLines: (d) => [d.option, `${d.pilot === 'plan' ? 'planner' : 'rule'} pilot, ${d3.format(',')(+d.games)} games`, `mean ${d3.format('.3f')(+d.mean_turn)}, ± ${d3.format('.3f')(+d.ci)}`]});
   });
+
+  dash.draw('key-gold', (el) => { el.style.background = C()[1]; el.style.opacity = '0.55'; });
+  dash.draw('key-sim', (el) => { el.style.background = C()[0]; el.style.opacity = '0.55'; });
+  dash.draw('lands-count', (el) => {
+    const d = dash.data('categories');
+    const r = d.status === 'ok' ? d.data.find((x) => x.category === 'Lands') : null;
+    el.textContent = r ? String(r.count) : '—';
+  });
+  dash.draw('build', (el) => {
+    if (!status(el, ['categories'])) return;
+    const rows = dash.data('categories').data.filter((d) => d.category !== 'Lands');
+    const W = el.clientWidth || 400, rowH = 30;
+    const h = rows.length * rowH + 30;
+    const s = svg(el, h, 'Cards per category in v4 against the recommended ranges');
+    const lw = Math.min(W * 0.4, textWidth(s, rows.map((d) => d.category)) + 10);
+    const m = {t: 4, r: 16, b: 24, l: lw};
+    const max = d3.max(rows, (d) => Math.max(+d.count, +(d.goldwyn_high ?? 0), +(d.sim_high ?? 0))) + 1;
+    const xs = d3.scaleLinear().domain([0, max]).range([m.l, W - m.r]);
+    const y = (i) => m.t + i * rowH;
+    const ax = s.append('g').attr('transform', `translate(0,${h - m.b})`).call(d3.axisBottom(xs).ticks(Math.min(max, Math.floor((W - lw) / 40))).tickFormat(d3.format('d')).tickSizeOuter(0));
+    ax.select('.domain').style('stroke', 'var(--cds-chart-axis)'); ax.selectAll('line').style('stroke', 'var(--cds-chart-axis)');
+    s.append('g').selectAll('line').data(xs.ticks(Math.min(max, Math.floor((W - lw) / 40)))).join('line')
+      .attr('x1', (d) => xs(d)).attr('x2', (d) => xs(d)).attr('y1', m.t).attr('y2', h - m.b).style('stroke', 'var(--cds-chart-grid)');
+    const tt = tip(el);
+    const band = (g, lo, hi, dy, color) => {
+      if (lo === null || lo === undefined || lo === '') return;
+      const x0 = xs(+lo) - 3, x1 = xs(+hi) + 3;
+      g.append('rect').attr('x', x0).attr('width', Math.max(6, x1 - x0)).attr('y', dy).attr('height', 7).attr('rx', 3.5)
+        .style('fill', C()[color]).style('opacity', 0.55);
+    };
+    rows.forEach((d, i) => {
+      const g = s.append('g');
+      g.append('text').attr('x', m.l - 10).attr('y', y(i) + rowH / 2 + 4).attr('text-anchor', 'end').attr('class', 'sg-strong').text(d.category);
+      band(g, d.goldwyn_low, d.goldwyn_high, y(i) + 6, 1);
+      band(g, d.sim_low, d.sim_high, y(i) + 16, 0);
+      g.append('circle').attr('cx', xs(+d.count)).attr('cy', y(i) + rowH / 2).attr('r', 5)
+        .style('fill', 'var(--color-fg)').style('stroke', 'var(--color-panel)').style('stroke-width', 2);
+      g.append('text').attr('x', xs(+d.count) + 9).attr('y', y(i) + rowH / 2 + 4).attr('class', 'sg-strong').text(d.count);
+      g.append('rect').attr('x', 0).attr('width', W).attr('y', y(i)).attr('height', rowH).style('fill', 'transparent')
+        .on('pointermove', (ev) => tt.show(ev, `${d.count} ${d.category.toLowerCase()}`,
+          [`Goldwyn: ${d.goldwyn || 'no figure'}`, `Simulator flat range: ${d.sim_low !== null && d.sim_low !== undefined ? d.sim_low + '–' + d.sim_high : 'not measurable'}`]))
+        .on('pointerleave', () => tt.hide());
+    });
+  });
+  dash.draw('build-table', (tb) => {
+    const d = dash.data('categories');
+    tb.replaceChildren();
+    if (d.status !== 'ok') return;
+    for (const r of d.data) {
+      const tr = document.createElement('tr');
+      for (const [k, cls] of [['category', ''], ['count', 'num'], ['goldwyn', ''], ['cards', '']]) {
+        const td = document.createElement('td'); td.textContent = r[k] ?? ''; if (cls) td.className = cls; tr.appendChild(td);
+      }
+      tb.appendChild(tr);
+    }
+  });
+
+  dash.draw('frank', (el) => {
+    const d = dash.data('win_ways');
+    const r = d.status === 'ok' ? d.data.find((x) => x.dimension === 'Loop type' && x.value.startsWith('Frankenstein')) : null;
+    el.textContent = r ? pct(+r.share) : '—';
+  });
+  const WIN_DIMS = ['Line', 'Loop type', 'Keeper of Progenitus', 'Card that regrows Shigeki', 'Extra regrowths in the loop',
+    'Haste equipment used', 'Shigeki channelled to the command zone', 'A tutor found a piece this turn'];
+  dash.draw('wins', (el) => {
+    if (!status(el, ['win_ways'])) return;
+    const rows = dash.data('win_ways').data;
+    el.replaceChildren();
+    const dims = WIN_DIMS.filter((x) => rows.some((r) => r.dimension === x));
+    const panels = dims.map((dim) => {
+      const box = document.createElement('div'); box.className = 'sg-panel';
+      const h3 = document.createElement('h3'); h3.textContent = dim; box.appendChild(h3);
+      const c = document.createElement('div'); c.className = 'sg-chart'; box.appendChild(c);
+      el.appendChild(box);
+      return c;
+    });
+    dims.forEach((dim, k) => {
+      const rs = rows.filter((r) => r.dimension === dim && +r.share >= 0.002).sort((a, b) => +b.share - +a.share);
+      bars(panels[k], rs, dim);
+    });
+  });
+  // horizontal bars from a zero baseline, 4px rounded end, value at the tip
+  function bars(el, rows, dim) {
+    const W = el.clientWidth || 300, rowH = 20;
+    const h = rows.length * rowH + 4;
+    const s = svg(el, h, `Share of wins by ${dim.toLowerCase()}`);
+    const lw = Math.min(W * 0.5, textWidth(s, rows.map((d) => d.value)) + 8);
+    const vw = 40;
+    const xs = d3.scaleLinear().domain([0, d3.max(rows, (d) => +d.share)]).range([lw, W - vw]);
+    const tt = tip(el);
+    rows.forEach((d, i) => {
+      const y0 = 2 + i * rowH, bh = Math.min(12, rowH - 6), w = Math.max(1, xs(+d.share) - lw), r = Math.min(4, w);
+      s.append('text').attr('x', lw - 8).attr('y', y0 + rowH / 2 + 4).attr('text-anchor', 'end').attr('class', 'sg-strong').text(d.value);
+      s.append('path').attr('d', `M${lw},${y0 + (rowH - bh) / 2}H${lw + w - r}Q${lw + w},${y0 + (rowH - bh) / 2} ${lw + w},${y0 + (rowH - bh) / 2 + r}V${y0 + (rowH + bh) / 2 - r}Q${lw + w},${y0 + (rowH + bh) / 2} ${lw + w - r},${y0 + (rowH + bh) / 2}H${lw}Z`)
+        .style('fill', C()[0]);
+      s.append('text').attr('x', lw + w + 6).attr('y', y0 + rowH / 2 + 4).text(d3.format('.0%')(+d.share));
+      s.append('rect').attr('x', 0).attr('width', W).attr('y', y0).attr('height', rowH).style('fill', 'transparent')
+        .on('pointermove', (ev) => tt.show(ev, pct(+d.share), [d.value, `${d3.format(',')(+d.games)} games, mean turn ${d3.format('.2f')(+d.mean_turn)}`]))
+        .on('pointerleave', () => tt.hide());
+    });
+  }
 })();
 </script>
