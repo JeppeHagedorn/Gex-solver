@@ -361,6 +361,33 @@ come out better. Each colorless utility land costs 0.016 turns against a Forest.
 local optimum), it is driven by the rule pilot (the other two pilots confirm the direction), and a goldfish doesn't
 punish dorks dying to sweepers or reward self-mill for rebuilding after removal.
 
+### Planner-pilot curves and the minimal-change list (`tools/doe_curves.py`, `decklist_gex_v2.txt`)
+
+The rule pilot exaggerates composition effects about 2x (planner ≈ 2.3 + 0.54 × rule over 51 planner DOE decks), so
+the counts were re-measured with the planner: one category at a time around 42 Forests / 8 one-mana ramp + Delighted
+Halfling (held fixed, uncounterable legendary spells) / 3 big ramp / 10 regrowth / 9 tutors / 5 haste / 1 mill,
+Forests taking up the slack, 6000 games each (± about 0.022, tighter for tutor / haste / mill):
+
+| category | flat (within noise) | costs |
+|---|---|---|
+| 1-mana ramp (with Halfling) | 9–13 | 5: +0.103, 6: +0.056, 7: +0.028 |
+| bigger ramp | 2–5 | 0: +0.046, 1: +0.035, 6: +0.029 |
+| regrowth | 9–13 | 7: +0.088, 8: +0.039 |
+| tutors | more is better up to 11 | 6: +0.112, 7: +0.068, 8: +0.021, 10: −0.009, 11: −0.023 |
+| haste | 4–6 | 3: +0.030, 7 (Surrak): +0.041 |
+| self-mill | 0–2 | 3: +0.024, 4: +0.032, 5: +0.053 |
+
+`decklist_gex_v2.txt` = `decklist_gex.txt` − Return of the Mole Man, Shriekhorn, Winding Way, Midnight Tilling, Explore,
+Rift Sower + Shared Summons, Time of Need, Skateboard, Overgrowth, 2 Forest (keeps the 12 one-mana ramp and the
+Elixir; 40 lands, 43 counting Bala Ged / Traverse / Analyze):
+
+| list | planner (6k, seed 5) | Monte Carlo (4k, seed 21) |
+|---|---|---|
+| `decklist_gex.txt` | 5.823 | 5.531 |
+| `decklist_gex_v2.txt` | 5.633 (−0.190 ± 0.031) | 5.356 (−0.176 ± 0.032) |
+| `decklist_gex_optimized.txt` | 5.573 (−0.250 ± 0.031) | 5.327 (−0.204 ± 0.033) |
+| `decklist_other.txt` (a third player's list; 18 blanks here) | 6.006 (+0.183 ± 0.035) | 5.638 (+0.106 ± 0.037) |
+
 ## Adding / changing cards
 
 1. Put the card in a decklist and run `python3 tools/fetch_oracle.py yourlist.txt`. This adds its cost and type
