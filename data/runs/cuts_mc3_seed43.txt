@@ -1,0 +1,112 @@
+  free mulligan (new 7): expected turn 6.12
+
+=== decklist_gex.txt  (4000 games)
+mean turn to infinite: 5.389 ± 0.023 (95% CI)   median: 5   sd: 0.75
+turn   %games   cumulative
+   3     0.1%      0.1%  
+   4     7.2%      7.2%  ####
+   5    53.6%     60.9%  ###########################
+   6    33.4%     94.2%  #################
+   7     5.0%     99.2%  ##
+   8     0.7%     99.8%  
+   9     0.1%     99.8%  
+  10     0.1%    100.0%  
+  11     0.0%    100.0%  
+  12     0.0%    100.0%  
+combo lines:
+   46.1%  Llanowar Druid (frankenstein)
+   12.1%  Llanowar Druid
+   10.0%  Early Harvest+Llanowar Druid (frankenstein)
+    9.1%  Llanowar Druid+Rude Awakening (frankenstein)
+    5.6%  Early Harvest
+    4.5%  Early Harvest (frankenstein)
+    3.9%  Early Harvest+Rude Awakening (frankenstein)
+    3.7%  Rude Awakening (frankenstein)
+won off a tutor this turn: 44.2%
+mulligans: 0: 38.2%, 1: 35.1%, 2: 19.4%, 3: 6.5%, 4: 0.8%
+Monte Carlo: 4.3 card choices/game, rules overridden in 29%; mulligan decisions overridden in 30%; 720 rollouts/game
+  free mulligan (new 7): expected turn 6.11
+
+=== /tmp/claude-0/s/783088590704/cuts/c1.txt  (4000 games)
+mean turn to infinite: 5.347 ± 0.023 (95% CI)   median: 5   sd: 0.75
+turn   %games   cumulative
+   3     0.1%      0.1%  
+   4     8.5%      8.6%  ####
+   5    54.6%     63.2%  ###########################
+   6    31.3%     94.5%  ################
+   7     4.8%     99.3%  ##
+   8     0.5%     99.8%  
+   9     0.1%     99.9%  
+  10     0.1%    100.0%  
+  11     0.1%    100.0%  
+  12     0.0%    100.0%  
+combo lines:
+   47.6%  Llanowar Druid (frankenstein)
+   12.2%  Llanowar Druid
+    9.6%  Early Harvest+Llanowar Druid (frankenstein)
+    8.2%  Llanowar Druid+Rude Awakening (frankenstein)
+    5.9%  Early Harvest
+    5.1%  Early Harvest (frankenstein)
+    3.6%  Rude Awakening (frankenstein)
+    3.4%  Rude Awakening
+won off a tutor this turn: 43.8%
+mulligans: 0: 40.2%, 1: 34.0%, 2: 18.8%, 3: 6.1%, 4: 0.9%
+Monte Carlo: 4.2 card choices/game, rules overridden in 29%; mulligan decisions overridden in 31%; 708 rollouts/game
+  free mulligan (new 7): expected turn 6.10
+
+=== /tmp/claude-0/s/783088590704/cuts/c2.txt  (4000 games)
+mean turn to infinite: 5.370 ± 0.023 (95% CI)   median: 5   sd: 0.73
+turn   %games   cumulative
+   4     8.0%      8.0%  ####
+   5    53.2%     61.3%  ###########################
+   6    33.1%     94.4%  #################
+   7     5.0%     99.4%  ##
+   8     0.6%     99.9%  
+   9     0.1%    100.0%  
+  10     0.0%    100.0%  
+  11     0.0%    100.0%  
+  12     0.0%    100.0%  
+combo lines:
+   45.6%  Llanowar Druid (frankenstein)
+   12.6%  Llanowar Druid
+   10.2%  Early Harvest+Llanowar Druid (frankenstein)
+    7.8%  Llanowar Druid+Rude Awakening (frankenstein)
+    5.7%  Early Harvest
+    5.0%  Early Harvest (frankenstein)
+    4.1%  Rude Awakening (frankenstein)
+    3.8%  Rude Awakening
+won off a tutor this turn: 43.9%
+mulligans: 0: 37.7%, 1: 34.5%, 2: 20.5%, 3: 6.6%, 4: 0.7%, 5: 0.1%
+Monte Carlo: 4.3 card choices/game, rules overridden in 30%; mulligan decisions overridden in 31%; 727 rollouts/game
+  free mulligan (new 7): expected turn 6.10
+
+=== /tmp/claude-0/s/783088590704/cuts/c3.txt  (4000 games)
+mean turn to infinite: 5.362 ± 0.023 (95% CI)   median: 5   sd: 0.73
+turn   %games   cumulative
+   4     8.1%      8.1%  ####
+   5    54.0%     62.1%  ###########################
+   6    32.5%     94.5%  ################
+   7     4.7%     99.2%  ##
+   8     0.7%    100.0%  
+   9     0.0%    100.0%  
+  10     0.0%    100.0%  
+  11     0.0%    100.0%  
+  12     0.0%    100.0%  
+combo lines:
+   45.4%  Llanowar Druid (frankenstein)
+   12.3%  Llanowar Druid
+   10.6%  Early Harvest+Llanowar Druid (frankenstein)
+    7.9%  Llanowar Druid+Rude Awakening (frankenstein)
+    5.7%  Early Harvest
+    5.0%  Early Harvest (frankenstein)
+    4.0%  Rude Awakening (frankenstein)
+    3.8%  Early Harvest+Rude Awakening (frankenstein)
+won off a tutor this turn: 44.6%
+mulligans: 0: 37.4%, 1: 34.8%, 2: 20.4%, 3: 6.7%, 4: 0.8%, 5: 0.1%
+Monte Carlo: 4.5 card choices/game, rules overridden in 29%; mulligan decisions overridden in 29%; 739 rollouts/game
+
+=== comparison (vs first list)
+/tmp/claude-0/s/783088590704/cuts/c1.txt: -0.043 turns (faster), ±0.033 -> significant
+/tmp/claude-0/s/783088590704/cuts/c2.txt: -0.019 turns (faster), ±0.033 -> NOT significant (run more games)
+/tmp/claude-0/s/783088590704/cuts/c3.txt: -0.028 turns (faster), ±0.033 -> NOT significant (run more games)
+DONE

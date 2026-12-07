@@ -1,0 +1,109 @@
+
+=== decklist_gex.txt  (12000 games)
+mean turn to infinite: 5.634 ± 0.015 (95% CI)   median: 6   sd: 0.83
+did not go infinite by turn 12: 0.0% (counted as turn 13 in mean)
+turn   %games   cumulative
+   3     0.0%      0.0%  
+   4     4.0%      4.0%  ##
+   5    43.8%     47.8%  ######################
+   6    39.8%     87.6%  ####################
+   7    10.3%     97.9%  #####
+   8     1.7%     99.5%  #
+   9     0.3%     99.8%  
+  10     0.1%    100.0%  
+  11     0.0%    100.0%  
+  12     0.0%    100.0%  
+combo lines:
+   48.2%  Llanowar Druid (frankenstein)
+   13.0%  Llanowar Druid
+    7.6%  Early Harvest+Llanowar Druid (frankenstein)
+    7.4%  Llanowar Druid+Rude Awakening (frankenstein)
+    5.7%  Early Harvest
+    5.5%  Early Harvest (frankenstein)
+    4.3%  Rude Awakening (frankenstein)
+    3.9%  Rude Awakening
+won off a tutor this turn: 46.8%
+mulligans: 0: 55.4%, 1: 25.3%, 2: 16.9%, 3: 2.4%
+
+=== /tmp/claude-0/s/783088590704/cuts/c1.txt  (12000 games)
+mean turn to infinite: 5.612 ± 0.015 (95% CI)   median: 6   sd: 0.85
+did not go infinite by turn 12: 0.0% (counted as turn 13 in mean)
+turn   %games   cumulative
+   3     0.0%      0.0%  
+   4     4.4%      4.4%  ##
+   5    44.9%     49.3%  ######################
+   6    38.9%     88.2%  ###################
+   7     9.7%     97.9%  #####
+   8     1.6%     99.5%  #
+   9     0.3%     99.8%  
+  10     0.1%     99.9%  
+  11     0.0%    100.0%  
+  12     0.0%    100.0%  
+combo lines:
+   48.0%  Llanowar Druid (frankenstein)
+   13.1%  Llanowar Druid
+    7.6%  Early Harvest+Llanowar Druid (frankenstein)
+    7.3%  Llanowar Druid+Rude Awakening (frankenstein)
+    6.2%  Early Harvest
+    5.3%  Early Harvest (frankenstein)
+    4.2%  Rude Awakening (frankenstein)
+    4.2%  Rude Awakening
+won off a tutor this turn: 47.1%
+mulligans: 0: 55.2%, 1: 25.1%, 2: 17.3%, 3: 2.4%
+
+=== /tmp/claude-0/s/783088590704/cuts/c2.txt  (12000 games)
+mean turn to infinite: 5.614 ± 0.015 (95% CI)   median: 6   sd: 0.84
+did not go infinite by turn 12: 0.0% (counted as turn 13 in mean)
+turn   %games   cumulative
+   3     0.0%      0.0%  
+   4     4.5%      4.5%  ##
+   5    44.5%     49.0%  ######################
+   6    39.1%     88.1%  ####################
+   7     9.8%     97.9%  #####
+   8     1.7%     99.5%  #
+   9     0.3%     99.8%  
+  10     0.1%     99.9%  
+  11     0.0%    100.0%  
+  12     0.0%    100.0%  
+combo lines:
+   48.3%  Llanowar Druid (frankenstein)
+   12.9%  Llanowar Druid
+    7.6%  Early Harvest+Llanowar Druid (frankenstein)
+    6.9%  Llanowar Druid+Rude Awakening (frankenstein)
+    5.8%  Early Harvest
+    5.2%  Early Harvest (frankenstein)
+    4.6%  Rude Awakening (frankenstein)
+    4.1%  Rude Awakening
+won off a tutor this turn: 47.3%
+mulligans: 0: 55.5%, 1: 25.2%, 2: 16.9%, 3: 2.5%
+
+=== /tmp/claude-0/s/783088590704/cuts/c3.txt  (12000 games)
+mean turn to infinite: 5.623 ± 0.015 (95% CI)   median: 6   sd: 0.85
+did not go infinite by turn 12: 0.0% (counted as turn 13 in mean)
+turn   %games   cumulative
+   3     0.0%      0.0%  
+   4     4.6%      4.6%  ##
+   5    44.0%     48.6%  ######################
+   6    38.8%     87.4%  ###################
+   7    10.5%     97.9%  #####
+   8     1.6%     99.5%  #
+   9     0.3%     99.8%  
+  10     0.1%     99.9%  
+  11     0.0%     99.9%  
+  12     0.0%    100.0%  
+combo lines:
+   47.7%  Llanowar Druid (frankenstein)
+   12.8%  Llanowar Druid
+    8.0%  Early Harvest+Llanowar Druid (frankenstein)
+    6.9%  Llanowar Druid+Rude Awakening (frankenstein)
+    5.8%  Early Harvest
+    5.2%  Early Harvest (frankenstein)
+    4.6%  Rude Awakening (frankenstein)
+    4.1%  Rude Awakening
+won off a tutor this turn: 46.5%
+mulligans: 0: 52.3%, 1: 25.2%, 2: 19.6%, 3: 2.9%
+
+=== comparison (vs first list)
+/tmp/claude-0/s/783088590704/cuts/c1.txt: -0.022 turns (faster), ±0.021 -> significant
+/tmp/claude-0/s/783088590704/cuts/c2.txt: -0.020 turns (faster), ±0.021 -> NOT significant (run more games)
+/tmp/claude-0/s/783088590704/cuts/c3.txt: -0.011 turns (faster), ±0.021 -> NOT significant (run more games)
