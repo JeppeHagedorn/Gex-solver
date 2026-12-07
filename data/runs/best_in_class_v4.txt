@@ -1,0 +1,320 @@
+rule Demolition Field: -0.0227 ± 0.0015
+rule Strip Mine: -0.0227 ± 0.0015
+rule Ominous Cemetery: -0.0226 ± 0.0015
+rule Trenchpost: -0.0221 ± 0.0014
+rule Ancient Tomb: +0.0024 ± 0.0019
+rule Gemstone Caverns: -0.0124 ± 0.0025
+rule Llanowar Elves: -0.0158 ± 0.0035
+rule Elvish Mystic: -0.0167 ± 0.0036
+rule Fyndhorn Elves: -0.0149 ± 0.0036
+rule Birds of Paradise: -0.0170 ± 0.0036
+rule Boreal Druid: -0.0224 ± 0.0036
+rule Delighted Halfling: -0.0228 ± 0.0036
+rule Rift Sower: -0.0273 ± 0.0036
+rule Arbor Elf: +0.0045 ± 0.0037
+rule Joraga Treespeaker: +0.0129 ± 0.0038
+rule Honored Hierarch: -0.0328 ± 0.0036
+rule Molt Tender: -0.0265 ± 0.0038
+rule Sol Ring: +0.0373 ± 0.0038
+rule Arcane Signet: -0.0236 ± 0.0028
+rule Chrome Mox: -0.0071 ± 0.0039
+rule Mox Diamond: -0.0337 ± 0.0039
+rule Exploration: -0.0383 ± 0.0033
+rule Azusa, Lost but Seeking: -0.0648 ± 0.0031
+rule Dryad of the Ilysian Grove: -0.0683 ± 0.0031
+rule Icetill Explorer: -0.0235 ± 0.0029
+rule Burgeoning: -0.0493 ± 0.0033
+rule Concordant Crossroads: -0.0217 ± 0.0037
+rule Emerald Medallion: +0.0107 ± 0.0027
+rule Heartbeat of Spring: +0.0423 ± 0.0032
+rule Mesmeric Orb: -0.0329 ± 0.0031
+rule Shang-Chi, Master of Kung Fu: +0.3715 ± 0.0083
+rule Rofellos's Gift: +0.0021 ± 0.0030
+rule Thousand-Year Elixir: -0.0102 ± 0.0034
+rule Return of the Mole Man: -0.0422 ± 0.0032
+rule Surrak and Goreclaw: -0.0412 ± 0.0033
+rule Wild Growth: +0.0174 ± 0.0038
+rule Utopia Sprawl: +0.0166 ± 0.0039
+rule Overgrowth: +0.0156 ± 0.0030
+rule Dawn's Reflection: -0.0081 ± 0.0030
+rule Market Festival: -0.0081 ± 0.0030
+rule Fertile Ground: -0.0088 ± 0.0029
+rule Wolfwillow Haven: -0.0088 ± 0.0029
+rule Shimmerwilds Growth: -0.0088 ± 0.0029
+rule Search for Tomorrow: -0.0115 ± 0.0041
+rule Far Wanderings: -0.0250 ± 0.0033
+rule Primal Growth: -0.0046 ± 0.0035
+rule Flare of Cultivation: -0.0095 ± 0.0036
+rule Harrow: -0.0114 ± 0.0035
+rule Nature's Lore: -0.0100 ± 0.0036
+rule Three Visits: -0.0100 ± 0.0036
+rule Skyshroud Claim: -0.0059 ± 0.0034
+rule Planar Engineering: -0.0386 ± 0.0032
+rule Untamed Wilds: -0.0290 ± 0.0034
+rule Shared Roots: -0.0307 ± 0.0034
+rule Glimpse the Core: -0.0307 ± 0.0034
+rule Sakura-Tribe Elder: -0.0364 ± 0.0037
+rule Early Harvest: +0.1367 ± 0.0049
+rule Rude Awakening: +0.0745 ± 0.0044
+rule Llanowar Druid: +1.1252 ± 0.0112
+rule Keeper of Progenitus: +0.0542 ± 0.0058
+rule Regrowth: +0.0067 ± 0.0032
+rule Recollect: -0.0129 ± 0.0030
+rule Dryad's Revival: -0.0129 ± 0.0030
+rule Revive: +0.0051 ± 0.0032
+rule Peerless Recycling: +0.0269 ± 0.0032
+rule True Ancestry: -0.0056 ± 0.0029
+rule Grapple with the Past: +0.0053 ± 0.0032
+rule Say Its Name: +0.0023 ± 0.0032
+rule Call Damage Control: +0.0294 ± 0.0033
+rule Season of Renewal: +0.0034 ± 0.0030
+rule Wildwood Rebirth: -0.0176 ± 0.0028
+rule Evolution Charm: -0.0064 ± 0.0031
+rule Bala Ged Recovery // Bala Ged Sanctuary: +0.0008 ± 0.0027
+rule Wrenn and Seven: -0.0442 ± 0.0029
+rule Dictate of Karametra: -0.0106 ± 0.0028
+rule Swiftfoot Boots: +0.0040 ± 0.0035
+rule Myriad Landscape: -0.0227 ± 0.0015
+rule Drownyard Temple: -0.0227 ± 0.0015
+rule Road of Return: -0.0174 ± 0.0028
+rule Nature's Spiral: -0.0163 ± 0.0028
+rule Revive the Shire: -0.0163 ± 0.0028
+rule Survivors' Bond: -0.0177 ± 0.0028
+rule Unnatural Restoration: -0.0163 ± 0.0028
+rule Pull Through the Weft: -0.0036 ± 0.0030
+rule Verdant Confluence: -0.0124 ± 0.0030
+rule Mulch: -0.0285 ± 0.0030
+rule Midnight Tilling: -0.0226 ± 0.0030
+rule Cache Grab: -0.0226 ± 0.0030
+rule Something Worth Saving: -0.0226 ± 0.0030
+rule Malevolent Rumble: -0.0056 ± 0.0032
+rule Satyr Wayfinder: -0.0271 ± 0.0031
+rule Town Greeter: -0.0271 ± 0.0031
+rule Winding Way: -0.0273 ± 0.0030
+rule Roots of Wisdom: -0.0358 ± 0.0030
+rule Dredger's Insight: -0.0165 ± 0.0032
+rule Aftermath Analyst: -0.0449 ± 0.0032
+rule Shriekhorn: -0.0300 ± 0.0032
+rule Lightning Greaves: +0.0550 ± 0.0044
+rule Skateboard: +0.0390 ± 0.0043
+rule Lavaspur Boots: +0.0343 ± 0.0042
+rule Ring of Valkas: +0.0040 ± 0.0035
+rule Strider Harness: -0.0032 ± 0.0034
+rule Haunted Cloak: -0.0032 ± 0.0034
+rule Cloak of the Bat: -0.0136 ± 0.0034
+rule Fleetfeather Sandals: -0.0136 ± 0.0034
+rule Traverse the Ulvenwald: +0.0111 ± 0.0033
+rule Analyze the Pollen: -0.0039 ± 0.0030
+rule Celestial Reunion: +0.0131 ± 0.0032
+rule Archdruid's Charm: -0.0060 ± 0.0035
+rule Nature's Rhythm: +0.0053 ± 0.0034
+rule Shared Summons: +0.0124 ± 0.0034
+rule Summoner's Pact: +0.0001 ± 0.0041
+rule The Huntsman's Redemption: -0.0267 ± 0.0032
+rule Chord of Calling: -0.0020 ± 0.0033
+rule Uncage the Menagerie: +0.0100 ± 0.0037
+rule Worldly Tutor: -0.0183 ± 0.0034
+rule Weird Harvest: -0.0100 ± 0.0034
+rule Time of Need: +0.0038 ± 0.0035
+rule Green Sun's Zenith: +0.0221 ± 0.0036
+rule Finale of Devastation: +0.0053 ± 0.0034
+rule Natural Order: +0.0121 ± 0.0033
+rule Dosan the Falling Leaf: -0.0447 ± 0.0026
+rule Veil of Summer: -0.0417 ± 0.0026
+rule Explore: -0.0289 ± 0.0029
+rule Spore Frog: -0.0455 ± 0.0025
+rule Voracious Varmint: -0.0442 ± 0.0026
+rule Scavenging Ooze: -0.0437 ± 0.0026
+plan Ancient Tomb: -0.0014 ± 0.0044
+plan Gemstone Caverns: -0.0100 ± 0.0061
+plan Trenchpost: -0.0232 ± 0.0046
+plan Ominous Cemetery: -0.0156 ± 0.0038
+plan Demolition Field: -0.0204 ± 0.0044
+plan Sol Ring: +0.0408 ± 0.0092
+plan Wild Growth: +0.0211 ± 0.0091
+plan Utopia Sprawl: +0.0107 ± 0.0090
+plan Joraga Treespeaker: +0.0084 ± 0.0088
+plan Arbor Elf: +0.0074 ± 0.0087
+plan Overgrowth: +0.0079 ± 0.0069
+plan Emerald Medallion: +0.0071 ± 0.0067
+plan Primal Growth: -0.0055 ± 0.0079
+plan Skyshroud Claim: -0.0139 ± 0.0073
+plan Dawn's Reflection: -0.0220 ± 0.0070
+plan Shang-Chi, Master of Kung Fu: +0.4572 ± 0.0239
+plan Lightning Greaves: +0.0200 ± 0.0082
+plan Skateboard: +0.0055 ± 0.0082
+plan Lavaspur Boots: +0.0055 ± 0.0083
+plan Swiftfoot Boots: -0.0147 ± 0.0076
+plan Keeper of Progenitus: +0.3124 ± 0.0157
+plan Heartbeat of Spring: +0.0299 ± 0.0080
+plan Dictate of Karametra: -0.0060 ± 0.0071
+plan Mesmeric Orb: -0.0379 ± 0.0071
+plan Veil of Summer: -0.0372 ± 0.0067
+plan Scavenging Ooze: -0.0354 ± 0.0068
+plan Voracious Varmint: -0.0306 ± 0.0060
+plan Dosan the Falling Leaf: -0.0316 ± 0.0061
+plan Call Damage Control: +0.0339 ± 0.0087
+plan Peerless Recycling: +0.0359 ± 0.0088
+plan Regrowth: +0.0215 ± 0.0077
+plan Grapple with the Past: +0.0136 ± 0.0079
+plan Revive: +0.0177 ± 0.0076
+plan Malevolent Rumble: +0.0031 ± 0.0072
+plan Dredger's Insight: -0.0204 ± 0.0070
+plan Midnight Tilling: -0.0219 ± 0.0069
+plan Cache Grab: -0.0219 ± 0.0069
+plan Something Worth Saving: -0.0219 ± 0.0069
+plan Llanowar Druid: +1.0040 ± 0.0242
+plan Early Harvest: +0.0542 ± 0.0095
+plan Rude Awakening: +0.0173 ± 0.0089
+plan Green Sun's Zenith: +0.0349 ± 0.0086
+plan Celestial Reunion: +0.0466 ± 0.0088
+plan Shared Summons: +0.0385 ± 0.0089
+plan Natural Order: +0.0248 ± 0.0087
+plan Traverse the Ulvenwald: +0.0276 ± 0.0078
+
+Lands
+    Ancient Tomb                               plan -0.001 ± 0.004   rule +0.002
+    Gemstone Caverns                           plan -0.010 ± 0.006   rule -0.012
+  * Ominous Cemetery                           plan -0.016 ± 0.004   rule -0.023
+    Demolition Field                           plan -0.020 ± 0.004   rule -0.023
+  * Trenchpost                                 plan -0.023 ± 0.005   rule -0.022
+    Myriad Landscape                                                  rule -0.023
+    Drownyard Temple                                                  rule -0.023
+  * Strip Mine                                                        rule -0.023
+
+1-mana ramp
+  * Sol Ring                                   plan +0.041 ± 0.009   rule +0.037
+  * Wild Growth                                plan +0.021 ± 0.009   rule +0.017
+  * Utopia Sprawl                              plan +0.011 ± 0.009   rule +0.017
+  * Joraga Treespeaker                         plan +0.008 ± 0.009   rule +0.013
+  * Arbor Elf                                  plan +0.007 ± 0.009   rule +0.004
+    Chrome Mox                                                        rule -0.007
+  * Fyndhorn Elves                                                    rule -0.015
+  * Llanowar Elves                                                    rule -0.016
+  * Elvish Mystic                                                     rule -0.017
+  * Birds of Paradise                                                 rule -0.017
+  * Boreal Druid                                                      rule -0.022
+  * Delighted Halfling                                                rule -0.023
+    Molt Tender                                                       rule -0.026
+  * Rift Sower                                                        rule -0.027
+    Honored Hierarch                                                  rule -0.033
+    Mox Diamond                                                       rule -0.034
+
+Bigger ramp
+  * Overgrowth                                 plan +0.008 ± 0.007   rule +0.016
+  * Emerald Medallion                          plan +0.007 ± 0.007   rule +0.011
+    Primal Growth                              plan -0.005 ± 0.008   rule -0.005
+    Skyshroud Claim                            plan -0.014 ± 0.007   rule -0.006
+    Dawn's Reflection                          plan -0.022 ± 0.007   rule -0.008
+    Market Festival                                                   rule -0.008
+    Fertile Ground                                                    rule -0.009
+    Wolfwillow Haven                                                  rule -0.009
+    Shimmerwilds Growth                                               rule -0.009
+    Flare of Cultivation                                              rule -0.009
+    Nature's Lore                                                     rule -0.010
+    Three Visits                                                      rule -0.010
+    Harrow                                                            rule -0.011
+    Search for Tomorrow                                               rule -0.012
+    Icetill Explorer                                                  rule -0.024
+    Arcane Signet                                                     rule -0.024
+  * Far Wanderings                                                    rule -0.025
+    Explore                                                           rule -0.029
+    Untamed Wilds                                                     rule -0.029
+    Shared Roots                                                      rule -0.031
+    Glimpse the Core                                                  rule -0.031
+    Sakura-Tribe Elder                                                rule -0.036
+    Exploration                                                       rule -0.038
+    Planar Engineering                                                rule -0.039
+    Wrenn and Seven                                                   rule -0.044
+    Burgeoning                                                        rule -0.049
+    Azusa, Lost but Seeking                                           rule -0.065
+    Dryad of the Ilysian Grove                                        rule -0.068
+
+Haste
+  * Shang-Chi, Master of Kung Fu               plan +0.457 ± 0.024   rule +0.372
+  * Lightning Greaves                          plan +0.020 ± 0.008   rule +0.055
+  * Skateboard                                 plan +0.005 ± 0.008   rule +0.039
+  * Lavaspur Boots                             plan +0.005 ± 0.008   rule +0.034
+    Swiftfoot Boots                            plan -0.015 ± 0.008   rule +0.004
+    Ring of Valkas                                                    rule +0.004
+    Strider Harness                                                   rule -0.003
+    Haunted Cloak                                                     rule -0.003
+  * Thousand-Year Elixir                                              rule -0.010
+    Cloak of the Bat                                                  rule -0.014
+    Fleetfeather Sandals                                              rule -0.014
+    Concordant Crossroads                                             rule -0.022
+    Surrak and Goreclaw                                               rule -0.041
+
+Mana doublers
+  * Keeper of Progenitus                       plan +0.312 ± 0.016   rule +0.054
+    Heartbeat of Spring                        plan +0.030 ± 0.008   rule +0.042
+    Dictate of Karametra                       plan -0.006 ± 0.007   rule -0.011
+
+Other
+  * Voracious Varmint                          plan -0.031 ± 0.006   rule -0.044
+  * Dosan the Falling Leaf                     plan -0.032 ± 0.006   rule -0.045
+  * Scavenging Ooze                            plan -0.035 ± 0.007   rule -0.044
+  * Veil of Summer                             plan -0.037 ± 0.007   rule -0.042
+    Mesmeric Orb                               plan -0.038 ± 0.007   rule -0.033
+  * Spore Frog                                                        rule -0.045
+
+Regrowth
+  * Peerless Recycling                         plan +0.036 ± 0.009   rule +0.027
+  * Call Damage Control                        plan +0.034 ± 0.009   rule +0.029
+  * Regrowth                                   plan +0.021 ± 0.008   rule +0.007
+  * Revive                                     plan +0.018 ± 0.008   rule +0.005
+  * Grapple with the Past                      plan +0.014 ± 0.008   rule +0.005
+    Season of Renewal                                                 rule +0.003
+  * Say Its Name                                                      rule +0.002
+  * Rofellos's Gift                                                   rule +0.002
+  * Bala Ged Recovery // Bala Ged Sanctuary                           rule +0.001
+    Pull Through the Weft                                             rule -0.004
+  * True Ancestry                                                     rule -0.006
+  * Evolution Charm                                                   rule -0.006
+    Verdant Confluence                                                rule -0.012
+    Recollect                                                         rule -0.013
+    Dryad's Revival                                                   rule -0.013
+    Nature's Spiral                                                   rule -0.016
+    Revive the Shire                                                  rule -0.016
+    Unnatural Restoration                                             rule -0.016
+    Road of Return                                                    rule -0.017
+    Wildwood Rebirth                                                  rule -0.018
+    Survivors' Bond                                                   rule -0.018
+
+Self-mill
+  * Malevolent Rumble                          plan +0.003 ± 0.007   rule -0.006
+    Dredger's Insight                          plan -0.020 ± 0.007   rule -0.017
+    Midnight Tilling                           plan -0.022 ± 0.007   rule -0.023
+    Cache Grab                                 plan -0.022 ± 0.007   rule -0.023
+    Something Worth Saving                     plan -0.022 ± 0.007   rule -0.023
+    Town Greeter                                                      rule -0.027
+    Satyr Wayfinder                                                   rule -0.027
+    Winding Way                                                       rule -0.027
+    Mulch                                                             rule -0.028
+  * Shriekhorn                                                        rule -0.030
+    Roots of Wisdom                                                   rule -0.036
+    Return of the Mole Man                                            rule -0.042
+    Aftermath Analyst                                                 rule -0.045
+
+Combo untappers
+  * Llanowar Druid                             plan +1.004 ± 0.024   rule +1.125
+  * Early Harvest                              plan +0.054 ± 0.010   rule +0.137
+  * Rude Awakening                             plan +0.017 ± 0.009   rule +0.074
+
+Tutors
+  * Celestial Reunion                          plan +0.047 ± 0.009   rule +0.013
+  * Shared Summons                             plan +0.038 ± 0.009   rule +0.012
+    Green Sun's Zenith                         plan +0.035 ± 0.009   rule +0.022
+  * Traverse the Ulvenwald                     plan +0.028 ± 0.008   rule +0.011
+    Natural Order                              plan +0.025 ± 0.009   rule +0.012
+  * Uncage the Menagerie                                              rule +0.010
+    Nature's Rhythm                                                   rule +0.005
+    Finale of Devastation                                             rule +0.005
+  * Time of Need                                                      rule +0.004
+  * Summoner's Pact                                                   rule +0.000
+  * Chord of Calling                                                  rule -0.002
+  * Analyze the Pollen                                                rule -0.004
+  * Archdruid's Charm                                                 rule -0.006
+    Weird Harvest                                                     rule -0.010
+  * Worldly Tutor                                                     rule -0.018
+    The Huntsman's Redemption                                         rule -0.027

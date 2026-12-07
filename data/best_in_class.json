@@ -1,0 +1,1150 @@
+{
+ "deck": "decklist_gex.txt",
+ "rule_games": 60000,
+ "plan_games": 8000,
+ "rows": [
+  {
+   "category": "Lands",
+   "card": "Demolition Field",
+   "in_deck": false,
+   "rule": -0.0227,
+   "rule_ci": 0.0015066092087530779,
+   "plan": -0.020375,
+   "plan_ci": 0.004421687278254007
+  },
+  {
+   "category": "Lands",
+   "card": "Strip Mine",
+   "in_deck": true,
+   "rule": -0.022716666666666666,
+   "rule_ci": 0.001519640290212167,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Lands",
+   "card": "Ominous Cemetery",
+   "in_deck": true,
+   "rule": -0.022583333333333334,
+   "rule_ci": 0.0015344421633952643,
+   "plan": -0.015625,
+   "plan_ci": 0.0038354631427071333
+  },
+  {
+   "category": "Lands",
+   "card": "Trenchpost",
+   "in_deck": true,
+   "rule": -0.022066666666666665,
+   "rule_ci": 0.0014406022766410833,
+   "plan": -0.02325,
+   "plan_ci": 0.004555410613570667
+  },
+  {
+   "category": "Lands",
+   "card": "Ancient Tomb",
+   "in_deck": false,
+   "rule": 0.0024,
+   "rule_ci": 0.0018889442105206272,
+   "plan": -0.001375,
+   "plan_ci": 0.004430544079114846
+  },
+  {
+   "category": "Lands",
+   "card": "Gemstone Caverns",
+   "in_deck": false,
+   "rule": -0.0124,
+   "rule_ci": 0.0024918632195596075,
+   "plan": -0.01,
+   "plan_ci": 0.0061067332939911895
+  },
+  {
+   "category": "Lands",
+   "card": "Myriad Landscape",
+   "in_deck": false,
+   "rule": -0.0227,
+   "rule_ci": 0.0015066092087530779,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Lands",
+   "card": "Drownyard Temple",
+   "in_deck": false,
+   "rule": -0.0227,
+   "rule_ci": 0.0015066092087530779,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "1-mana ramp",
+   "card": "Llanowar Elves",
+   "in_deck": true,
+   "rule": -0.0158,
+   "rule_ci": 0.003540562977586878,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "1-mana ramp",
+   "card": "Elvish Mystic",
+   "in_deck": true,
+   "rule": -0.016683333333333335,
+   "rule_ci": 0.0035563930889737742,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "1-mana ramp",
+   "card": "Fyndhorn Elves",
+   "in_deck": true,
+   "rule": -0.01485,
+   "rule_ci": 0.003566800222175079,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "1-mana ramp",
+   "card": "Birds of Paradise",
+   "in_deck": true,
+   "rule": -0.017016666666666666,
+   "rule_ci": 0.0036202317583214185,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "1-mana ramp",
+   "card": "Boreal Druid",
+   "in_deck": true,
+   "rule": -0.0224,
+   "rule_ci": 0.003594832158658644,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "1-mana ramp",
+   "card": "Delighted Halfling",
+   "in_deck": true,
+   "rule": -0.022783333333333333,
+   "rule_ci": 0.0036276271879469263,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "1-mana ramp",
+   "card": "Rift Sower",
+   "in_deck": true,
+   "rule": -0.0273,
+   "rule_ci": 0.0035929597594056522,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "1-mana ramp",
+   "card": "Arbor Elf",
+   "in_deck": true,
+   "rule": 0.004483333333333333,
+   "rule_ci": 0.003660416722079608,
+   "plan": 0.007375,
+   "plan_ci": 0.008706028427948563
+  },
+  {
+   "category": "1-mana ramp",
+   "card": "Joraga Treespeaker",
+   "in_deck": true,
+   "rule": 0.01285,
+   "rule_ci": 0.0037728677714892913,
+   "plan": 0.008375,
+   "plan_ci": 0.00875373188700789
+  },
+  {
+   "category": "1-mana ramp",
+   "card": "Honored Hierarch",
+   "in_deck": false,
+   "rule": -0.03278333333333333,
+   "rule_ci": 0.0035705001842485156,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "1-mana ramp",
+   "card": "Molt Tender",
+   "in_deck": false,
+   "rule": -0.0265,
+   "rule_ci": 0.0037749563206344724,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "1-mana ramp",
+   "card": "Sol Ring",
+   "in_deck": true,
+   "rule": 0.037333333333333336,
+   "rule_ci": 0.003842272706387687,
+   "plan": 0.04075,
+   "plan_ci": 0.009209172003694154
+  },
+  {
+   "category": "1-mana ramp",
+   "card": "Chrome Mox",
+   "in_deck": false,
+   "rule": -0.0071333333333333335,
+   "rule_ci": 0.0038936671153193543,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "1-mana ramp",
+   "card": "Mox Diamond",
+   "in_deck": false,
+   "rule": -0.0337,
+   "rule_ci": 0.003940106635055062,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "1-mana ramp",
+   "card": "Wild Growth",
+   "in_deck": true,
+   "rule": 0.01735,
+   "rule_ci": 0.0038276033170854657,
+   "plan": 0.021125,
+   "plan_ci": 0.009053738151652599
+  },
+  {
+   "category": "1-mana ramp",
+   "card": "Utopia Sprawl",
+   "in_deck": true,
+   "rule": 0.016616666666666665,
+   "rule_ci": 0.00390509080493175,
+   "plan": 0.01075,
+   "plan_ci": 0.008972631743393366
+  },
+  {
+   "category": "Bigger ramp",
+   "card": "Arcane Signet",
+   "in_deck": false,
+   "rule": -0.02355,
+   "rule_ci": 0.002812720916069285,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Bigger ramp",
+   "card": "Exploration",
+   "in_deck": false,
+   "rule": -0.038316666666666666,
+   "rule_ci": 0.003310969509873331,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Bigger ramp",
+   "card": "Azusa, Lost but Seeking",
+   "in_deck": false,
+   "rule": -0.06475,
+   "rule_ci": 0.0030660747962754243,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Bigger ramp",
+   "card": "Dryad of the Ilysian Grove",
+   "in_deck": false,
+   "rule": -0.06831666666666666,
+   "rule_ci": 0.0031105667769321106,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Bigger ramp",
+   "card": "Icetill Explorer",
+   "in_deck": false,
+   "rule": -0.0235,
+   "rule_ci": 0.0029007184088140243,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Bigger ramp",
+   "card": "Burgeoning",
+   "in_deck": false,
+   "rule": -0.0493,
+   "rule_ci": 0.0033499417202033253,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Bigger ramp",
+   "card": "Emerald Medallion",
+   "in_deck": true,
+   "rule": 0.010683333333333333,
+   "rule_ci": 0.0027421072902421434,
+   "plan": 0.007125,
+   "plan_ci": 0.006721614006972755
+  },
+  {
+   "category": "Bigger ramp",
+   "card": "Overgrowth",
+   "in_deck": true,
+   "rule": 0.015616666666666666,
+   "rule_ci": 0.0029943962364919895,
+   "plan": 0.007875,
+   "plan_ci": 0.006932261689260658
+  },
+  {
+   "category": "Bigger ramp",
+   "card": "Dawn's Reflection",
+   "in_deck": false,
+   "rule": -0.008116666666666666,
+   "rule_ci": 0.002975928941275552,
+   "plan": -0.022,
+   "plan_ci": 0.006973809034634979
+  },
+  {
+   "category": "Bigger ramp",
+   "card": "Market Festival",
+   "in_deck": false,
+   "rule": -0.008116666666666666,
+   "rule_ci": 0.002975928941275552,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Bigger ramp",
+   "card": "Fertile Ground",
+   "in_deck": false,
+   "rule": -0.00875,
+   "rule_ci": 0.0029109168590085916,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Bigger ramp",
+   "card": "Wolfwillow Haven",
+   "in_deck": false,
+   "rule": -0.00875,
+   "rule_ci": 0.0029109168590085916,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Bigger ramp",
+   "card": "Shimmerwilds Growth",
+   "in_deck": false,
+   "rule": -0.00875,
+   "rule_ci": 0.0029109168590085916,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Bigger ramp",
+   "card": "Search for Tomorrow",
+   "in_deck": false,
+   "rule": -0.011516666666666666,
+   "rule_ci": 0.004076572470626104,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Bigger ramp",
+   "card": "Far Wanderings",
+   "in_deck": true,
+   "rule": -0.025,
+   "rule_ci": 0.003270693141200154,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Bigger ramp",
+   "card": "Primal Growth",
+   "in_deck": false,
+   "rule": -0.00465,
+   "rule_ci": 0.0035097889781992545,
+   "plan": -0.0055,
+   "plan_ci": 0.007854863863288073
+  },
+  {
+   "category": "Bigger ramp",
+   "card": "Flare of Cultivation",
+   "in_deck": false,
+   "rule": -0.0095,
+   "rule_ci": 0.003628322799693036,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Bigger ramp",
+   "card": "Harrow",
+   "in_deck": false,
+   "rule": -0.011416666666666667,
+   "rule_ci": 0.003471187694434393,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Bigger ramp",
+   "card": "Nature's Lore",
+   "in_deck": false,
+   "rule": -0.01005,
+   "rule_ci": 0.0036462713468481166,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Bigger ramp",
+   "card": "Three Visits",
+   "in_deck": false,
+   "rule": -0.01005,
+   "rule_ci": 0.0036462713468481166,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Bigger ramp",
+   "card": "Skyshroud Claim",
+   "in_deck": false,
+   "rule": -0.00585,
+   "rule_ci": 0.0034109895086651613,
+   "plan": -0.013875,
+   "plan_ci": 0.007315501935475514
+  },
+  {
+   "category": "Bigger ramp",
+   "card": "Planar Engineering",
+   "in_deck": false,
+   "rule": -0.0386,
+   "rule_ci": 0.003208452613796983,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Bigger ramp",
+   "card": "Untamed Wilds",
+   "in_deck": false,
+   "rule": -0.029,
+   "rule_ci": 0.0033884828534382822,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Bigger ramp",
+   "card": "Shared Roots",
+   "in_deck": false,
+   "rule": -0.030683333333333333,
+   "rule_ci": 0.0034318188843537245,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Bigger ramp",
+   "card": "Glimpse the Core",
+   "in_deck": false,
+   "rule": -0.030683333333333333,
+   "rule_ci": 0.0034318188843537245,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Bigger ramp",
+   "card": "Sakura-Tribe Elder",
+   "in_deck": false,
+   "rule": -0.036366666666666665,
+   "rule_ci": 0.003690156656418015,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Bigger ramp",
+   "card": "Wrenn and Seven",
+   "in_deck": false,
+   "rule": -0.04425,
+   "rule_ci": 0.0028634423720086876,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Bigger ramp",
+   "card": "Explore",
+   "in_deck": false,
+   "rule": -0.0289,
+   "rule_ci": 0.0028942774019673893,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Haste",
+   "card": "Concordant Crossroads",
+   "in_deck": false,
+   "rule": -0.021733333333333334,
+   "rule_ci": 0.0037465518009748783,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Haste",
+   "card": "Shang-Chi, Master of Kung Fu",
+   "in_deck": true,
+   "rule": 0.37155,
+   "rule_ci": 0.008346517051078068,
+   "plan": 0.45725,
+   "plan_ci": 0.023882872596024323
+  },
+  {
+   "category": "Haste",
+   "card": "Thousand-Year Elixir",
+   "in_deck": true,
+   "rule": -0.0102,
+   "rule_ci": 0.0034042269526211697,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Haste",
+   "card": "Surrak and Goreclaw",
+   "in_deck": false,
+   "rule": -0.041183333333333336,
+   "rule_ci": 0.0032932480624310607,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Haste",
+   "card": "Swiftfoot Boots",
+   "in_deck": false,
+   "rule": 0.00395,
+   "rule_ci": 0.0035207722730959314,
+   "plan": -0.01475,
+   "plan_ci": 0.007600450469769403
+  },
+  {
+   "category": "Haste",
+   "card": "Lightning Greaves",
+   "in_deck": true,
+   "rule": 0.055016666666666665,
+   "rule_ci": 0.00435774883137517,
+   "plan": 0.02,
+   "plan_ci": 0.00815867884556459
+  },
+  {
+   "category": "Haste",
+   "card": "Skateboard",
+   "in_deck": true,
+   "rule": 0.03896666666666666,
+   "rule_ci": 0.004255349479623819,
+   "plan": 0.0055,
+   "plan_ci": 0.008169554250513395
+  },
+  {
+   "category": "Haste",
+   "card": "Lavaspur Boots",
+   "in_deck": true,
+   "rule": 0.0343,
+   "rule_ci": 0.00418690393339202,
+   "plan": 0.0055,
+   "plan_ci": 0.008329648661909689
+  },
+  {
+   "category": "Haste",
+   "card": "Ring of Valkas",
+   "in_deck": false,
+   "rule": 0.00395,
+   "rule_ci": 0.0035207722730959314,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Haste",
+   "card": "Strider Harness",
+   "in_deck": false,
+   "rule": -0.0031666666666666666,
+   "rule_ci": 0.0033707783129469037,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Haste",
+   "card": "Haunted Cloak",
+   "in_deck": false,
+   "rule": -0.0031666666666666666,
+   "rule_ci": 0.0033707783129469037,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Haste",
+   "card": "Cloak of the Bat",
+   "in_deck": false,
+   "rule": -0.013583333333333333,
+   "rule_ci": 0.0034111432606660228,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Haste",
+   "card": "Fleetfeather Sandals",
+   "in_deck": false,
+   "rule": -0.013583333333333333,
+   "rule_ci": 0.0034111432606660228,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Mana doublers",
+   "card": "Heartbeat of Spring",
+   "in_deck": false,
+   "rule": 0.04228333333333333,
+   "rule_ci": 0.00322621823917988,
+   "plan": 0.029875,
+   "plan_ci": 0.00795398310456959
+  },
+  {
+   "category": "Mana doublers",
+   "card": "Keeper of Progenitus",
+   "in_deck": true,
+   "rule": 0.0542,
+   "rule_ci": 0.00581395727386813,
+   "plan": 0.312375,
+   "plan_ci": 0.01573901573952231
+  },
+  {
+   "category": "Mana doublers",
+   "card": "Dictate of Karametra",
+   "in_deck": false,
+   "rule": -0.010566666666666667,
+   "rule_ci": 0.0028217316702175027,
+   "plan": -0.006,
+   "plan_ci": 0.007100000989560245
+  },
+  {
+   "category": "Other",
+   "card": "Mesmeric Orb",
+   "in_deck": false,
+   "rule": -0.032933333333333335,
+   "rule_ci": 0.003109186274231509,
+   "plan": -0.037875,
+   "plan_ci": 0.007065299739177776
+  },
+  {
+   "category": "Other",
+   "card": "Dosan the Falling Leaf",
+   "in_deck": true,
+   "rule": -0.0447,
+   "rule_ci": 0.0026316893494214527,
+   "plan": -0.031625,
+   "plan_ci": 0.0060662886062284194
+  },
+  {
+   "category": "Other",
+   "card": "Veil of Summer",
+   "in_deck": true,
+   "rule": -0.041666666666666664,
+   "rule_ci": 0.0025509163366536176,
+   "plan": -0.03725,
+   "plan_ci": 0.006714043288858106
+  },
+  {
+   "category": "Other",
+   "card": "Spore Frog",
+   "in_deck": true,
+   "rule": -0.045483333333333334,
+   "rule_ci": 0.002533505076220799,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Other",
+   "card": "Voracious Varmint",
+   "in_deck": true,
+   "rule": -0.04415,
+   "rule_ci": 0.0026109134748201306,
+   "plan": -0.030625,
+   "plan_ci": 0.005989092884241485
+  },
+  {
+   "category": "Other",
+   "card": "Scavenging Ooze",
+   "in_deck": true,
+   "rule": -0.04375,
+   "rule_ci": 0.002591655072351388,
+   "plan": -0.035375,
+   "plan_ci": 0.006803263391268293
+  },
+  {
+   "category": "Regrowth",
+   "card": "Rofellos's Gift",
+   "in_deck": true,
+   "rule": 0.0021,
+   "rule_ci": 0.0030297129247149053,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Regrowth",
+   "card": "Regrowth",
+   "in_deck": true,
+   "rule": 0.00675,
+   "rule_ci": 0.0031883779562672577,
+   "plan": 0.0215,
+   "plan_ci": 0.0077104026379045095
+  },
+  {
+   "category": "Regrowth",
+   "card": "Recollect",
+   "in_deck": false,
+   "rule": -0.012866666666666667,
+   "rule_ci": 0.0029739596031981698,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Regrowth",
+   "card": "Dryad's Revival",
+   "in_deck": false,
+   "rule": -0.012866666666666667,
+   "rule_ci": 0.0029739596031981698,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Regrowth",
+   "card": "Revive",
+   "in_deck": true,
+   "rule": 0.005066666666666666,
+   "rule_ci": 0.0031867364457546627,
+   "plan": 0.01775,
+   "plan_ci": 0.0076289109329414
+  },
+  {
+   "category": "Regrowth",
+   "card": "Peerless Recycling",
+   "in_deck": true,
+   "rule": 0.026883333333333332,
+   "rule_ci": 0.0031926208744704567,
+   "plan": 0.035875,
+   "plan_ci": 0.008761495053432456
+  },
+  {
+   "category": "Regrowth",
+   "card": "True Ancestry",
+   "in_deck": true,
+   "rule": -0.00555,
+   "rule_ci": 0.002888236248679849,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Regrowth",
+   "card": "Grapple with the Past",
+   "in_deck": true,
+   "rule": 0.005266666666666667,
+   "rule_ci": 0.0032266496224257345,
+   "plan": 0.013625,
+   "plan_ci": 0.007876832227019728
+  },
+  {
+   "category": "Regrowth",
+   "card": "Say Its Name",
+   "in_deck": true,
+   "rule": 0.0022833333333333334,
+   "rule_ci": 0.0032362843361412514,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Regrowth",
+   "card": "Call Damage Control",
+   "in_deck": true,
+   "rule": 0.02935,
+   "rule_ci": 0.003251519913925086,
+   "plan": 0.033875,
+   "plan_ci": 0.008737879137030431
+  },
+  {
+   "category": "Regrowth",
+   "card": "Season of Renewal",
+   "in_deck": false,
+   "rule": 0.003416666666666667,
+   "rule_ci": 0.0030078960220301875,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Regrowth",
+   "card": "Wildwood Rebirth",
+   "in_deck": false,
+   "rule": -0.017633333333333334,
+   "rule_ci": 0.0028054309176256354,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Regrowth",
+   "card": "Evolution Charm",
+   "in_deck": true,
+   "rule": -0.0064333333333333334,
+   "rule_ci": 0.0031246941763952898,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Regrowth",
+   "card": "Bala Ged Recovery // Bala Ged Sanctuary",
+   "in_deck": true,
+   "rule": 0.0007833333333333334,
+   "rule_ci": 0.002708592231389967,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Regrowth",
+   "card": "Road of Return",
+   "in_deck": false,
+   "rule": -0.017416666666666667,
+   "rule_ci": 0.002809888402672459,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Regrowth",
+   "card": "Nature's Spiral",
+   "in_deck": false,
+   "rule": -0.01633333333333333,
+   "rule_ci": 0.002817699749167253,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Regrowth",
+   "card": "Revive the Shire",
+   "in_deck": false,
+   "rule": -0.01633333333333333,
+   "rule_ci": 0.002817699749167253,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Regrowth",
+   "card": "Survivors' Bond",
+   "in_deck": false,
+   "rule": -0.0177,
+   "rule_ci": 0.002805023628223581,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Regrowth",
+   "card": "Unnatural Restoration",
+   "in_deck": false,
+   "rule": -0.01633333333333333,
+   "rule_ci": 0.002817699749167253,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Regrowth",
+   "card": "Pull Through the Weft",
+   "in_deck": false,
+   "rule": -0.0035666666666666668,
+   "rule_ci": 0.0030292728511610825,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Regrowth",
+   "card": "Verdant Confluence",
+   "in_deck": false,
+   "rule": -0.01245,
+   "rule_ci": 0.0029924948456877586,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Self-mill",
+   "card": "Return of the Mole Man",
+   "in_deck": false,
+   "rule": -0.042216666666666666,
+   "rule_ci": 0.003187340059451027,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Self-mill",
+   "card": "Mulch",
+   "in_deck": false,
+   "rule": -0.028483333333333333,
+   "rule_ci": 0.0029740053619117255,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Self-mill",
+   "card": "Midnight Tilling",
+   "in_deck": false,
+   "rule": -0.02255,
+   "rule_ci": 0.003030550117910435,
+   "plan": -0.021875,
+   "plan_ci": 0.006883019961641041
+  },
+  {
+   "category": "Self-mill",
+   "card": "Cache Grab",
+   "in_deck": false,
+   "rule": -0.02255,
+   "rule_ci": 0.003030550117910435,
+   "plan": -0.021875,
+   "plan_ci": 0.006883019961641041
+  },
+  {
+   "category": "Self-mill",
+   "card": "Something Worth Saving",
+   "in_deck": false,
+   "rule": -0.02255,
+   "rule_ci": 0.003030550117910435,
+   "plan": -0.021875,
+   "plan_ci": 0.006883019961641041
+  },
+  {
+   "category": "Self-mill",
+   "card": "Malevolent Rumble",
+   "in_deck": true,
+   "rule": -0.00565,
+   "rule_ci": 0.003155545922113601,
+   "plan": 0.003125,
+   "plan_ci": 0.0071891095386612276
+  },
+  {
+   "category": "Self-mill",
+   "card": "Satyr Wayfinder",
+   "in_deck": false,
+   "rule": -0.027133333333333332,
+   "rule_ci": 0.0030595212037948538,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Self-mill",
+   "card": "Town Greeter",
+   "in_deck": false,
+   "rule": -0.02705,
+   "rule_ci": 0.0030579985185419144,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Self-mill",
+   "card": "Winding Way",
+   "in_deck": false,
+   "rule": -0.02735,
+   "rule_ci": 0.0030053794428664695,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Self-mill",
+   "card": "Roots of Wisdom",
+   "in_deck": false,
+   "rule": -0.035783333333333334,
+   "rule_ci": 0.0029975673667576043,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Self-mill",
+   "card": "Dredger's Insight",
+   "in_deck": false,
+   "rule": -0.016516666666666666,
+   "rule_ci": 0.0032217340138406786,
+   "plan": -0.020375,
+   "plan_ci": 0.007031892022069967
+  },
+  {
+   "category": "Self-mill",
+   "card": "Aftermath Analyst",
+   "in_deck": false,
+   "rule": -0.04491666666666667,
+   "rule_ci": 0.003201018254243708,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Self-mill",
+   "card": "Shriekhorn",
+   "in_deck": true,
+   "rule": -0.029966666666666666,
+   "rule_ci": 0.00321103213674428,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Combo untappers",
+   "card": "Early Harvest",
+   "in_deck": true,
+   "rule": 0.13666666666666666,
+   "rule_ci": 0.004918227974453746,
+   "plan": 0.05425,
+   "plan_ci": 0.009503485198408242
+  },
+  {
+   "category": "Combo untappers",
+   "card": "Rude Awakening",
+   "in_deck": true,
+   "rule": 0.0745,
+   "rule_ci": 0.004377977398841663,
+   "plan": 0.01725,
+   "plan_ci": 0.008907307561968456
+  },
+  {
+   "category": "Combo untappers",
+   "card": "Llanowar Druid",
+   "in_deck": true,
+   "rule": 1.1252,
+   "rule_ci": 0.011239207262067424,
+   "plan": 1.004,
+   "plan_ci": 0.024173305739778304
+  },
+  {
+   "category": "Tutors",
+   "card": "Traverse the Ulvenwald",
+   "in_deck": true,
+   "rule": 0.011133333333333334,
+   "rule_ci": 0.0032905456245517404,
+   "plan": 0.027625,
+   "plan_ci": 0.007797859687044731
+  },
+  {
+   "category": "Tutors",
+   "card": "Analyze the Pollen",
+   "in_deck": true,
+   "rule": -0.0039,
+   "rule_ci": 0.003010872505374601,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Tutors",
+   "card": "Celestial Reunion",
+   "in_deck": true,
+   "rule": 0.013116666666666667,
+   "rule_ci": 0.003185098104127045,
+   "plan": 0.046625,
+   "plan_ci": 0.00880559566618037
+  },
+  {
+   "category": "Tutors",
+   "card": "Archdruid's Charm",
+   "in_deck": true,
+   "rule": -0.0059833333333333336,
+   "rule_ci": 0.003469292272468136,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Tutors",
+   "card": "Nature's Rhythm",
+   "in_deck": false,
+   "rule": 0.005333333333333333,
+   "rule_ci": 0.0033626791123704926,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Tutors",
+   "card": "Shared Summons",
+   "in_deck": true,
+   "rule": 0.012433333333333333,
+   "rule_ci": 0.0034065720314462116,
+   "plan": 0.0385,
+   "plan_ci": 0.008922534673685801
+  },
+  {
+   "category": "Tutors",
+   "card": "Summoner's Pact",
+   "in_deck": true,
+   "rule": 0.00011666666666666667,
+   "rule_ci": 0.004071590173025685,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Tutors",
+   "card": "The Huntsman's Redemption",
+   "in_deck": false,
+   "rule": -0.026733333333333335,
+   "rule_ci": 0.003167028934186562,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Tutors",
+   "card": "Chord of Calling",
+   "in_deck": true,
+   "rule": -0.002,
+   "rule_ci": 0.003321082378419298,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Tutors",
+   "card": "Uncage the Menagerie",
+   "in_deck": true,
+   "rule": 0.00995,
+   "rule_ci": 0.003736198196562094,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Tutors",
+   "card": "Worldly Tutor",
+   "in_deck": true,
+   "rule": -0.018283333333333332,
+   "rule_ci": 0.003395310418678144,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Tutors",
+   "card": "Weird Harvest",
+   "in_deck": false,
+   "rule": -0.00995,
+   "rule_ci": 0.003383049110435938,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Tutors",
+   "card": "Time of Need",
+   "in_deck": true,
+   "rule": 0.003833333333333333,
+   "rule_ci": 0.0034656402017622227,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Tutors",
+   "card": "Green Sun's Zenith",
+   "in_deck": false,
+   "rule": 0.0221,
+   "rule_ci": 0.003559451691171475,
+   "plan": 0.034875,
+   "plan_ci": 0.008576480557269318
+  },
+  {
+   "category": "Tutors",
+   "card": "Finale of Devastation",
+   "in_deck": false,
+   "rule": 0.005333333333333333,
+   "rule_ci": 0.0033626791123704926,
+   "plan": null,
+   "plan_ci": null
+  },
+  {
+   "category": "Tutors",
+   "card": "Natural Order",
+   "in_deck": false,
+   "rule": 0.012066666666666667,
+   "rule_ci": 0.003347885338295555,
+   "plan": 0.02475,
+   "plan_ci": 0.008714762812254803
+  }
+ ]
+}
