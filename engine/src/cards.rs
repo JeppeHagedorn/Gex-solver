@@ -22,7 +22,7 @@ pub enum Target { Any, Green, Permanent, Creature, CreatureLand, Cdc, Season, En
 pub enum Take { Permanent, Land, LandsAll, Choice, Nothing }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum Mode { Traverse, Analyze, Reunion, Archdruid, Rhythm, Evolution, Summons, Pact, Chord, Uncage, Weird, Legend, Gsz, Finale, Natural, None }
+pub enum Mode { Traverse, Analyze, Reunion, Archdruid, Rhythm, Evolution, Summons, Pact, Chord, Uncage, Weird, Legend, Gsz, Finale, Natural, Creature, None }
 
 /// Card params (cards.py KINDS). Absent keys are 0 / false / None, matching how the Python code tests them
 /// (`p.get(...)` truthiness; every present numeric value is non-zero, checked on load).
@@ -237,6 +237,7 @@ fn params(p: &serde_json::Map<String, Value>) -> Params {
             Some("gsz") => Mode::Gsz,
             Some("finale") => Mode::Finale,
             Some("natural") => Mode::Natural,
+            Some("creature") => Mode::Creature,
             None => Mode::None,
             Some(o) => panic!("mode={o}"),
         },

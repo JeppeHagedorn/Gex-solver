@@ -1653,7 +1653,7 @@ impl Game {
                         Mode::Reunion => reunion = true,
                         Mode::Archdruid | Mode::Rhythm | Mode::Evolution | Mode::Summons | Mode::Pact | Mode::Chord
                         | Mode::Uncage | Mode::Weird | Mode::Legend | Mode::Gsz | Mode::Finale | Mode::Natural
-                        | Mode::None => {}
+                        | Mode::Creature | Mode::None => {}
                     }
                 }
             }
@@ -2054,7 +2054,7 @@ impl Game {
     fn a_creature_tutor(&mut self) -> bool {
         for t in self.hand.clone() {
             if !matches!(self.cd(t).p.mode, Mode::Archdruid | Mode::Rhythm | Mode::Summons | Mode::Pact | Mode::Chord | Mode::Uncage
-                | Mode::Weird | Mode::Legend | Mode::Gsz | Mode::Finale | Mode::Natural) {
+                | Mode::Weird | Mode::Legend | Mode::Gsz | Mode::Finale | Mode::Natural | Mode::Creature) {
                 continue;
             }
             let mut targets: Vec<C> = self.library.iter().copied()
@@ -3340,6 +3340,8 @@ impl Game {
             // Natural Order: sacrifice a green creature (a dork / body, never a combo piece)
             Mode::Natural if tc.is_green && self.sac_fodder(true, false).is_some() => Some((self.spell_gen(self.cd(t)), 2, true)),
             Mode::Gsz | Mode::Natural => None,
+            // a generic creature tutor (tools/generic.py): any creature to hand at the card's own cost
+            Mode::Creature => Some((self.spell_gen(self.cd(t)), self.cd(t).green, false)),
             Mode::Pact | Mode::Evolution | Mode::None => None,
         }
     }
@@ -3673,7 +3675,7 @@ impl Game {
         let delir = self.delirium();
         let tutor = cheapest(self, &|c: &Card| c.kind == Kind::Tutor
             && (matches!(c.p.mode, Mode::Reunion | Mode::Archdruid | Mode::Rhythm | Mode::Summons | Mode::Pact | Mode::Chord | Mode::Uncage
-                | Mode::Weird | Mode::Gsz | Mode::Finale | Mode::Natural)
+                | Mode::Weird | Mode::Gsz | Mode::Finale | Mode::Natural | Mode::Creature)
                 || (c.p.mode == Mode::Traverse && delir)));
         let keeper = self.gy.iter().copied().find(|&c| self.cd(c).kind == Kind::Keeper);
         if tutor.is_none() && keeper.is_none() {

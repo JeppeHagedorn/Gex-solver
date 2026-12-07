@@ -34,6 +34,14 @@ fork". In this cloud container cargo *is* on the PATH (the PowerShell note below
   Gift for Road of Return / Evolution Charm: rule −0.015, planner −0.008 ± 0.003 / −0.009 ± 0.004.
 - `tools/hand_stats.py` (traces record `first7` / `kept` in the game's stats map) and `tools/dash_data.py` build the
   deck-stats dashboard's data (`data/dash/`).
+- `tools/generic.py`: decks of generic cards (`ARCH`: an existing kind with a made-up cost and type line, exported
+  as a card dict with no oracle entry; name `<arch>`, one name per archetype), counts of seven categories (`CATS`,
+  filled per `FILL` / `--fill`), `--blanks` interaction slots, `--core` extra real cards, Forests the rest. Tutor
+  mode `creature` (any creature to hand at the card's own cost) exists only for this. Subcommands: `prices`, `doe`
+  / `fit`, `climb` (paired local search), `curves`, `eval`, `trace`, `v4`. Results: `data/generic/`, FINDINGS
+  "Generic cards". A design over a wide box fits badly (use `climb`, or `--bounds` for a narrow box); the rule
+  pilot's optimum has 4–6 more Forests than the planner's; pilot `plan12` (12 planner samples) is 4x faster and
+  gives the same means within 0.01. The planner runs about 110 games/s in this container, the rule pilot 20,000.
 - `tools/categories.py`: deck-composition local search over Goldwyn's categories (−1 of A, +1 of B; screen on one
   seed block, confirm the best 3 on another).
 - `extra_recursion(r, used)`: the other slots of a multi-target regrowth (slots, `land_slots`, `fetch_modes`) after

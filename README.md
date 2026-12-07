@@ -392,6 +392,28 @@ Elixir; 40 lands, 43 counting Bala Ged / Traverse / Analyze):
 | `decklist_gex_optimized.txt` | 5.573 (−0.250 ± 0.031) | 5.327 (−0.204 ± 0.033) |
 | `decklist_other.txt` (a third player's list; 18 blanks here) | 6.006 (+0.183 ± 0.035) | 5.638 (+0.106 ± 0.037) |
 
+### Generic cards (`tools/generic.py`)
+
+The same question without a card pool: the four combo pieces stay real, every other card is one made-up card per
+category (1-mana ramp, 2-mana ramp, 3-mana ramp, regrowth, tutor, haste, mill) in as many copies as wanted, and
+`--blanks N` holds N slots for interaction. Each made-up card is an existing engine kind with its own cost and type
+line (`ARCH` in the tool), so pricing "the same card a mana cheaper" is one more entry.
+
+```
+python3 tools/generic.py v4 --pilot plan                                  # v4 against its generic twin
+python3 tools/generic.py prices --pilot rule --games 60000                # one card of each archetype for a Forest
+python3 tools/generic.py climb --centre 13,0,1,10,10,8,0 --blanks 13 --fill ramp1=aura1    # paired local search
+python3 tools/generic.py doe --blanks 13 --fill ramp1=aura1 --pilot plan12 --points 160 --games 6000 \
+    --bounds forest=27:40,ramp1=10:20,ramp2=0:6,ramp3=0:4,regrowth=8:16,tutor=7:15,haste=6:13,mill=0:3
+python3 tools/generic.py eval 14,0,0,12,10,10,0 --blanks 13 --fill ramp1=aura1 --pilot plan
+```
+
+Counts are in the order 1-mana ramp, 2-mana ramp, 3-mana ramp, regrowth, tutor, haste, mill. The fastest decks
+(planner pilot): 36 Forest / 14 one-mana auras / 12 regrowth / 10 tutor / 10 haste with 13 interaction slots (5.418,
+real v4 5.626; Monte Carlo 5.309 against 5.376), and 38 / 20 / 2 two-mana ramp / 13 / 11 / 11 with none (4.993;
+Monte Carlo 4.881). The full table and what it means for
+the real list are in [FINDINGS.md](FINDINGS.md), "Generic cards".
+
 ## Adding / changing cards
 
 1. Put the card in a decklist and run `python3 tools/fetch_oracle.py yourlist.txt`. This adds its cost and type
