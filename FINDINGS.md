@@ -90,6 +90,8 @@ the counts: the planner's are the ones to trust (point 7).
 | v4 with every card made generic | 40 | 11 creatures | 2 | 2 | 10 | 10 | 5 | 2 | 13 | | 5.819 |
 | **fastest, 13 interaction slots** | 36 | 14 auras | 0 | 0 | 12 | 10 | 10 | 0 | 13 | planner | **5.418** |
 | **fastest, no interaction** | 38 | 20 auras | 2 | 0 | 13 | 11 | 11 | 0 | 0 | planner | **4.993** |
+| **fastest with the real supply** (point 8) | 40 | 7 creatures + Wild Growth, Utopia Sprawl, Sol Ring | 0 | Overgrowth | 13 | 13 | 4 + Shang-Chi | 0 | 13 | planner | **5.366** |
+| v4's counts with the real supply | 41 | 8 creatures + the same three | 2 | Overgrowth | 10 | 10 | 4 + Shang-Chi | 2 | 13 | | 5.483 |
 | 13 slots, mana creatures for auras | 42 | 10 creatures | 0 | 0 | 10 | 11 | 9 | 0 | 13 | rule | 5.621 |
 | 13 slots, tutors at {2}{G} | 38 | 14 auras | 0 | 6 | 10 | 6 | 8 | 0 | 13 | rule | 5.612 |
 | 13 slots, plus Sol Ring and Shang-Chi | 40 | 12 auras | 0 | 0 | 10 | 12 | 6 | 0 | 13 | rule | 5.237 |
@@ -102,7 +104,11 @@ With the Monte Carlo pilot (2,000 games, same seeds): v4 5.376, its generic twin
    ramp (14 → 20). They are worth 0.43 turns together, 0.033 each: the price point 10 above gives.
 2. **A 1-mana aura beats a 1-mana creature by about 0.013 turns a card**, with no sign of levelling off (rule pilot:
    all ten creatures as auras −0.135 ± 0.005). The aura makes mana the turn it lands on an untapped Forest and is
-   untapped again by Early Harvest, Rude Awakening and Llanowar Druid.
+   untapped again by Early Harvest, Rude Awakening and Llanowar Druid. **But only two exist at one mana (Wild
+   Growth, Utopia Sprawl), and v4 runs both.** The dearer ones do not carry the effect: in v4, against a Forest
+   (planner, 8,000 games), a {1}{G} aura adding one (Fertile Ground, Shimmerwilds Growth, Wolfwillow Haven) is
+   +0.006 ± 0.007, a second Overgrowth −0.005 ± 0.007, a {3}{G} aura adding two (Dawn's Reflection, Market
+   Festival) +0.013 ± 0.007. Ordeal of Nylea enchants a creature and fetches its lands only after three attacks.
 3. **Without Shang-Chi the deck wants 9–11 haste equipment.** One is enough once it is on the battlefield; the
    count is about drawing it early, and tutors cannot find equipment. v4 gets there with Shang-Chi, which every
    creature tutor finds: with Shang-Chi in the generic deck the optimum drops to 6 haste pieces and rises to 12
@@ -119,14 +125,31 @@ With the Monte Carlo pilot (2,000 games, same seeds): v4 5.376, its generic twin
    to add. Early Harvest's is the highest because nothing in the deck searches for it: tutors find creatures only,
    and the two spells come from the draw, the mill and a regrowth. Shang-Chi (−0.064) and Sol Ring (−0.050) are
    the two non-combo cards priced that high, and v4 runs both.
-6. **Real cards are 0.19 turns better than their generic stand-ins at the same counts** (planner; 0.28 with the
-   Monte Carlo pilot), so a generic optimum is a shape to aim for, not a speed to expect: with the best pilot the
-   13-slot optimum is only 0.07 ± 0.05 ahead of v4. The gap is Sol Ring, Shang-Chi, Joraga, the two-target
-   regrowths and the tutors that put a creature onto the battlefield.
+6. **Four real cards carry v4; the rest are worse than their generic stand-ins.** v4 with every card made generic
+   is 0.19 turns slower than v4 (planner; 0.28 with the Monte Carlo pilot). Put Sol Ring, Shang-Chi, Wild Growth
+   and Utopia Sprawl back and it is 0.34 ± 0.03 faster, which is 0.14 ± 0.03 *ahead* of v4. So v4's other regrowths
+   and tutors are together 0.14 turns worse than a plain {1}{G} Regrowth and a {1}{G} "any creature to hand":
+   Regrowth itself is the stand-in, and most real tutors are dearer or conditional. A generic optimum is a shape to
+   aim for, not a speed to expect.
 7. **The two fast pilots disagree on lands.** The rule pilot's search ends at 40–41 Forests with auras, the
    planner's at 36–38; when the planner plays both decks, its own is 0.070 ± 0.021 faster with 13 slots and
    0.026 ± 0.019 with none. The rule pilot also casts a {G} tutor on turn 1 ahead of a mana creature, which makes
    1-mana tutors look worse than 2-mana ones: no real card has that shape, so no rule covers it.
+
+8. **With the real supply, the answer is more regrowths and tutors, not more ramp.** Sol Ring, Shang-Chi, Wild
+   Growth and Utopia Sprawl fixed, at most three 2-mana auras and one Overgrowth, 13 interaction slots: the
+   planner's optimum is 40 Forest, 7 one-mana creatures, Overgrowth, 13 regrowths, 13 tutors, 4 haste equipment, no
+   2-mana aura and no mill (5.366). Against v4's own counts in the same cards that is −1 mana creature, −2 two-mana
+   ramp, −2 mill, +3 regrowths, +3 tutors: −0.117 ± 0.017. The catch is quality: those six would have to be as
+   good as Regrowth and a 2-mana creature tutor, and the real pool's next six are not (points 2 and 6 of the first
+   list; point 4 here prices the difference).
+9. **Far Wanderings loses to a Forest even with threshold always on.** In v4, against a Forest in its slot
+   (planner, 8,000 games): the real card +0.020 ± 0.007, a version that never has threshold +0.034 (a blank is
+   +0.032), a version that always fetches three +0.009 ± 0.007. In recorded v4 games the graveyard reaches seven
+   cards by turn 3 in 7% of games, by turn 4 in 60%, by turn 5 in 85–95%; 30% of its turn-4 casts and 80–95% of
+   its turn-5 casts have threshold. The lands enter tapped, so a turn-5 cast pays on turn 6, by when 88% of the
+   planner's games are over. Threshold timing is half the problem; the other half is three mana on turn 3–4 for
+   nothing that turn.
 
 How: a random design over the seven counts with the rule pilot (400 decks × 20,000 games) put the fitted optimum on
 the edge of the box and fitted badly (residual four times the noise), so the rule-pilot optima come from a paired

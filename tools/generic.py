@@ -12,6 +12,8 @@ the result says how many of each the deck *wants*, and the price list says what 
     python3 tools/generic.py fit data/generic_doe.json [--bounds ...]
     python3 tools/generic.py curves --centre 12,2,2,10,10,5,2 --blanks 0 [--pilot plan] [--games 10000]
     python3 tools/generic.py climb --centre 12,2,2,10,10,5,2 --blanks 0   # paired local search (one-card moves)
+    python3 tools/generic.py climb --centre 8,0,1,10,12,5,0 --blanks 13 --fill ramp2=aura2 --bounds ramp2=0:3,ramp3=0:1 \
+        --core "Sol Ring;Shang-Chi, Master of Kung Fu;Wild Growth;Utopia Sprawl"   # the real supply of auras
     python3 tools/generic.py eval 12,2,2,10,10,5,2 --blanks 13 [--pilot mc] # one deck (counts in CATS order)
     python3 tools/generic.py v4                                            # v4 against its generic twin
 """
@@ -53,6 +55,9 @@ ARCH = {
     "harrow3": ("{2}{G}", "Instant", "fetch", {"n": 2, "sac_land": True}),
     "aura4": ("{3}{G}", "Enchantment — Aura", "land_aura", {"bonus": 2}),
     "claim4": ("{3}{G}", "Sorcery", "fetch", {"n": 2, "forest_search": True}),
+    # Far Wanderings without threshold / with it always on (the real card lies between the two)
+    "wander_never": ("{2}{G}", "Sorcery", "fetch", {"n": 1, "tapped": True}),
+    "wander_always": ("{2}{G}", "Sorcery", "fetch", {"n": 3, "tapped": True}),
     # --- regrowth
     "regrowth": ("{1}{G}", "Sorcery", "regrowth", {"target": "any"}),
     "regrowth1": ("{G}", "Sorcery", "regrowth", {"target": "any"}),
@@ -86,6 +91,7 @@ FILL = {"ramp1": "dork", "ramp2": "lore2", "ramp3": "aura3", "regrowth": "regrow
 BOUNDS = {"ramp1": (4, 22), "ramp2": (0, 10), "ramp3": (0, 8), "regrowth": (4, 20), "tutor": (2, 18),
           "haste": (1, 10), "mill": (0, 8)}
 FOREST_BOUNDS = (26, 46)
+CAPS = {}  # category -> (lo, hi) given with --bounds: the local search stays inside them (a real card pool's supply)
 # v4 (decklist_gex.txt) by category: 13 interaction slots, 40 lands
 V4 = (11, 2, 2, 10, 10, 5, 2)
 V4_BLANKS = 13
@@ -340,7 +346,8 @@ def cmd_climb(a):
                     z = list(y)
                     z[j] -= d
                     moves.append(tuple(z))
-        moves = [m for m in dict.fromkeys(moves) if min(m) >= 0 and forests(m, a.blanks) >= 0]
+        moves = [m for m in dict.fromkeys(moves) if min(m) >= 0 and forests(m, a.blanks) >= 0
+                 and all(CAPS[c][0] <= v <= CAPS[c][1] for c, v in zip(CATS, m) if c in CAPS)]
         scored = sorted(((play(build(m, a.blanks), s1, a.pilot) - base).mean(), m) for m in moves)
         print(f"round {rnd}: {describe(x, a.blanks)}: {base.mean():.3f}; best screened moves: "
               + "; ".join(f"{m} {d:+.3f}" for d, m in scored[:3]), flush=True)
@@ -433,6 +440,7 @@ def main():
     p = common(sub.add_parser("climb"), 20000)
     p.add_argument("--centre", required=True)
     p.add_argument("--confirm", type=int, default=60000)
+    p.add_argument("--bounds", default="", help="supply caps, e.g. ramp2=0:3,ramp3=0:1")
     p.set_defaults(fn=cmd_climb)
     p = common(sub.add_parser("eval"), 10000)
     p.add_argument("decks", nargs="+")
@@ -451,7 +459,7 @@ def main():
         if k == "forest":
             FOREST_BOUNDS = (lo, hi)
         else:
-            BOUNDS[k] = (lo, hi)
+            BOUNDS[k] = CAPS[k] = (lo, hi)
     for item in filter(None, a.fill.split(",")):
         k, v = item.split("=")
         assert k in FILL and v in ARCH

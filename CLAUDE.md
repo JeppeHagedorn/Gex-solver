@@ -42,6 +42,8 @@ fork". In this cloud container cargo *is* on the PATH (the PowerShell note below
   "Generic cards". A design over a wide box fits badly (use `climb`, or `--bounds` for a narrow box); the rule
   pilot's optimum has 4–6 more Forests than the planner's; pilot `plan12` (12 planner samples) is 4x faster and
   gives the same means within 0.01. The planner runs about 110 games/s in this container, the rule pilot 20,000.
+  `--core` also takes archetype names (`aura1;aura1`), and `--bounds` caps a category in `climb` too (`CAPS`): the
+  real supply (two {G} auras, three {1}{G} ones, one Overgrowth). Ordeal of Nylea is a creature aura, not ramp here.
 - `tools/categories.py`: deck-composition local search over Goldwyn's categories (−1 of A, +1 of B; screen on one
   seed block, confirm the best 3 on another).
 - `extra_recursion(r, used)`: the other slots of a multi-target regrowth (slots, `land_slots`, `fetch_modes`) after
