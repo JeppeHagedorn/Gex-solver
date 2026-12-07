@@ -315,14 +315,48 @@ Pilot changes (paired over the same seeds; rule = `--no-mc --no-plan`, planner =
 |---|---|
 | rule, `-n 10000 --seed 1 --no-mc --no-plan` | 6.413 |
 | rule, same, `--protect` | 9.208 (29.5% not by turn 12) |
-| planner, `-n 2000 --seed 1 --no-mc` | 5.824 |
-| Monte Carlo, `-n 2000 --seed 11` | 5.526 |
+| planner, `-n 2000 --seed 1 --no-mc` | 5.821 |
+| Monte Carlo, `-n 2000 --seed 11` | 5.524 |
 
 Options added here: `--black-permanents N` (Reap returns up to N cards; default 0, Reap is blank) and `--protect`
 (a combo only counts with Dosan the Falling Leaf on the battlefield or Veil of Summer in hand; before going off the
 pilot casts, tutors or regrows Dosan, or regrows Veil, when the combo still starts after paying for it). Both are
 also flags of `tools/card_value.py`, `tools/swaps.py` and `tools/replay.py`. Glacial Chasm is only ever fetched by
 Crop Rotation as damage protection, so with no opponents both are held.
+
+## Deck composition (`tools/categories.py`, `decklist_gex_optimized.txt`)
+
+How many of each of Goldwyn's categories makes `decklist_gex.txt` fastest, using cards from the maybeboard.
+Interaction, fogs and protection are held fixed: they are worth nothing in a goldfish, so the simulator can only
+price them. A move takes the least useful card out of one category and puts the best unused card of another one in.
+Every move is screened on 20k games (rule pilot), the best three are re-measured on 60k other games, and a move is
+kept only if it saves time beyond its 95% interval. The search ran to a local optimum after 14 moves.
+
+| category | Goldwyn | `decklist_gex.txt` | optimum (owned cards) |
+|---|---|---|---|
+| lands | ~42 (< 39 is hard) | 38 (35 Forest) | 44 (41 Forest) |
+| 1-mana ramp | 10–15 | 12 | 9 (−Birds, Boreal, Halfling, Molt Tender; +Search for Tomorrow) |
+| bigger ramp | 5–7 | 4 | 3: Medallion, Overgrowth, Market Festival (−Far Wanderings, Explore, Rift Sower) |
+| regrowth | 9–11 | 10 | 11 (+Pull Through the Weft) |
+| untappers | 3 | 3 | 3 |
+| tutors | 4–10 | 8 | 9 (−Worldly; +Shared Summons, Time of Need) |
+| haste | 5 (3 with Shang-Chi) | 4 | 5 (−Thousand-Year Elixir; +Skateboard, Ring of Valkas) |
+| self-mill | 12+ | 6 + Grapple, Say Its Name | 1 (Malevolent Rumble) + Grapple, Say Its Name |
+| interaction / fogs / protection | 3+ each, 0–2 fogs | 13 | not measurable: each costs 0.034 ± 0.003 turns against a Forest |
+
+| pilot | `decklist_gex.txt` | optimized | difference |
+|---|---|---|---|
+| rule (40k, seed 3) | | | −0.378 ± 0.015 (card swaps alone −0.254, six Forests alone −0.121) |
+| planner (6k, seed 5) | 5.821 | 5.575 | −0.246 ± 0.031 (card swaps −0.148, Forests −0.104) |
+| Monte Carlo (2k, seed 11) | 5.524 | 5.301 | −0.223 ± 0.047 |
+
+Why so many Forests: Early Harvest, Rude Awakening, Llanowar Druid and Keeper of Progenitus all scale with Forests
+on the battlefield, so a Forest is never a dead draw. A mana creature only matches a Forest when it is a 1-mana green
+dork (Llanowar / Elvish Mystic / Fyndhorn: ±0.002), and land-fetch ramp (Far Wanderings, Harrow, Sakura-Tribe Elder,
+Untamed Wilds) comes out 0.02–0.03 worse than a Forest. Auras on Forests (Wild Growth, Utopia Sprawl, Overgrowth)
+come out better. Each colorless utility land costs 0.016 turns against a Forest. Caveats: the search is greedy (a
+local optimum), it is driven by the rule pilot (the other two pilots confirm the direction), and a goldfish doesn't
+punish dorks dying to sweepers or reward self-mill for rebuilding after removal.
 
 ## Adding / changing cards
 

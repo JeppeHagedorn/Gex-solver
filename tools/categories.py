@@ -53,7 +53,8 @@ def main():
     ap.add_argument("--pilot", choices=("rule", "plan"), default="rule")
     ap.add_argument("--screen", type=int, default=20000)
     ap.add_argument("--confirm", type=int, default=60000)
-    ap.add_argument("--steps", type=int, default=12)
+    ap.add_argument("--steps", type=int, default=30)
+    ap.add_argument("--out", default="decklist_gex_optimized.txt")
     a = ap.parse_args()
     opts = Opts(mc=False, plan=a.pilot == "plan")
     deck, cmd = load_decklist(a.decklist, quiet=True)
@@ -88,23 +89,22 @@ def main():
     for cat, (inside, pool) in CATS.items():
         if cat == "lands":
             continue
-        for n in inside:
+        for n in inside + pool:
             if n in names:
                 value[n] = -paired(base_a, run(swap(deck, n, "Forest"), seeds_a))[0]
-        for n in pool:
-            if n not in names:
+            else:
                 value[n] = paired(base_a, run(swap(deck, "Forest", n), seeds_a))[0]
     print("\nvalue vs a Forest (rule: + = better than the Forest it replaces / is replaced by)")
     for cat, (inside, pool) in CATS.items():
         if cat == "lands":
             continue
-        ins = sorted((n for n in inside if n in names), key=lambda n: value[n])
-        outs = sorted((n for n in pool if n not in names), key=lambda n: -value[n])
+        ins = sorted((n for n in inside + pool if n in names), key=lambda n: value[n])
+        outs = sorted((n for n in inside + pool if n not in names), key=lambda n: -value[n])
         print(f"  {cat}: in deck " + ", ".join(f"{n} {value[n]:+.3f}" for n in ins))
         if outs:
             print(f"  {' ' * len(cat)}  pool    " + ", ".join(f"{n} {value[n]:+.3f}" for n in outs))
-    counts = lambda d: {cat: sum(c.name in (inside if cat != "lands" else ["Forest"]) for c in d)
-                        for cat, (inside, _) in CATS.items()}
+    counts = lambda d: {cat: sum(c.name in (inside + pool if cat != "lands" else ["Forest"]) for c in d)
+                        for cat, (inside, pool) in CATS.items()}
     owner = {}
     for cat, (inside, pool) in CATS.items():
         for n in inside + pool:
@@ -129,7 +129,7 @@ def main():
                 if cb == "lands":
                     in_n = "Forest"
                 else:
-                    cands = [n for n in pool if n not in cur_names]
+                    cands = [n for n in CATS[cb][0] + pool if n not in cur_names]
                     if not cands:
                         continue
                     in_n = max(cands, key=lambda n: value[n])
@@ -162,7 +162,7 @@ def main():
     print("  out:", dict(ca - cb))
     print("  in: ", dict(cb - ca))
     print("  counts:", counts(cur))
-    Path("decklist_gex_optimized.txt").write_text(
+    Path(a.out).write_text(
         "".join(f"{v} {k}\n" for k, v in sorted(Counter(c.name for c in cur).items())) + f"\n1 {cmd.name}\n")
 
 
