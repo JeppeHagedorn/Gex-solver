@@ -19,7 +19,7 @@ from shigeki_sim.cards import load_decklist, make_card  # noqa: E402
 from shigeki_sim.opts import Opts  # noqa: E402
 
 OUT = ROOT / "data" / "dash"
-HAND = "hand_stats_v4.json"
+HAND = "hand_stats_v5.json"
 CODE = {p: (ROOT / "tools" / p).read_text() for p in ("hand_stats.py", "doe_curves.py", "dash_data.py")}
 
 
@@ -126,11 +126,11 @@ def flex(decklist):
 
 CATEGORIES = [
     # category, Goldwyn's range, the planner curves' flat range (None: not measured), cards
-    ("Lands", "~42 (39 is hard)", (42, 42), None, ["Forest"] * 37 + ["Strip Mine", "Ominous Cemetery", "Trenchpost"]),
+    ("Lands", "~42 (39 is hard)", (42, 42), None, ["Forest"] * 36 + ["Strip Mine", "Ominous Cemetery"]),
     ("1-mana ramp", "10-15", (10, 15), (9, 13), ["Birds of Paradise", "Boreal Druid", "Delighted Halfling", "Elvish Mystic",
      "Fyndhorn Elves", "Llanowar Elves", "Arbor Elf", "Joraga Treespeaker", "Rift Sower", "Utopia Sprawl", "Wild Growth",
      "Sol Ring"]),
-    ("Bigger ramp", "5-7", (5, 7), (2, 5), ["Far Wanderings", "Overgrowth", "Emerald Medallion"]),
+    ("Bigger ramp", "5-7", (5, 7), (2, 5), ["Overgrowth", "Emerald Medallion"]),
     ("Mana doublers", "1-2", (1, 2), None, ["Keeper of Progenitus"]),
     ("Combo untappers", "3", (3, 3), None, ["Early Harvest", "Rude Awakening", "Llanowar Druid"]),
     ("Regrowth effects", "9-11", (9, 11), (9, 13), ["Bala Ged Recovery // Bala Ged Sanctuary", "Call Damage Control",
@@ -140,7 +140,8 @@ CATEGORIES = [
      "Shared Summons", "Summoner's Pact", "Time of Need", "Traverse the Ulvenwald", "Uncage the Menagerie", "Worldly Tutor"]),
     ("Haste enablers", "5 (3 with Shang-Chi)", (3, 5), (4, 6), ["Shang-Chi, Master of Kung Fu", "Lightning Greaves",
      "Lavaspur Boots", "Skateboard", "Thousand-Year Elixir"]),
-    ("Self-mill", "12+", (12, 12), (0, 2), ["Malevolent Rumble", "Shriekhorn"]),
+    ("Self-mill", "12+", (12, 12), (0, 2), ["Malevolent Rumble", "Midnight Tilling", "Something Worth Saving", "Winding Way",
+     "Shriekhorn"]),
     ("Interaction", "3+ each kind (9+)", (9, 9), None, ["Beast Within", "All Is Dust", "Wear Down", "Lizard, Connors's Curse",
      "Scavenging Ooze", "Voracious Varmint"]),
     ("Fogs and defence", "0-2 fogs", (0, 2), None, ["Spore Frog", "Elephant Grass", "Glacial Chasm", "Crop Rotation"]),
@@ -159,7 +160,7 @@ def categories(decklist):
                      "goldwyn_low": grange[0] if grange else None, "goldwyn_high": grange[1] if grange else None,
                      "sim_low": srange[0] if srange else None, "sim_high": srange[1] if srange else None,
                      "cards": ", ".join(sorted(set(cards), key=cards.index)) if cat != "Lands" else
-                     "37 Forest, Strip Mine, Ominous Cemetery, Trenchpost (+ Bala Ged, Traverse, Analyze: 43)"})
+                     "36 Forest, Strip Mine, Ominous Cemetery (+ Bala Ged, Traverse, Analyze: 41)"})
     write("categories", rows, ())
 
 
@@ -199,7 +200,7 @@ def lists():
              "v_both.txt": "v3 − Rift Sower + Forest", "v4_road.txt": "v4, Road of Return in the Reap slot"}
     rows = []
     for f, first in (("mc_lists_seed21.txt", "Previous list"), ("mc_v3_seed21.txt", "List before v3"),
-                     ("mc_v4_seed21.txt", "v4 (main list)")):
+                     ("mc_v4_seed21.txt", "v4"), ("mc_v5_seed21.txt", "v5 (main list)")):
         text = (ROOT / "data" / "runs" / f).read_text()
         for m in re.finditer(r"=== (\S+)\s+\((\d+) games\)\nmean turn to infinite: ([\d.]+) ± ([\d.]+)", text):
             base = m.group(1).split("/")[-1]
