@@ -1,0 +1,20 @@
+# cards outside the gex list / maybeboard, measured with tools/swaps.py
+1 Concordant Crossroads
+1 Chrome Mox
+1 Ancient Tomb
+1 Gemstone Caverns
+1 Icetill Explorer
+1 Green Sun's Zenith
+1 Finale of Devastation
+1 Natural Order
+1 Elvish Spirit Guide
+1 Lotus Petal
+1 Arcane Signet
+1 Exploration
+1 Burgeoning
+1 Azusa, Lost but Seeking
+1 Dryad of the Ilysian Grove
+1 Sylvan Scrying
+1 Survival of the Fittest
+1 Mox Diamond
+1 Mana Vault

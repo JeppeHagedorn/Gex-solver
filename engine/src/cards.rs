@@ -9,7 +9,7 @@ pub enum Kind {
     Shigeki, Land, Dork, Arbor, Joraga, Hierarch, Molt, Rock, LandAura, Fetch, Untapper, Druid, Keeper,
     Regrowth, Mill, Shriekhorn, HasteEquip, Tutor, SagaTutor, Cantrip, Body, Blank,
     Medallion, Heartbeat, Orb, ShangChi, Gift,
-    Elixir, MoleMan, TopTutor, Dosan, Veil,
+    Elixir, MoleMan, TopTutor, Dosan, Veil, Mox, Explorer, Burgeoning,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -22,7 +22,7 @@ pub enum Target { Any, Green, Permanent, Creature, CreatureLand, Cdc, Season, No
 pub enum Take { Permanent, Land, LandsAll, Choice, Nothing }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum Mode { Traverse, Analyze, Reunion, Archdruid, Rhythm, Evolution, Summons, Pact, Chord, Uncage, Weird, Legend, None }
+pub enum Mode { Traverse, Analyze, Reunion, Archdruid, Rhythm, Evolution, Summons, Pact, Chord, Uncage, Weird, Legend, Gsz, Finale, Natural, None }
 
 /// Card params (cards.py KINDS). Absent keys are 0 / false / None, matching how the Python code tests them
 /// (`p.get(...)` truthiness; every present numeric value is non-zero, checked on load).
@@ -58,6 +58,12 @@ pub struct Params {
     pub land_slots: i32,
     /// Verdant Confluence: modes not spent on regrowth fetch a basic land tapped
     pub fetch_modes: bool,
+    /// a rock that makes green (Arcane Signet, the moxen)
+    pub green_mana: bool,
+    /// Mox Diamond: discard a land (else Chrome Mox: exile a nonland card)
+    pub imprint_land: bool,
+    /// Icetill Explorer: lands may be played from the graveyard
+    pub gy_lands: bool,
 }
 
 pub const T_LAND: u16 = 1;
@@ -135,7 +141,8 @@ fn kind_of(s: &str) -> Kind {
         "medallion" => Kind::Medallion, "heartbeat" => Kind::Heartbeat, "orb" => Kind::Orb,
         "shang_chi" => Kind::ShangChi, "gift" => Kind::Gift,
         "elixir" => Kind::Elixir, "mole_man" => Kind::MoleMan, "top_tutor" => Kind::TopTutor,
-        "dosan" => Kind::Dosan, "veil" => Kind::Veil,
+        "dosan" => Kind::Dosan, "veil" => Kind::Veil, "mox" => Kind::Mox, "explorer" => Kind::Explorer,
+        "burgeoning" => Kind::Burgeoning,
         other => panic!("unknown card kind {other}"),
     }
 }
@@ -153,7 +160,8 @@ fn params(p: &serde_json::Map<String, Value>) -> Params {
     for (k, v) in p.iter() {
         let known = matches!(k.as_str(), "mana" | "colorless" | "suspend" | "bonus" | "forest_only" | "n" | "tapped" | "threshold_n"
             | "kicked_n" | "to_hand" | "alt_sac" | "sac_land" | "sac_lands" | "any_land" | "forest_search" | "what" | "target" | "slots" | "clue" | "mill"
-            | "take" | "spawn" | "charges" | "equip" | "mode" | "extra_land" | "land_slots" | "fetch_modes");
+            | "take" | "spawn" | "charges" | "equip" | "mode" | "extra_land" | "land_slots" | "fetch_modes" | "green_mana" | "imprint_land"
+            | "gy_lands");
         assert!(known, "unknown card param {k}");
         // a 0 used to mean "absent" in Python's truthiness checks; equip is only ever used as a cost (Lightning
         // Greaves: equip {0})
@@ -221,12 +229,18 @@ fn params(p: &serde_json::Map<String, Value>) -> Params {
             Some("uncage") => Mode::Uncage,
             Some("weird") => Mode::Weird,
             Some("legend") => Mode::Legend,
+            Some("gsz") => Mode::Gsz,
+            Some("finale") => Mode::Finale,
+            Some("natural") => Mode::Natural,
             None => Mode::None,
             Some(o) => panic!("mode={o}"),
         },
         extra_land: flag("extra_land"),
         land_slots: int("land_slots"),
         fetch_modes: flag("fetch_modes"),
+        green_mana: flag("green_mana"),
+        imprint_land: flag("imprint_land"),
+        gy_lands: flag("gy_lands"),
     }
 }
 

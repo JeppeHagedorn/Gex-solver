@@ -56,7 +56,7 @@ pub fn land_counts(g: &Game) -> Counts {
     let (mut basics, mut forests, mut all, mut nbf, mut nf) = (0, 0, 0, 0, 0);
     for land in &g.lands {
         let c = g.cd(land.card.unwrap());
-        let y = 1 + land.bonus + g.heartbeats();
+        let y = if c.p.mana > 0 { c.p.mana } else { 1 } + land.bonus + g.heartbeats();
         all += y;
         if c.is_basic {
             basics += y;

@@ -333,7 +333,7 @@ pub fn is_ramp1(c: &Card) -> bool {
     if c.p.suspend != 0 {
         return true;
     }
-    matches!(c.kind, Kind::Dork | Kind::Arbor | Kind::Joraga | Kind::Hierarch | Kind::Molt | Kind::Rock | Kind::LandAura)
+    matches!(c.kind, Kind::Dork | Kind::Arbor | Kind::Joraga | Kind::Hierarch | Kind::Molt | Kind::Rock | Kind::LandAura | Kind::Mox)
         && c.cost() <= 1
 }
 
@@ -428,6 +428,8 @@ pub struct Game {
     pub land_played: bool,
     /// additional land drops left this turn (Explore)
     pub extra_land: i32,
+    /// Gemstone Caverns that began the game on the battlefield (luck counter: taps for any color)
+    pub luck: Option<C>,
     pub shriek_used: bool,
     pub result: Option<ComboRes>,
     pub mulligans: i32,
@@ -493,6 +495,7 @@ impl Game {
             turn: 0,
             land_played: false,
             extra_land: 0,
+            luck: None,
             shriek_used: false,
             result: None,
             mulligans: 0,
@@ -562,6 +565,7 @@ impl Game {
             turn: self.turn,
             land_played: self.land_played,
             extra_land: self.extra_land,
+            luck: self.luck,
             shriek_used: self.shriek_used,
             result: self.result.clone(),
             mulligans: self.mulligans,
@@ -777,11 +781,30 @@ impl Game {
 
     pub fn creature_haste(&self) -> bool {
         self.creatures.iter().any(|p| p.card.map_or(false, |c| self.cd(c).kind == Kind::ShangChi))
-            || self.artifacts.iter().chain(&self.creatures).any(|p| p.card.map_or(false, |c| self.cd(c).kind == Kind::Elixir))
+            || self.artifacts.iter().chain(&self.creatures).chain(&self.enchantments)
+                .any(|p| p.card.map_or(false, |c| self.cd(c).kind == Kind::Elixir))
     }
 
+    /// cards milled per land entering: Return of the Mole Man 2, Icetill Explorer 1
     fn mole_men(&self) -> i32 {
-        self.enchantments.iter().filter(|p| self.cd(p.card.unwrap()).kind == Kind::MoleMan).count() as i32
+        let mole = self.enchantments.iter().filter(|p| self.cd(p.card.unwrap()).kind == Kind::MoleMan).count() as i32;
+        let icetill: i32 = self.creatures.iter().filter_map(|p| p.card)
+            .filter(|&c| self.cd(c).kind == Kind::Explorer).map(|c| self.cd(c).p.mill).sum();
+        2 * mole + icetill
+    }
+
+    /// additional land drops each turn (Exploration, Azusa, Dryad, Icetill Explorer)
+    fn extra_drops(&self) -> i32 {
+        self.creatures.iter().chain(&self.enchantments).filter_map(|p| p.card)
+            .filter(|&c| self.cd(c).kind == Kind::Explorer).map(|c| self.cd(c).p.n).sum()
+    }
+
+    fn gy_lands_ok(&self) -> bool {
+        self.creatures.iter().filter_map(|p| p.card).any(|c| self.cd(c).kind == Kind::Explorer && self.cd(c).p.gy_lands)
+    }
+
+    fn burgeonings(&self) -> usize {
+        self.enchantments.iter().filter(|p| self.cd(p.card.unwrap()).kind == Kind::Burgeoning).count()
     }
 
     pub fn heartbeats(&self) -> i32 {
@@ -810,7 +833,7 @@ impl Game {
                 continue;
             }
             let card = self.cd(self.ledger.taps[i].land);
-            let green = card.is_forest || card.is_basic;
+            let green = card.is_forest || card.is_basic || self.luck == Some(self.ledger.taps[i].land);
             self.ledger.taps[i].out += 1;
             if green {
                 self.ledger.taps[i].gout += 1;
@@ -912,8 +935,9 @@ impl Game {
             Some(k) => k,
             None => self.keepers(),
         };
-        let y = 1 + self.heartbeats() + if cc.is_forest { k } else { 0 };
-        if cc.is_forest || cc.is_basic {
+        let base = if cc.p.mana > 0 { cc.p.mana } else { 1 };
+        let y = base + self.heartbeats() + if cc.is_forest { k } else { 0 };
+        if cc.is_forest || cc.is_basic || self.luck == Some(card) {
             self.pool_g += y;
         } else {
             self.pool_c += y;
@@ -935,9 +959,9 @@ impl Game {
         }
         let n = self.mole_men();
         if n > 0 {
-            let m = self.mill(2 * n);
+            let m = self.mill(n);
             self.gy.extend_from_slice(&m);
-            lg!(self, "Return of the Mole Man: mill {}", self.names(&m));
+            lg!(self, "landfall: mill {}", self.names(&m));
         }
     }
 
@@ -984,6 +1008,7 @@ impl Game {
             Kind::Elixir | Kind::ShangChi => 35,
             Kind::TopTutor => 45,
             Kind::MoleMan => 20,
+            Kind::Explorer | Kind::Burgeoning => 40,
             Kind::Dosan | Kind::Veil if self.opts.protect => 40,
             Kind::Fetch => 60,
             Kind::Mill => 50,
@@ -1127,6 +1152,7 @@ impl Game {
     pub fn play_from(&mut self, point: Point) -> Option<i32> {
         let t0;
         if point == Point::Start {
+            self.gemstone_start();
             t0 = 1;
         } else {
             let done = if point == Point::PreMain { self.main_phase() } else { self.check() || self.main_loop() };
@@ -1146,6 +1172,27 @@ impl Game {
             }
         }
         None
+    }
+
+    /// Gemstone Caverns in the opening hand: 3 times in 4 (not the starting player in a 4-player game) it begins on
+    /// the battlefield with a luck counter, exiling the hand's least useful card.
+    fn gemstone_start(&mut self) {
+        let caverns = match self.hand.iter().copied().find(|&c| self.cd(c).name == "Gemstone Caverns") {
+            Some(c) => c,
+            None => return,
+        };
+        if self.rng().random() >= 0.75 {
+            return;
+        }
+        remove_first(&mut self.hand, caverns);
+        let lands_seen = self.hand.iter().filter(|&&c| self.cd(c).landish).count() as i32;
+        if let Some(x) = first_min_by(self.hand.clone(), |c| self.bottom_value(c, lands_seen)) {
+            remove_first(&mut self.hand, x);
+            self.exile.push(x);
+            lg!(self, "Gemstone Caverns begins on the battlefield (luck counter), exiling {}", self.cd(x).name);
+        }
+        self.lands.push(Perm::new(caverns, false));
+        self.luck = Some(caverns);
     }
 
     pub fn take_turn(&mut self) -> bool {
@@ -1172,7 +1219,7 @@ impl Game {
         self.pool_c = 0;
         self.pool_a = 0;
         self.land_played = false;
-        self.extra_land = 0;
+        self.extra_land = self.extra_drops();
         self.shriek_used = false;
         self.floated = false;
         self.ledger = Ledger::default();
@@ -1318,8 +1365,12 @@ impl Game {
                 return;
             }
             let c = self.cd(self.artifacts[i].card.unwrap());
-            if !self.artifacts[i].tapped && c.kind == Kind::Rock {
-                self.pool_c += c.p.mana;
+            if !self.artifacts[i].tapped && matches!(c.kind, Kind::Rock | Kind::Mox) {
+                if c.p.green_mana {
+                    self.pool_g += c.p.mana;
+                } else {
+                    self.pool_c += c.p.mana;
+                }
                 self.artifacts[i].tapped = true;
             }
         }
@@ -1328,6 +1379,14 @@ impl Game {
     pub fn end_turn(&mut self) {
         crate::prof!(21);
         self.top_tutor_eot();
+        // Burgeoning: each of three opponents plays a land in their turn
+        for _ in 0..3 * self.burgeonings() {
+            if let Some(c) = self.hand.iter().copied().find(|&c| self.cd(c).is_land) {
+                remove_first(&mut self.hand, c);
+                self.add_land(c, true);
+                lg!(self, "Burgeoning (an opponent's land): put {} onto the battlefield", self.cd(c).name);
+            }
+        }
         for i in 0..self.creatures.len() {
             let p = &self.creatures[i];
             if p.card.map_or(false, |c| self.cd(c).kind == Kind::Hierarch) && !p.renowned && !p.sick {
@@ -1575,7 +1634,8 @@ impl Game {
                         Mode::Traverse | Mode::Analyze => traverse_or_analyze = true,
                         Mode::Reunion => reunion = true,
                         Mode::Archdruid | Mode::Rhythm | Mode::Evolution | Mode::Summons | Mode::Pact | Mode::Chord
-                        | Mode::Uncage | Mode::Weird | Mode::Legend | Mode::None => {}
+                        | Mode::Uncage | Mode::Weird | Mode::Legend | Mode::Gsz | Mode::Finale | Mode::Natural
+                        | Mode::None => {}
                     }
                 }
             }
@@ -1909,7 +1969,8 @@ impl Game {
     fn a_support(&mut self) -> bool {
         for c in self.hand.clone() {
             let dosan = self.cd(c).kind == Kind::Dosan && self.opts.protect && !self.protected();
-            if !(dosan || matches!(self.cd(c).kind, Kind::Medallion | Kind::Heartbeat | Kind::Orb | Kind::ShangChi | Kind::Elixir | Kind::MoleMan))
+            if !(dosan || matches!(self.cd(c).kind, Kind::Medallion | Kind::Heartbeat | Kind::Orb | Kind::ShangChi | Kind::Elixir
+                | Kind::MoleMan | Kind::Explorer | Kind::Burgeoning))
                 || self.support_held.contains(&c)
                 || !self.affordable(c, 0, true)
             {
@@ -1970,7 +2031,7 @@ impl Game {
     fn a_creature_tutor(&mut self) -> bool {
         for t in self.hand.clone() {
             if !matches!(self.cd(t).p.mode, Mode::Archdruid | Mode::Rhythm | Mode::Summons | Mode::Pact | Mode::Chord | Mode::Uncage
-                | Mode::Weird | Mode::Legend) {
+                | Mode::Weird | Mode::Legend | Mode::Gsz | Mode::Finale | Mode::Natural) {
                 continue;
             }
             let mut targets: Vec<C> = self.library.iter().copied()
@@ -2017,12 +2078,20 @@ impl Game {
 
     // ------------------------------------------------------------ mana
     fn play_land(&mut self) {
-        let lands: Vec<C> = self.hand.iter().copied().filter(|&c| self.cd(c).is_land).collect();
+        let mut lands: Vec<C> = self.hand.iter().copied().filter(|&c| self.cd(c).is_land).collect();
+        let from_gy = lands.is_empty() && self.gy_lands_ok();
+        if from_gy {
+            lands = self.gy.iter().copied().filter(|&c| self.cd(c).is_land).collect();
+        }
         if lands.is_empty() {
             return;
         }
         let c = lands.iter().copied().find(|&c| self.cd(c).is_forest).unwrap_or(lands[0]);
-        remove_first(&mut self.hand, c);
+        if from_gy {
+            remove_first(&mut self.gy, c);
+        } else {
+            remove_first(&mut self.hand, c);
+        }
         self.add_land(c, false);
         if self.land_played {
             self.extra_land -= 1;
@@ -2070,9 +2139,13 @@ impl Game {
         }
         for a in self.artifacts.iter_mut() {
             let cc = &self.db.cards[a.card.unwrap() as usize];
-            if cc.kind == Kind::Rock && !a.tapped {
+            if matches!(cc.kind, Kind::Rock | Kind::Mox) && !a.tapped {
                 a.tapped = true;
-                self.pool_c += cc.p.mana;
+                if cc.p.green_mana {
+                    self.pool_g += cc.p.mana;
+                } else {
+                    self.pool_c += cc.p.mana;
+                }
             }
         }
         self.floated = true;
@@ -2221,7 +2294,10 @@ impl Game {
     /// turn's land drop; it enters untapped and taps for mana like the rest.
     fn a_land_drop(&mut self) -> bool {
         crate::prof!(36);
-        if (self.land_played && self.extra_land == 0) || !self.hand.iter().any(|&c| self.cd(c).is_land) {
+        if (self.land_played && self.extra_land == 0)
+            || !(self.hand.iter().any(|&c| self.cd(c).is_land)
+                || (self.gy_lands_ok() && self.gy.iter().any(|&c| self.cd(c).is_land)))
+        {
             return false;
         }
         self.play_land();
@@ -2232,13 +2308,54 @@ impl Game {
         crate::prof!(36);
         for c in self.hand.clone() {
             let cc = self.cd(c);
+            if cc.kind == Kind::Mox {
+                // Chrome Mox exiles the hand's least useful nonland card; Mox Diamond discards a spare land
+                let lands_seen = self.hand.iter().filter(|&&x| self.cd(x).landish).count() as i32;
+                let lands_in_hand = self.hand.iter().filter(|&&x| self.cd(x).is_land).count();
+                let fuel = if cc.p.imprint_land {
+                    if lands_in_hand >= 2 || (self.land_played && lands_in_hand >= 1) {
+                        self.hand.iter().copied().find(|&x| self.cd(x).is_land)
+                    } else {
+                        None
+                    }
+                } else {
+                    first_min_by(
+                        self.hand.iter().copied().filter(|&x| x != c && !self.cd(x).is_land && self.cd(x).is_green
+                            && self.cd(x).types & crate::cards::T_ARTIFACT == 0),
+                        |x| self.bottom_value(x, lands_seen),
+                    )
+                };
+                let fuel = match fuel {
+                    Some(f) => f,
+                    None => continue,
+                };
+                remove_first(&mut self.hand, c);
+                remove_first(&mut self.hand, fuel);
+                if cc.p.imprint_land {
+                    self.gy.push(fuel);
+                } else {
+                    self.exile.push(fuel);
+                }
+                let mut p = Perm::new(c, false);
+                p.tapped = self.floated;
+                self.artifacts.push(p);
+                if self.floated {
+                    self.pool_g += cc.p.mana;
+                }
+                lg!(self, "cast {} ({} {})", cc.name, if cc.p.imprint_land { "discard" } else { "imprint" }, self.cd(fuel).name);
+                return true;
+            }
             if cc.kind == Kind::Rock && self.can_pay(self.spell_gen(cc), cc.green) {
                 remove_first(&mut self.hand, c);
                 self.pay(self.spell_gen(cc), cc.green);
                 let mut p = Perm::new(c, false);
                 p.tapped = true;
                 self.artifacts.push(p);
-                self.pool_c += cc.p.mana;
+                if cc.p.green_mana {
+                    self.pool_g += cc.p.mana;
+                } else {
+                    self.pool_c += cc.p.mana;
+                }
                 lg!(self, "cast {}", cc.name);
                 return true;
             }
@@ -3071,6 +3188,11 @@ impl Game {
             // Time of Need: a legendary creature; the only one the pilot wants is Shang-Chi
             Mode::Legend if tc.kind == Kind::ShangChi => Some((self.spell_gen(self.cd(t)), 1, false)),
             Mode::Legend => None,
+            Mode::Gsz if tc.is_green => Some(((tc.mv - self.discount()).max(0), 1, true)),
+            Mode::Finale => Some(((tc.mv - self.discount()).max(0), 2, true)),
+            // Natural Order: sacrifice a green creature (a dork / body, never a combo piece)
+            Mode::Natural if tc.is_green && self.sac_fodder(true, false).is_some() => Some((self.spell_gen(self.cd(t)), 2, true)),
+            Mode::Gsz | Mode::Natural => None,
             Mode::Pact | Mode::Evolution | Mode::None => None,
         }
     }
@@ -3148,7 +3270,16 @@ impl Game {
         } else if self.cd(t).p.mode == Mode::Pact {
             self.pact_due += 1;
         }
-        self.gy.push(t);
+        if self.cd(t).p.mode == Mode::Natural {
+            if let Some(f) = self.sac_fodder(true, false) {
+                self.sacrifice(f);
+            }
+        }
+        if self.cd(t).p.mode == Mode::Gsz {
+            self.library.insert(0, t); // shuffled into the library just below
+        } else {
+            self.gy.push(t);
+        }
         if self.whatif_depth == 0 {
             self.shuffle();
         }
@@ -3395,7 +3526,7 @@ impl Game {
         let delir = self.delirium();
         let tutor = cheapest(self, &|c: &Card| c.kind == Kind::Tutor
             && (matches!(c.p.mode, Mode::Reunion | Mode::Archdruid | Mode::Rhythm | Mode::Summons | Mode::Pact | Mode::Chord | Mode::Uncage
-                | Mode::Weird)
+                | Mode::Weird | Mode::Gsz | Mode::Finale | Mode::Natural)
                 || (c.p.mode == Mode::Traverse && delir)));
         let keeper = self.gy.iter().copied().find(|&c| self.cd(c).kind == Kind::Keeper);
         if tutor.is_none() && keeper.is_none() {
@@ -4365,6 +4496,9 @@ impl Game {
             self.enchantments.push(Perm::new(c, false));
         } else {
             self.artifacts.push(Perm::new(c, false));
+        }
+        if cc.kind == Kind::Explorer {
+            self.extra_land += cc.p.n;
         }
         if self.floated && self.creature_haste() {
             self.float_all();

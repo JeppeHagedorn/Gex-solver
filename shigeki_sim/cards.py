@@ -27,6 +27,9 @@ KINDS: dict[str, tuple[str, dict]] = {
     "Strip Mine": ("land", {}),
     "Ominous Cemetery": ("land", {}),
     "Trenchpost": ("land", {}),
+    "Ancient Tomb": ("land", {"mana": 2}),
+    # colorless land; from the opening hand it may begin on the battlefield with a luck counter (game.rs gemstone_start)
+    "Gemstone Caverns": ("land", {}),
     # enters and sacrifices a land, taps for nothing: never played (cards.py exports it as a non-land blank)
     "Glacial Chasm": ("blank_land", {}),
     # --- one-mana ramp
@@ -43,6 +46,19 @@ KINDS: dict[str, tuple[str, dict]] = {
     "Honored Hierarch": ("hierarch", {}),
     "Molt Tender": ("molt", {}),
     "Sol Ring": ("rock", {"mana": 2}),
+    "Arcane Signet": ("rock", {"mana": 1, "green_mana": True}),
+    "Chrome Mox": ("mox", {"mana": 1, "green_mana": True}),
+    "Mox Diamond": ("mox", {"mana": 1, "green_mana": True, "imprint_land": True}),
+    # extra land drops (n); Icetill also plays lands from the graveyard and mills one per landfall.
+    # Dryad's "lands are every basic land type" (all Forests for Keeper / Llanowar Druid) is not modelled.
+    "Exploration": ("explorer", {"n": 1}),
+    "Azusa, Lost but Seeking": ("explorer", {"n": 2}),
+    "Dryad of the Ilysian Grove": ("explorer", {"n": 1}),
+    "Icetill Explorer": ("explorer", {"n": 1, "gy_lands": True, "mill": 1}),
+    # three opponents each play a land in their turn
+    "Burgeoning": ("burgeoning", {}),
+    # all creatures have haste: Shigeki, Llanowar Druid and fresh mana creatures
+    "Concordant Crossroads": ("elixir", {}),
     "Emerald Medallion": ("medallion", {}),
     "Heartbeat of Spring": ("heartbeat", {}),
     "Mesmeric Orb": ("orb", {}),
@@ -149,6 +165,10 @@ KINDS: dict[str, tuple[str, dict]] = {
     "Worldly Tutor": ("top_tutor", {}),
     "Weird Harvest": ("tutor", {"mode": "weird"}),
     "Time of Need": ("tutor", {"mode": "legend"}),
+    "Green Sun's Zenith": ("tutor", {"mode": "gsz"}),
+    # the graveyard search and the X >= 10 mode are not modelled
+    "Finale of Devastation": ("tutor", {"mode": "finale"}),
+    "Natural Order": ("tutor", {"mode": "natural"}),
     # --- protection: only with --protect (a combo counts only with Dosan out or Veil in hand); else never cast
     "Dosan the Falling Leaf": ("dosan", {}),
     "Veil of Summer": ("veil", {}),

@@ -1922,5 +1922,265 @@
    "normal": "https://cards.scryfall.io/normal/front/a/7/a70d0877-1a1e-436b-bf8c-0ff6df9efc6a.jpg?1783905932",
    "art_crop": "https://cards.scryfall.io/art_crop/front/a/7/a70d0877-1a1e-436b-bf8c-0ff6df9efc6a.jpg?1783905932"
   }
+ },
+ "Ancient Tomb": {
+  "name": "Ancient Tomb",
+  "mana_cost": "",
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}{C}. This land deals 2 damage to you.",
+  "cmc": 0.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/b/d/bd3d4b4b-cf31-4f89-8140-9650edb03c7b.jpg?1783933762",
+   "normal": "https://cards.scryfall.io/normal/front/b/d/bd3d4b4b-cf31-4f89-8140-9650edb03c7b.jpg?1783933762",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/b/d/bd3d4b4b-cf31-4f89-8140-9650edb03c7b.jpg?1783933762"
+  }
+ },
+ "Arcane Signet": {
+  "name": "Arcane Signet",
+  "mana_cost": "{2}",
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add one mana of any color in your commander's color identity.",
+  "cmc": 2.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/7/9/795df2ee-fbfc-4961-852c-e3ec50cc52da.jpg?1793021117",
+   "normal": "https://cards.scryfall.io/normal/front/7/9/795df2ee-fbfc-4961-852c-e3ec50cc52da.jpg?1793021117",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/7/9/795df2ee-fbfc-4961-852c-e3ec50cc52da.jpg?1793021117"
+  }
+ },
+ "Azusa, Lost but Seeking": {
+  "name": "Azusa, Lost but Seeking",
+  "mana_cost": "{2}{G}",
+  "type_line": "Legendary Creature \u2014 Human Monk",
+  "oracle_text": "You may play two additional lands on each of your turns.",
+  "cmc": 3.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/2/f/2fe97fbe-a6d6-4e96-8c26-f81bcdf579a1.jpg?1783915637",
+   "normal": "https://cards.scryfall.io/normal/front/2/f/2fe97fbe-a6d6-4e96-8c26-f81bcdf579a1.jpg?1783915637",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/2/f/2fe97fbe-a6d6-4e96-8c26-f81bcdf579a1.jpg?1783915637"
+  }
+ },
+ "Burgeoning": {
+  "name": "Burgeoning",
+  "mana_cost": "{G}",
+  "type_line": "Enchantment",
+  "oracle_text": "Whenever an opponent plays a land, you may put a land card from your hand onto the battlefield.",
+  "cmc": 1.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/6/d/6da045f8-6278-4c84-9d39-025adf0789c1.jpg?1783937061",
+   "normal": "https://cards.scryfall.io/normal/front/6/d/6da045f8-6278-4c84-9d39-025adf0789c1.jpg?1783937061",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/6/d/6da045f8-6278-4c84-9d39-025adf0789c1.jpg?1783937061"
+  }
+ },
+ "Chrome Mox": {
+  "name": "Chrome Mox",
+  "mana_cost": "{0}",
+  "type_line": "Artifact",
+  "oracle_text": "Imprint \u2014 When this artifact enters, you may exile a nonartifact, nonland card from your hand.\n{T}: Add one mana of any of the exiled card's colors.",
+  "cmc": 0.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/f/3/f340cbf7-5bbe-45b9-a4bf-d1caa500ff93.jpg?1783930116",
+   "normal": "https://cards.scryfall.io/normal/front/f/3/f340cbf7-5bbe-45b9-a4bf-d1caa500ff93.jpg?1783930116",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/f/3/f340cbf7-5bbe-45b9-a4bf-d1caa500ff93.jpg?1783930116"
+  }
+ },
+ "Concordant Crossroads": {
+  "name": "Concordant Crossroads",
+  "mana_cost": "{G}",
+  "type_line": "World Enchantment",
+  "oracle_text": "All creatures have haste.",
+  "cmc": 1.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/c/9/c9a26f51-5bff-4f06-abaa-6fbb56a8b5b6.jpg?1783921872",
+   "normal": "https://cards.scryfall.io/normal/front/c/9/c9a26f51-5bff-4f06-abaa-6fbb56a8b5b6.jpg?1783921872",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/c/9/c9a26f51-5bff-4f06-abaa-6fbb56a8b5b6.jpg?1783921872"
+  }
+ },
+ "Dryad of the Ilysian Grove": {
+  "name": "Dryad of the Ilysian Grove",
+  "mana_cost": "{2}{G}",
+  "type_line": "Enchantment Creature \u2014 Nymph Dryad",
+  "oracle_text": "You may play an additional land on each of your turns.\nLands you control are every basic land type in addition to their other types.",
+  "cmc": 3.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/4/3/43be1363-7e73-4862-b45f-07f490ab46be.jpg?1783915427",
+   "normal": "https://cards.scryfall.io/normal/front/4/3/43be1363-7e73-4862-b45f-07f490ab46be.jpg?1783915427",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/4/3/43be1363-7e73-4862-b45f-07f490ab46be.jpg?1783915427"
+  }
+ },
+ "Elvish Spirit Guide": {
+  "name": "Elvish Spirit Guide",
+  "mana_cost": "{2}{G}",
+  "type_line": "Creature \u2014 Elf Spirit",
+  "oracle_text": "Exile this card from your hand: Add {G}.",
+  "cmc": 3.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/5/0/50aded92-f934-441f-8e48-d68d471e70d8.jpg?1783918445",
+   "normal": "https://cards.scryfall.io/normal/front/5/0/50aded92-f934-441f-8e48-d68d471e70d8.jpg?1783918445",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/5/0/50aded92-f934-441f-8e48-d68d471e70d8.jpg?1783918445"
+  }
+ },
+ "Exploration": {
+  "name": "Exploration",
+  "mana_cost": "{G}",
+  "type_line": "Enchantment",
+  "oracle_text": "You may play an additional land on each of your turns.",
+  "cmc": 1.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/1/8/188bd186-18f8-4e61-8f85-9487126a1c4d.jpg?1793281375",
+   "normal": "https://cards.scryfall.io/normal/front/1/8/188bd186-18f8-4e61-8f85-9487126a1c4d.jpg?1793281375",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/1/8/188bd186-18f8-4e61-8f85-9487126a1c4d.jpg?1793281375"
+  }
+ },
+ "Finale of Devastation": {
+  "name": "Finale of Devastation",
+  "mana_cost": "{X}{G}{G}",
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library and/or graveyard for a creature card with mana value X or less and put it onto the battlefield. If you search your library this way, shuffle. If X is 10 or more, creatures you control get +X/+X and gain haste until end of turn.",
+  "cmc": 2.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/b/1/b10d99bf-b2ce-4443-b924-ff0eb8be1033.jpg?1783915632",
+   "normal": "https://cards.scryfall.io/normal/front/b/1/b10d99bf-b2ce-4443-b924-ff0eb8be1033.jpg?1783915632",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/b/1/b10d99bf-b2ce-4443-b924-ff0eb8be1033.jpg?1783915632"
+  }
+ },
+ "Gaea's Cradle": {
+  "name": "Gaea's Cradle",
+  "mana_cost": "",
+  "type_line": "Legendary Land",
+  "oracle_text": "{T}: Add {G} for each creature you control.",
+  "cmc": 0.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/2/5/25b0b816-0583-44aa-9dc5-f3ff48993a51.jpg?1783946299",
+   "normal": "https://cards.scryfall.io/normal/front/2/5/25b0b816-0583-44aa-9dc5-f3ff48993a51.jpg?1783946299",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/2/5/25b0b816-0583-44aa-9dc5-f3ff48993a51.jpg?1783946299"
+  }
+ },
+ "Gemstone Caverns": {
+  "name": "Gemstone Caverns",
+  "mana_cost": "",
+  "type_line": "Legendary Land",
+  "oracle_text": "If this card is in your opening hand and you're not the starting player, you may begin the game with Gemstone Caverns on the battlefield with a luck counter on it. If you do, exile a card from your hand.\n{T}: Add {C}. If Gemstone Caverns has a luck counter on it, instead add one mana of any color.",
+  "cmc": 0.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/7/f/7f273641-c5f3-48bc-b89e-3cff52d26a0b.jpg?1783927750",
+   "normal": "https://cards.scryfall.io/normal/front/7/f/7f273641-c5f3-48bc-b89e-3cff52d26a0b.jpg?1783927750",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/7/f/7f273641-c5f3-48bc-b89e-3cff52d26a0b.jpg?1783927750"
+  }
+ },
+ "Green Sun's Zenith": {
+  "name": "Green Sun's Zenith",
+  "mana_cost": "{X}{G}",
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a green creature card with mana value X or less, put it onto the battlefield, then shuffle. Shuffle Green Sun's Zenith into its owner's library.",
+  "cmc": 1.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/7/0/70291c7b-a86f-4466-8502-c28765a89b2a.jpg?1783921868",
+   "normal": "https://cards.scryfall.io/normal/front/7/0/70291c7b-a86f-4466-8502-c28765a89b2a.jpg?1783921868",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/7/0/70291c7b-a86f-4466-8502-c28765a89b2a.jpg?1783921868"
+  }
+ },
+ "Icetill Explorer": {
+  "name": "Icetill Explorer",
+  "mana_cost": "{2}{G}{G}",
+  "type_line": "Creature \u2014 Insect Scout",
+  "oracle_text": "You may play an additional land on each of your turns.\nYou may play lands from your graveyard.\nLandfall \u2014 Whenever a land you control enters, mill a card.",
+  "cmc": 4.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/d/9/d9482aab-6ddf-48e1-84fa-b13d5ff81e69.jpg?1783905935",
+   "normal": "https://cards.scryfall.io/normal/front/d/9/d9482aab-6ddf-48e1-84fa-b13d5ff81e69.jpg?1783905935",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/d/9/d9482aab-6ddf-48e1-84fa-b13d5ff81e69.jpg?1783905935"
+  }
+ },
+ "Lotus Petal": {
+  "name": "Lotus Petal",
+  "mana_cost": "{0}",
+  "type_line": "Artifact",
+  "oracle_text": "{T}, Sacrifice this artifact: Add one mana of any color.",
+  "cmc": 0.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/f/8/f85ab5f9-508e-45de-8fa1-ce1f16552ffc.jpg?1783938446",
+   "normal": "https://cards.scryfall.io/normal/front/f/8/f85ab5f9-508e-45de-8fa1-ce1f16552ffc.jpg?1783938446",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/f/8/f85ab5f9-508e-45de-8fa1-ce1f16552ffc.jpg?1783938446"
+  }
+ },
+ "Mana Vault": {
+  "name": "Mana Vault",
+  "mana_cost": "{1}",
+  "type_line": "Artifact",
+  "oracle_text": "This artifact doesn't untap during your untap step.\nAt the beginning of your upkeep, you may pay {4}. If you do, untap this artifact.\nAt the beginning of your draw step, if this artifact is tapped, it deals 1 damage to you.\n{T}: Add {C}{C}{C}.",
+  "cmc": 1.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/c/1/c1a31d52-a407-4ded-bfca-cc812f11afa0.jpg?1783921790",
+   "normal": "https://cards.scryfall.io/normal/front/c/1/c1a31d52-a407-4ded-bfca-cc812f11afa0.jpg?1783921790",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/c/1/c1a31d52-a407-4ded-bfca-cc812f11afa0.jpg?1783921790"
+  }
+ },
+ "Mox Diamond": {
+  "name": "Mox Diamond",
+  "mana_cost": "{0}",
+  "type_line": "Artifact",
+  "oracle_text": "If this artifact would enter, you may discard a land card instead. If you do, put this artifact onto the battlefield. If you don't, put it into its owner's graveyard.\n{T}: Add one mana of any color.",
+  "cmc": 0.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/b/f/bf9fecfd-d122-422f-bd0a-5bf69b434dfe.jpg?1783938445",
+   "normal": "https://cards.scryfall.io/normal/front/b/f/bf9fecfd-d122-422f-bd0a-5bf69b434dfe.jpg?1783938445",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/b/f/bf9fecfd-d122-422f-bd0a-5bf69b434dfe.jpg?1783938445"
+  }
+ },
+ "Natural Order": {
+  "name": "Natural Order",
+  "mana_cost": "{2}{G}{G}",
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a green creature.\nSearch your library for a green creature card, put it onto the battlefield, then shuffle.",
+  "cmc": 4.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/b/f/bfe3329c-7faa-4925-b9d2-075a1ab27e80.jpg?1783937562",
+   "normal": "https://cards.scryfall.io/normal/front/b/f/bfe3329c-7faa-4925-b9d2-075a1ab27e80.jpg?1783937562",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/b/f/bfe3329c-7faa-4925-b9d2-075a1ab27e80.jpg?1783937562"
+  }
+ },
+ "Survival of the Fittest": {
+  "name": "Survival of the Fittest",
+  "mana_cost": "{1}{G}",
+  "type_line": "Enchantment",
+  "oracle_text": "{G}, Discard a creature card: Search your library for a creature card, reveal that card, put it into your hand, then shuffle.",
+  "cmc": 2.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/4/e/4ef0d7f9-ddb9-4e83-a9bf-09bec22fc80d.jpg?1783938453",
+   "normal": "https://cards.scryfall.io/normal/front/4/e/4ef0d7f9-ddb9-4e83-a9bf-09bec22fc80d.jpg?1783938453",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/4/e/4ef0d7f9-ddb9-4e83-a9bf-09bec22fc80d.jpg?1783938453"
+  }
+ },
+ "Sylvan Scrying": {
+  "name": "Sylvan Scrying",
+  "mana_cost": "{1}{G}",
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a land card, reveal it, put it into your hand, then shuffle.",
+  "cmc": 2.0,
+  "faces": null,
+  "images": {
+   "small": "https://cards.scryfall.io/small/front/d/1/d1b93087-e6a0-4ba9-83ba-a0ed2e396dc7.jpg?1783938184",
+   "normal": "https://cards.scryfall.io/normal/front/d/1/d1b93087-e6a0-4ba9-83ba-a0ed2e396dc7.jpg?1783938184",
+   "art_crop": "https://cards.scryfall.io/art_crop/front/d/1/d1b93087-e6a0-4ba9-83ba-a0ed2e396dc7.jpg?1783938184"
+  }
  }
 }

@@ -280,6 +280,17 @@ Card support (oracle text checked on Scryfall):
   Cemetery, Trenchpost, Command Beacon, Eden as colorless lands; **Glacial Chasm** is never played.
 * Ramp from the maybeboard: Fertile Ground, Wolfwillow Haven, Shimmerwilds Growth (land auras), Untamed Wilds,
   Shared Roots, Glimpse the Core, Sakura-Tribe Elder (basic fetches), Roots of Wisdom, Dredger's Insight (mills).
+* Upgrade candidates outside the deck (`outside_candidates.txt`): **Green Sun's Zenith** (tutor `gsz`, X = mana
+  value, green creature onto the battlefield, shuffles itself back), **Finale of Devastation** (`finale`; the
+  graveyard search and X ≥ 10 not modelled), **Natural Order** (`natural`: sacrifices a green non-combo creature),
+  **Chrome Mox** / **Mox Diamond** (`mox`: imprint the hand's least useful green nonland card / discard a spare
+  land; tap for green), **Arcane Signet** (green rock), **Ancient Tomb** (land `mana: 2`), **Gemstone Caverns**
+  (from the opening hand it begins on the battlefield 3 games in 4, i.e. not the starting player in a 4-pod,
+  exiling the least useful card, and taps for green), **Concordant Crossroads** (`elixir` on an enchantment; the
+  plain haste for fresh mana creatures is not modelled), **Exploration**, **Azusa**, **Dryad of the Ilysian Grove**
+  (`explorer`: extra land drops; Dryad's land types not modelled), **Icetill Explorer** (`explorer` with lands from
+  the graveyard and landfall mill 1), **Burgeoning** (three opponents each play a land per round). Not modelled:
+  Elvish Spirit Guide, Lotus Petal, Mana Vault, Sylvan Scrying, Survival of the Fittest, Gaea's Cradle.
 * Modal double-faced cards use their front face's types (Bala Ged Recovery used to read as a land).
 * **Held**: Crop Rotation (cast as ramp it measured −0.006 ± 0.005 turns on the gex list) and Kenrith's
   Transformation are blank, like the other interaction. Reap is blank (no opponents with black permanents).
@@ -322,7 +333,8 @@ Crop Rotation as damage protection, so with no opponents both are held.
    ```
    Templates: `dork`, `rock`, `land_aura`, `fetch`, `untapper`, `druid`, `keeper`, `regrowth`, `mill`,
    `shriekhorn`, `haste_equip`, `tutor`, `saga_tutor`, `cantrip`, `body`, `land`, `medallion`, `heartbeat`, `orb`,
-   `shang_chi`, `gift`, `elixir`, `mole_man`, `top_tutor`, `blank_land`. Regrowth params `slots`, `land_slots`,
-   `fetch_modes`; tutor modes `chord`, `uncage`, `weird`, `legend`; mill `take: choice | none`; cantrip `extra_land`. Cards without an entry are "blank" (never cast), and the run prints a note listing them.
+   `shang_chi`, `gift`, `elixir`, `mole_man`, `top_tutor`, `blank_land`, `mox`, `explorer`, `burgeoning`
+   (rock / mox param `green_mana`, land param `mana`). Regrowth params `slots`, `land_slots`,
+   `fetch_modes`; tutor modes `chord`, `uncage`, `weird`, `legend`, `gsz`, `finale`, `natural`; mill `take: choice | none`; cantrip `extra_land`. Cards without an entry are "blank" (never cast), and the run prints a note listing them.
 3. Cards that don't fit a template need code in `engine/src/game.rs` (and in `engine/src/solver.rs` if they affect
    combos), plus their kind in `engine/src/cards.rs`.

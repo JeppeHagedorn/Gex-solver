@@ -846,6 +846,38 @@ def test_protect_casts_dosan_or_regrows_veil_before_going_off():
     g.hand.append("Veil of Summer")
     assert g.run({"op": "check"})[-1]["value"] is True
 
+
+def test_outside_cards_gsz_finale_natural_order():
+    for tutor in ["Green Sun's Zenith", "Finale of Devastation"]:
+        g = state(12, hand=[tutor, "Early Harvest"], gy=["Regrowth"])
+        g.library = ["Keeper of Progenitus"]
+        assert g.tutor_whatif() is not None, tutor
+    g = state(12, hand=["Natural Order", "Early Harvest"], gy=["Regrowth"])
+    g.library = ["Keeper of Progenitus"]
+    assert g.tutor_whatif() is None  # nothing green to sacrifice
+    g.creatures = [{"name": "Llanowar Elves", "sick": False}]
+    assert g.tutor_whatif() is not None
+
+
+def test_extra_land_drops_icetill_and_burgeoning():
+    g = state(4, gy=["Forest", "Forest"])
+    g.creatures = [{"name": "Icetill Explorer", "sick": False}]
+    g.library = ["Spore Frog"] * 4
+    out = g.run({"op": "land_drop"}, {"op": "land_drop"})
+    assert [o["value"] for o in out] == [True, False]  # extra drop only from begin_turn / the cast
+    assert len(g.after["lands"]) == 5 and sum(c[1] == "Spore Frog" for c in g.after["gy"]) == 1
+    g = state(4, hand=["Forest", "Forest", "Forest", "Forest"])
+    g.enchantments = ["Burgeoning"]
+    g.run({"op": "end_turn"})
+    assert len(g.after["lands"]) == 7
+
+
+def test_ancient_tomb_taps_for_two():
+    g = Pos()
+    g.lands = [{"name": "Ancient Tomb", "tapped": False}, {"name": "Forest", "tapped": False}]
+    g.run({"op": "float_all"})
+    assert g.after["pool"]["c"] == 2 and g.after["pool"]["g"] == 1
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_"):

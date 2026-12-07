@@ -14,6 +14,12 @@ fork". In this cloud container cargo *is* on the PATH (the PowerShell note below
   `determinize`, and draw / mill / shuffle shrink or reset it). Tutor modes `chord` (onto the battlefield), `uncage`
   (`do_tutor` adds more same-MV creatures via `tutor_pick`), `weird` (X = 1), `legend` (Shang-Chi only). Mill
   `take: choice` (Winding Way) / `none`. Cantrip `extra_land` (`Game::extra_land`, reset each turn).
+- Outside candidates: kinds `mox` (`imprint_land` = Mox Diamond), `explorer` (`n` extra drops via
+  `extra_drops()` at `begin_turn` / on cast; `gy_lands` + `mill` = Icetill; landfall mills share `mole_men()`),
+  `burgeoning` (in `end_turn`); rock param `green_mana`; land param `mana` (Ancient Tomb: `produce_land` and the
+  solver's `land_counts`); `Game::luck` (Gemstone Caverns, `gemstone_start` at `Point::Start`, 3 in 4 games;
+  consumes one RNG draw only when the Caverns is in the opening hand); tutor modes `gsz`, `finale`, `natural`
+  (`sac_fodder(true, false)`). `creature_haste` also looks at enchantments (Concordant Crossroads).
 - `extra_recursion(r, used)`: the other slots of a multi-target regrowth (slots, `land_slots`, `fetch_modes`) after
   `a_regrow_shigeki` / `a_regrowth_value`; `a_big_recursion` casts Pull Through / Confluence for value. Because
   `a_regrow_shigeki` (a `PLAIN_ACTS` id) can now return other cards, `mill_first` gives up when the aura it found
