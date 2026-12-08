@@ -122,3 +122,22 @@ seeds: planner 5.660 → 5.644 (−0.016 ± 0.022), Monte Carlo 5.389 → 5.379 
   Survivors' Bond's two-for-one, Road of Return's commander mode, Wildwood's instant speed.
 - The pilots are good but not perfect players; the Monte Carlo pilot is the best and the slowest.
 - Each planner curve point is ±0.02 turns, so "flat" means within about 0.02.
+
+## v6: where a 38th Forest comes from, and what's missing (2026-12-08)
+
+Every card against a Forest in its slot, rule pilot, 20k paired games, goldfish / casual / high pods (a card with no
+effect on speed scores about -0.045 / -0.07 / -0.07). Weakest non-interaction cards in all three: Rift Sower -0.030 /
+-0.046 / -0.049, Shriekhorn -0.026 / -0.055 / -0.066 (kept as a win condition), Delighted Halfling -0.021 / -0.044 /
+-0.057 (kept by choice), Winding Way -0.025 / -0.053 / -0.034, Boreal Druid -0.022 / -0.050 / -0.035. One-mana dorks
+lose value against a Forest once opponents wipe the board. Defensive cards against that baseline: Elephant Grass
+-0.026 and Glacial Chasm -0.032 in casual (about +0.04 better than a dead card), Veil -0.017 / Beast Within -0.022 in
+high.
+
+Planner, 6k paired (goldfish / casual): -Rift Sower +Forest -0.024 / -0.028, -Winding Way +Forest -0.016 / -0.023,
+-Boreal Druid +Forest -0.014 / -0.030 (none significant alone; same direction as the rule pilot), -Rift Sower
++Green Sun's Zenith -0.059 (significant) / -0.045. From best_in_class: Green Sun's Zenith (+0.022 rule / +0.035
+planner) and Heartbeat of Spring (+0.042 / +0.030; symmetric: opponents' ramp isn't modelled) are the positive
+cards not in the list; Natural Order +0.012 / +0.025.
+
+Lightning rod (Aftermath Analyst for Elephant Grass): opponents preferring to kill it (fear 95 vs 5) is worth
+-0.02 turns, holding removal or not; Elephant Grass itself was worth 2-3 points of combat deaths.
