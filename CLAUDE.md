@@ -58,6 +58,10 @@ fork". In this cloud container cargo *is* on the PATH (the PowerShell note below
 - Fixed with the pods (goldfish never reached them): `determinize` clamps `known_bottom` to the library (milled
   down past the mulligan bottoms: slice panic), and haste spins check equip + spin with
   `can_pay_equip_and_ability` (equip can't use `pool_a`: Delighted Halfling's mana; pay panic).
+- Keep / mulligan decisions get their own rollout budget, `Opts::mc_mull_rollouts` (256; in-game decisions keep
+  `mc_rollouts` 64): at 64 a close keep was half a turn off (user's seed 826845188, hand #3: 6.78 at 64 rollouts,
+  6.25 at 512 and 2048, a keep against the mulligan's 6.74). Paired MC 4k: -0.0075 +- 0.014 (267 faster / 252
+  slower), +16% rollouts. MC baseline 5.361 -> 5.356.
 - `tools/categories.py`: deck-composition local search over Goldwyn's categories (−1 of A, +1 of B; screen on one
   seed block, confirm the best 3 on another).
 - `extra_recursion(r, used)`: the other slots of a multi-target regrowth (slots, `land_slots`, `fetch_modes`) after
@@ -187,7 +191,7 @@ Rust one was checked game-for-game against it, viewer snapshots included.)
   | `python3 -m shigeki_sim decklist.txt -n 2000 --seed 11` (Monte Carlo, ~10 s + calibration) | 5.767 (upstream; not re-run in the fork) |
   | `python3 -m shigeki_sim decklist_gex.txt -n 10000 --seed 1 --no-mc --no-plan` | 6.185 (`--protect`: 9.108) |
   | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 1 --no-mc` | 5.671 |
-  | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 11` | 5.361 |
+  | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 11` | 5.356 |
 
   (Fork moves on decklist.txt: Kenrith's Transformation held as blank, multi-target recursion -0.014.)
 

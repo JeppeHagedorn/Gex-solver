@@ -13,6 +13,7 @@ class Opts:
     mulligan: bool = True
     mc: bool = False                    # Monte Carlo decisions (engine/src/search.rs)
     mc_rollouts: int = 64               # max rollouts per option
+    mc_mull_rollouts: int = 256         # max rollouts for a keep / mulligan decision (64: -0.0075 +- 0.014 worse)
     mc_mulligan: bool = True            # with mc: also decide mulligans by rollouts
     plan: bool = True                   # one-turn-ahead setup planner (Game::maybe_plan)
     plan_samples: int = 48              # sampled draws per plan (12 is 4x faster for the planner pilot, ~0.02 turns worse)

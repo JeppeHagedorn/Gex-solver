@@ -37,6 +37,8 @@ struct OptsJson {
     mulligan: bool,
     mc: bool,
     mc_rollouts: usize,
+    #[serde(default = "default_mull_rollouts")]
+    mc_mull_rollouts: usize,
     mc_mulligan: bool,
     plan: bool,
     plan_samples: usize,
@@ -75,6 +77,10 @@ struct Request {
     ops: Vec<Value>,
 }
 
+fn default_mull_rollouts() -> usize {
+    256
+}
+
 fn to_opts(o: OptsJson) -> Opts {
     let mull_table = o.mull_table.map(|t| {
         let mut v: Vec<Option<f64>> = vec![None; 16];
@@ -91,6 +97,7 @@ fn to_opts(o: OptsJson) -> Opts {
         mulligan: o.mulligan,
         mc: o.mc,
         mc_rollouts: o.mc_rollouts,
+        mc_mull_rollouts: o.mc_mull_rollouts,
         mc_mulligan: o.mc_mulligan,
         plan: o.plan,
         plan_samples: o.plan_samples,

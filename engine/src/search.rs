@@ -181,7 +181,7 @@ impl Search {
         crate::prof!(38);
         let v_mull = self.opts.mull_table.as_ref().unwrap()[(n + 1) as usize].unwrap();
         let mut vals: Vec<i32> = Vec::new();
-        for step in schedule(self.opts.mc_rollouts.max(24)) {
+        for step in schedule(self.opts.mc_mull_rollouts.max(24)) {
             let seeds: Vec<u32> = (0..step).map(|_| self.rng.getrandbits(32)).collect();
             let r = self.keep_value(g, n, &seeds);
             vals.extend(r);

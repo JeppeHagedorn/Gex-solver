@@ -57,6 +57,7 @@ def card_json(c, opts=None):
 def opts_json(o):
     return {"max_turns": o.max_turns, "draw_first_turn": o.draw_first_turn, "hierarch_connect": o.hierarch_connect,
             "keeper_early": o.keeper_early, "mulligan": o.mulligan, "mc": o.mc, "mc_rollouts": o.mc_rollouts,
+            "mc_mull_rollouts": o.mc_mull_rollouts,
             "mc_mulligan": o.mc_mulligan, "plan": o.plan, "plan_samples": o.plan_samples,
             "plan_horizon": o.plan_horizon, "keeper_combo_only": o.keeper_combo_only,
             "mull_pilot": o.mull_pilot, "protect": o.protect, "interaction": o.interaction,

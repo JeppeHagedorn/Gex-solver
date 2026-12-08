@@ -16,6 +16,8 @@ pub struct Opts {
     pub mulligan: bool,
     pub mc: bool,
     pub mc_rollouts: usize,
+    /// most rollouts for a keep / mulligan decision (made once per game, so it can afford more)
+    pub mc_mull_rollouts: usize,
     pub mc_mulligan: bool,
     pub plan: bool,
     pub plan_samples: usize,
