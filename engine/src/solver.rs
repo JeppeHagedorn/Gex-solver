@@ -129,7 +129,12 @@ fn loop_breakdown(g: &Game, k0: i32, counts: &Counts, cand: &Cand) -> Vec<(Strin
         let eqs = if eq > 0 { format!(", equip {eq}") } else { String::new() };
         (format!("untap {w} +{p}{keep}, cast {} -{}{eqs}", cd(u).name, cost(u)), p - cost(u) - eq)
     };
-    let mut out: Vec<(String, i32)> = vec![("Channel Shigeki: {G}{G}".to_string(), -2)];
+    // Channel is {X}{X}{G}{G}, X = the cards it returns: {G}{G} here, each returned card's {2} on its own line
+    let x = cand.s.len() + 1 + cand.extras.len();
+    let mut out: Vec<(String, i32)> = vec![(
+        format!("Channel Shigeki, X={x}: {{{}}}{{G}}{{G}} in all ({{G}}{{G}} here, {{2}} per card it returns below)", 2 * x),
+        -2,
+    )];
     for &u in cand.s.iter() {
         let (t, v) = untap(u);
         out.push((format!("{}: Channel returns it {{2}}, {t}", cd(u).name), v - 2));
