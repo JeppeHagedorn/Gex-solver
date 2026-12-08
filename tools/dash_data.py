@@ -126,7 +126,7 @@ def flex(decklist):
 
 CATEGORIES = [
     # category, Goldwyn's range, the planner curves' flat range (None: not measured), cards
-    ("Lands", "~42 (39 is hard)", (42, 42), None, ["Forest"] * 36 + ["Strip Mine", "Ominous Cemetery"]),
+    ("Lands", "~42 (39 is hard)", (42, 42), None, ["Forest"] * 37 + ["Strip Mine", "Ominous Cemetery"]),
     ("1-mana ramp", "10-15", (10, 15), (9, 13), ["Birds of Paradise", "Boreal Druid", "Delighted Halfling", "Elvish Mystic",
      "Fyndhorn Elves", "Llanowar Elves", "Arbor Elf", "Joraga Treespeaker", "Rift Sower", "Utopia Sprawl", "Wild Growth",
      "Sol Ring"]),
@@ -137,7 +137,7 @@ CATEGORIES = [
      "Evolution Charm", "Grapple with the Past", "Peerless Recycling", "Regrowth", "Revive", "Rofellos's Gift",
      "Say Its Name", "True Ancestry", "Reap"]),
     ("Tutors", "4-10", (4, 10), (9, 11), ["Analyze the Pollen", "Archdruid's Charm", "Celestial Reunion", "Chord of Calling",
-     "Shared Summons", "Summoner's Pact", "Time of Need", "Traverse the Ulvenwald", "Uncage the Menagerie", "Worldly Tutor"]),
+     "Shared Summons", "Summoner's Pact", "Traverse the Ulvenwald", "Uncage the Menagerie", "Worldly Tutor"]),
     ("Haste enablers", "5 (3 with Shang-Chi)", (3, 5), (4, 6), ["Shang-Chi, Master of Kung Fu", "Lightning Greaves",
      "Lavaspur Boots", "Skateboard", "Thousand-Year Elixir"]),
     ("Self-mill", "12+", (12, 12), (0, 2), ["Malevolent Rumble", "Midnight Tilling", "Something Worth Saving", "Winding Way",
