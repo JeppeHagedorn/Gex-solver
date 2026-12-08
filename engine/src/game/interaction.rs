@@ -702,14 +702,14 @@ impl Game {
         }
         if let Some(&t) = self.opp.threats.first() {
             // cheapest answer that hits it: Beast Within (any), Wear Down / Voracious Varmint (artifact or
-            // enchantment), Lizard / Ominous Cemetery (creature), All Is Dust (colored; our colored permanents too)
+            // enchantment), Lizard / Kenrith's Transformation / Ominous Cemetery (creature), All Is Dust (colored; our colored permanents too)
             let mut opts: Vec<(i32, C, &str)> = Vec::new();
             for &c in self.hand.iter() {
                 let cc = self.cd(c);
                 let ok = match cc.name.as_str() {
                     "Beast Within" => true,
                     "Wear Down" | "Voracious Varmint" => !t.creature(),
-                    "Lizard, Connors's Curse" => t.creature(),
+                    "Lizard, Connors's Curse" | "Kenrith's Transformation" => t.creature(),
                     "All Is Dust" => t.colored(),
                     _ => false,
                 };
@@ -740,7 +740,13 @@ impl Game {
                         if cc.name == "Voracious Varmint" {
                             self.pay(1, 0);
                         }
-                        self.gy.push(c);
+                        if cc.name == "Kenrith's Transformation" {
+                            // an aura we control, on their creature (now a vanilla 3/3 Elk); draw a card
+                            self.enchantments.push(Perm::new(c, false));
+                            self.draw();
+                        } else {
+                            self.gy.push(c);
+                        }
                         if cc.name == "All Is Dust" {
                             // every colored permanent we control goes too (Shigeki to the command zone)
                             let gone: Vec<C> = self.creatures.iter().chain(&self.enchantments).chain(&self.artifacts)

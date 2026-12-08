@@ -457,6 +457,11 @@ Chasm -0.050 / -0.061, Crop Rotation -0.066 / -0.072, Spore Frog -0.069 / -0.090
 turn to infinite can't count games a fog keeps you alive in past turn 12. Glacial Chasm vs a Forest, casual, rule,
 20k paired: combat deaths 12.9% -> 12.2%, not infinite by turn 12 13.9% -> 13.2%, mean +0.043 turns slower.
 
+Ominous Cemetery vs Kenrith's Transformation (now also an answer to creature must-answers, drawing a card) vs a
+Forest in its slot, rule pilot, 20k paired games: Kenrith is slower than Cemetery everywhere (goldfish +0.027, casual
++0.060, high +0.066, cEDH +0.060; cast as a cantrip instead of held: +0.014 / +0.033, not significant). Most of the
+gap is that Cemetery is a land. A Forest is level with Cemetery (-0.02 to +0.00, not significant in the pods).
+
 Before removal modes and the combat rework (destroy-only removal, combat deterministic): planner high 7.81, cEDH 9.78.
 Keeper only on the combo turn was worse in both (7.99 and 10.02): playing Keeper early stays right. Interaction
 cards against a blank (high power, rule pilot): Ominous Cemetery +0.075, Voracious Varmint +0.066, Beast Within
