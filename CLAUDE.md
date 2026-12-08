@@ -4,7 +4,7 @@ Goldfish simulator for the Shigeki, Jukai Visionary EDH deck in `decklist.txt` (
 average turn the deck makes infinite mana, so decklists can be compared. User-facing docs: `README.md`.
 
 **This repository is a fork** (JeppeHagedorn/gex-solver) of auxermen/shigeki-solver at `833e122`. Its owner's list
-is `decklist_gex.txt` (v5 since 2026-12-07, v4 before; the analysis and its history are in FINDINGS.md; maybeboard `maybeboard_gex.txt`, not a deck: no commander); `decklist.txt` is upstream's
+is `decklist_gex.txt` (v6 since 2026-12-08: v5 with a 37th Forest for Time of Need; the analysis and its history are in FINDINGS.md; maybeboard `maybeboard_gex.txt`, not a deck: no commander); `decklist.txt` is upstream's
 list and still the reference for the baseline table below. Fork changes are listed in README "Changes in this
 fork". In this cloud container cargo *is* on the PATH (the PowerShell note below is upstream's Windows setup).
 
@@ -34,6 +34,9 @@ fork". In this cloud container cargo *is* on the PATH (the PowerShell note below
   Gift for Road of Return / Evolution Charm: rule −0.015, planner −0.008 ± 0.003 / −0.009 ± 0.004.
 - `tools/hand_stats.py` (traces record `first7` / `kept` in the game's stats map) and `tools/dash_data.py` build the
   deck-stats dashboard's data (`data/dash/`).
+- Puzzles: `tools/puzzles.py` -> `data/puzzles/<deck>.json`, viewer Puzzles mode (`PZ`, `decoratePuzzle`, mana
+  tracker `PZ.mana`), `/api/puzzles` in viz.py, `d.puzzles` in site.json. `ComboRes::loop_steps` (`loop_breakdown`
+  in solver.rs, same arithmetic as the candidate search; sums to `net_per_loop`) is in `combo_json`.
 - `tools/categories.py`: deck-composition local search over Goldwyn's categories (−1 of A, +1 of B; screen on one
   seed block, confirm the best 3 on another).
 - `extra_recursion(r, used)`: the other slots of a multi-target regrowth (slots, `land_slots`, `fetch_modes`) after
@@ -161,9 +164,9 @@ Rust one was checked game-for-game against it, viewer snapshots included.)
   | `python3 -m shigeki_sim decklist.txt -n 10000 --seed 1 --no-mc --no-plan` (< 1 s) | 6.440 (fork; upstream 6.447) |
   | `python3 -m shigeki_sim decklist.txt -n 10000 --seed 1 --no-mc` (~25 s) | 6.032 (fork; upstream 6.034) |
   | `python3 -m shigeki_sim decklist.txt -n 2000 --seed 11` (Monte Carlo, ~10 s + calibration) | 5.767 (upstream; not re-run in the fork) |
-  | `python3 -m shigeki_sim decklist_gex.txt -n 10000 --seed 1 --no-mc --no-plan` | 6.168 (`--protect`: 9.167) |
-  | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 1 --no-mc` | 5.643 |
-  | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 11` | 5.378 |
+  | `python3 -m shigeki_sim decklist_gex.txt -n 10000 --seed 1 --no-mc --no-plan` | 6.185 (`--protect`: 9.108) |
+  | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 1 --no-mc` | 5.671 |
+  | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 11` | 5.361 |
 
   (Fork moves on decklist.txt: Kenrith's Transformation held as blank, multi-target recursion -0.014.)
 

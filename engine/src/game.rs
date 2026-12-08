@@ -314,6 +314,7 @@ pub fn combo_json(r: &ComboRes) -> serde_json::Value {
         "czc": r.czc, "untappers": r.untappers, "shigeki_regrowth": r.shigeki_regrowth,
         "extra_regrowths": r.extra_regrowths, "keeper": r.keeper, "equipment": r.equipment,
         "net_per_loop": r.net_per_loop, "line": r.line, "turn": r.turn,
+        "loop_steps": r.loop_steps.iter().map(|(t, v)| serde_json::json!([t, v])).collect::<Vec<_>>(),
     });
     if let Some(t) = &r.tutored {
         v["tutored"] = serde_json::json!(t);

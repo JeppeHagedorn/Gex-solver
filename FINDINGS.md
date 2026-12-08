@@ -88,6 +88,11 @@ measured for three extra mill cards. Options measured on the way: cutting Overgr
 gains nothing (Overgrowth is the best bigger ramp); Time of Need alone for Far Wanderings −0.011 / −0.014;
 Return of the Mole Man → Dredger's Insight is the best upgrade inside the mill slots (about −0.027, planner).
 
+## v6 (main list since 2026-12-08)
+
+v5 with Time of Need cut for a 37th Forest (plenty of tutors; Time of Need only finds Shang-Chi or Dosan). Same
+seeds: planner 5.660 → 5.644 (−0.016 ± 0.022), Monte Carlo 5.389 → 5.379 (−0.010 ± 0.032): as fast or a hair faster.
+
 ## How we got there
 
 1. **Engine fixes and new card models** (see README, "Changes in this fork"): Emerald Medallion and other support

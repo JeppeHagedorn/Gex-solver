@@ -320,10 +320,10 @@ Pilot changes (paired over the same seeds; rule = `--no-mc --no-plan`, planner =
 
 | `decklist_gex.txt` | mean turn |
 |---|---|
-| rule, `-n 10000 --seed 1 --no-mc --no-plan` | 6.168 (v5; v4 6.153; the starting list 6.413) |
-| rule, same, `--protect` | 9.167 |
-| planner, `-n 2000 --seed 1 --no-mc` | 5.643 (v4 5.621; starting list 5.821) |
-| Monte Carlo, `-n 2000 --seed 11` | 5.378 (v4 5.378; starting list 5.524) |
+| rule, `-n 10000 --seed 1 --no-mc --no-plan` | 6.185 (v6; v5 6.168; v4 6.153; the starting list 6.413) |
+| rule, same, `--protect` | 9.108 |
+| planner, `-n 2000 --seed 1 --no-mc` | 5.671 (v5 5.643; v4 5.621; starting list 5.821) |
+| Monte Carlo, `-n 2000 --seed 11` | 5.361 (v5 5.378; v4 5.378; starting list 5.524) |
 
 Options added here: `--black-permanents N` (Reap returns up to N cards; default 0, Reap is blank) and `--protect`
 (a combo only counts with Dosan the Falling Leaf on the battlefield or Veil of Summer in hand; before going off the
@@ -401,6 +401,13 @@ answer shows the loop the solver found (untapper, the card that regrows Shigeki,
 untapper, Keeper, haste, any setup Channel or tutor) and the engine's plays. "No" positions are the turn before a
 win, when the closest loop falls a few mana short. Filters: all, frankenstein lines, hard ones. The score is kept per
 deck in the browser. "Open the game" replays the whole game (planner pilot, Monte Carlo off).
+
+A **mana tracker** sits above the question: it starts from the floating mana, a click on a card in hand, graveyard or
+the command zone pays its printed cost (green first for {G}, generic from colorless first), buttons add an untap of
+basics / Forests / all lands (Keepers on the battlefield counted), pay a Channel for any X, and adjust by one; Undo,
+Reset and a running log. The answer shows the solver's **loop ledger**: the mana each part of one loop adds or costs
+(Channel's {G}{G}, {2} per card it returns, each untap minus its untapper, each regrowth), summing to the net per
+loop. The game viewer's combo panel shows the same ledger on the winning step.
 
     python3 tools/puzzles.py decklist_gex.txt -n 4000     # data/puzzles/decklist_gex.json (360 puzzles)
 

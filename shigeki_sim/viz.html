@@ -154,6 +154,18 @@ details summary { cursor: pointer; color: var(--ink-2); font-size: 12px; }
 .pz-plays { margin: 6px 0 0 18px; padding: 0; color: var(--ink-2); font-size: 13px; } .pz-plays li { margin: 2px 0; }
 .pz-note { color: var(--ink-2); font-size: 13px; margin-top: 8px; }
 .pz-side select { margin-top: 6px; }
+.mt { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; background: var(--panel-2); }
+.mt-pool { font-size: 20px; font-weight: 700; margin-right: 10px; }
+.mt-pool.neg { color: var(--k-keeper); }
+.mt-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+.mt-row .btn { padding: 4px 9px; font-size: 13px; }
+.mt-row input { width: 46px; }
+.mt-log { margin: 8px 0 0 18px; padding: 0; font-size: 12px; color: var(--ink-2); max-height: 160px; overflow: auto; }
+.mt-hint { font-size: 12px; color: var(--ink-3); margin-top: 6px; }
+.mt-active [data-card] { cursor: copy; }
+.pz-ledger { border-collapse: collapse; margin-top: 6px; font-size: 13px; }
+.pz-ledger td { padding: 2px 8px 2px 0; vertical-align: top; } .pz-ledger td.n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.pz-ledger tr.tot td { border-top: 1px solid var(--line); }
 .steps li.pz-right::before { content: "✓ "; color: var(--ok); } .steps li.pz-wrong::before { content: "✗ "; color: var(--k-keeper); }
 .loading { opacity: .5; }
 
@@ -371,6 +383,7 @@ function optsQuery() {
 }
 async function load(url) {
   PZ = null;
+  $("#view").classList.remove("mt-active");
   document.body.classList.add("loading");
   try {
     GAME = await getJSON(url + (url.includes("?") ? "&" : "?") + optsQuery());
@@ -466,6 +479,7 @@ function render() {
   const status = st.result
     ? `<div class="status ok">INFINITE: ${esc(st.result.line)} · Shigeki returned by ${esc(st.result.shigeki_regrowth)}${st.result.extra_regrowths.length ? " · extras: " + esc(st.result.extra_regrowths.join(", ")) : ""}${st.result.keeper ? " · Keeper " + esc(st.result.keeper) : ""}${st.result.equipment ? " · " + esc(st.result.equipment) : ""}${st.result.setup ? " · " + esc(st.result.setup) : ""}${st.result.tutored ? " · tutored " + esc(st.result.tutored) : ""} · nets ${st.result.net_per_loop} per loop</div>`
     : `<div class="status">${esc(d.blocker || "not checked yet")}</div>`;
+  const ledger = st.result && st.result.loop_steps ? `<table class="pz-ledger">${st.result.loop_steps.map(([t, v]) => `<tr><td class="n">${v > 0 ? "+" : ""}${v}</td><td>${esc(t)}</td></tr>`).join("")}</table>` : "";
   const best = (!st.result && d.best_loop) ? `<div>Closest loop: ${esc(d.best_loop)} (net ${d.best_net} per iteration)</div>` : "";
 
   $("#view").innerHTML = `
@@ -490,6 +504,7 @@ function render() {
     <div class="zone diag wide">
       <h3>Combo check</h3>
       ${status}
+      ${ledger}
       <div class="checks">
         <div>${yn(untappers.length)} Untapper: ${untappers.length ? esc(untappers.join(", ")) : "none in hand/graveyard"}</div>
         <div>${yn(regrowths.length)} Regrowths: ${regrowths.length ? esc(regrowths.join(", ")) : "none"}</div>
@@ -593,6 +608,8 @@ async function startPuzzles() {
 function showPuzzle() {
   const list = pzList(), p = list[PZ.i];
   PZ.choice = null;
+  const pool = p.state.pool;
+  PZ.mana = { g: pool.g, c: pool.c + pool.spawns, log: [] };
   GAME = { steps: [p.state], commander_uid: PZ.data.commander_uid, seed: p.seed, turn: null, mulligans: 0, max_turns: 12 };
   idx = 0;
   renderPuzzleSidebar(); render();
@@ -638,6 +655,69 @@ async function pzOpenGame() {
   const t = GAME.steps.findIndex((s, i) => i > h && s.text.startsWith("tap everything"));
   go(t > 0 ? t : Math.max(0, h));
 }
+// floating-mana tracker: pay costs by clicking cards, add untaps, undo
+function parseCost(cost) {
+  let g = 0, gen = 0;
+  for (const m of (cost || "").matchAll(/\{([^}]+)\}/g)) {
+    const t = m[1];
+    if (t === "G") g++; else if (/^\d+$/.test(t)) gen += +t; else if (t !== "X") gen++;  // other symbols: 1 generic
+  }
+  return { g, gen };
+}
+function mtApply(label, dg, dc) {
+  const m = PZ.mana;
+  m.log.push({ label, g: m.g, c: m.c });
+  m.g += dg; m.c += dc;
+  renderTracker();
+}
+function mtPay(label, g, gen) {  // green for {G}; generic from colorless first, then green
+  const m = PZ.mana, fromC = Math.min(Math.max(m.c, 0), gen);
+  const parts = [g ? `${g} G` : "", gen ? `${gen} generic` : ""].filter(Boolean).join(" + ");
+  mtApply(`${label}: pays ${parts}`, -g - (gen - fromC), -fromC);
+}
+function mtUndo() { const m = PZ.mana, e = m.log.pop(); if (e) { m.g = e.g; m.c = e.c; } renderTracker(); }
+function mtReset() { const pool = GAME.steps[0].pool; PZ.mana = { g: pool.g, c: pool.c + pool.spawns, log: [] }; renderTracker(); }
+function renderTracker() {
+  const box = document.getElementById("mt");
+  if (!box || !PZ) return;
+  const m = PZ.mana, st = GAME.steps[0], pr = st.prod;
+  box.innerHTML = `<div><span class="mt-pool ${m.g < 0 || m.c < 0 ? "neg" : ""}">${m.g} G · ${m.c} C</span><span class="muted">floating · ${m.g + m.c} total</span></div>
+    <div class="mt-row">
+      <button class="btn" data-mt="basics">Untap basics +${pr.basics}</button>
+      <button class="btn" data-mt="forests">Untap Forests +${pr.forests}</button>
+      <button class="btn" data-mt="all">Untap all lands +${pr.all}</button>
+      <label>Channel X <input type="number" id="mtX" min="0" value="2"></label><button class="btn" data-mt="channel">Channel</button>
+    </div>
+    <div class="mt-row">
+      <button class="btn" data-mt="g+">+1 G</button><button class="btn" data-mt="g-">−1 G</button>
+      <button class="btn" data-mt="c+">+1 C</button><button class="btn" data-mt="c-">−1 C</button>
+      <button class="btn" data-mt="undo">Undo</button><button class="btn" data-mt="reset">Reset</button>
+    </div>
+    <div class="mt-hint">Click a card in hand, graveyard or the command zone to pay its printed cost (Emerald Medallion's discount and Shigeki's tax: adjust with ±1). Untaps count Keepers already on the battlefield; for one cast this turn, add its Forests with +1 G.</div>
+    ${m.log.length ? `<ol class="mt-log">${m.log.map((e, i) => `<li>${esc(e.label)} → ${i + 1 < m.log.length ? `${m.log[i + 1].g} G · ${m.log[i + 1].c} C` : `${m.g} G · ${m.c} C`}</li>`).join("")}</ol>` : ""}`;
+  box.querySelectorAll("[data-mt]").forEach((b) => b.onclick = () => {
+    const k = b.dataset.mt;
+    if (k === "basics") mtApply(`untap basics +${pr.basics}`, pr.basics, 0);
+    else if (k === "forests") mtApply(`untap Forests +${pr.forests}`, pr.forests, 0);
+    else if (k === "all") mtApply(`untap all lands +${pr.all}`, pr.all, 0);  // counted as green: nonbasic colorless lands are rare here
+    else if (k === "channel") { const x = Math.max(0, +$("#mtX").value || 0); mtPay(`Channel Shigeki X=${x}`, 2, 2 * x); }
+    else if (k === "g+") mtApply("+1 G", 1, 0); else if (k === "g-") mtApply("−1 G", -1, 0);
+    else if (k === "c+") mtApply("+1 C", 0, 1); else if (k === "c-") mtApply("−1 C", 0, -1);
+    else if (k === "undo") mtUndo(); else if (k === "reset") mtReset();
+  });
+}
+document.addEventListener("click", (e) => {
+  if (!PZ || !PZ.mana) return;
+  const el = e.target.closest("[data-card]");
+  if (!el || !el.closest(".zone") || el.closest(".diag")) return;
+  const name = el.dataset.card, c = META && META.cards[name];
+  if (!c) return;
+  if (name.startsWith("Shigeki")) { const t = GAME.steps[0].shigeki.tax || 0; return mtPay(`cast Shigeki${t ? ` (tax ${2 * t})` : ""}`, 1, 1 + 2 * t); }
+  const { g, gen } = parseCost(c.cost);
+  if (!g && !gen) return;  // lands and free cards: nothing to pay
+  mtPay(`cast ${name}`, g, gen);
+});
+
 function decoratePuzzle() {
   const p = pzList()[PZ.i], answered = PZ.choice !== null;
   const head = document.querySelector(".stephead");
@@ -647,7 +727,8 @@ function decoratePuzzle() {
   if (act) act.textContent = "Can you go infinite this turn? Find the line, then answer.";
   const diag = document.querySelector(".zone.diag");
   if (!diag) return;
-  let html = "<h3>Your call</h3>";
+  let html = `<h3>Mana tracker</h3><div class="mt" id="mt"></div><h3>Your call</h3>`;
+  document.querySelector("#view").classList.add("mt-active");
   if (!answered) {
     html += `<div class="pz-q"><button class="btn primary" id="pzYes">Yes, there's a line (y)</button><button class="btn" id="pzNo">No, not this turn (n)</button></div>
       <div class="pz-note">Count what an untap gives (the stats above), what Shigeki's Channel can return, and which regrowths can re-buy an untapper in the loop.</div>`;
@@ -662,6 +743,10 @@ function decoratePuzzle() {
         ${li(p.frankenstein ? "Frankenstein: extra regrowths re-buy the untapper" : "Extra regrowths", (r.extra_regrowths || []).join(", "))}
         ${li("Keeper of Progenitus", r.keeper)}${li("Haste", r.equipment)}${li("Setup first", r.setup)}${li("Tutor", r.tutored)}
         ${li("Channel to the command zone", r.czc)}</ul>`;
+      if (r.loop_steps && r.loop_steps.length) {
+        let run = 0;
+        html += `<div class="pz-note">Mana per loop, as the solver counts it:</div><table class="pz-ledger">${r.loop_steps.map(([t, v]) => { run += v; return `<tr><td class="n">${v > 0 ? "+" : ""}${v}</td><td>${esc(t)}</td></tr>`; }).join("")}<tr class="tot"><td class="n">${run > 0 ? "+" : ""}${run}</td><td>net per loop: positive means each round leaves mana over, so it repeats forever</td></tr></table>`;
+      }
       if (p.frankenstein) html += `<div class="pz-note">Each loop: Channel Shigeki for the untapper and the regrowths, cast them, and let the extra regrowths bring the untapper back so it untaps the lands more than once per Shigeki.</div>`;
     } else {
       html += `<div>${esc(p.blocker || "No loop starts.")}</div><div class="pz-note">Closest loop: ${esc(p.best_loop)} (${p.best_net} mana per iteration).</div>`;
@@ -670,6 +755,7 @@ function decoratePuzzle() {
     html += `<div class="pz-q" style="margin-top:10px"><button class="btn primary" id="pzNext2">Next puzzle ▶</button><button class="btn" id="pzGame">Open the game (seed ${p.seed}, planner pilot)</button></div>`;
   }
   diag.innerHTML = html;
+  renderTracker();
   const on = (id, f) => { const el = document.getElementById(id); if (el) el.onclick = f; };
   on("pzYes", () => pzAnswer(true)); on("pzNo", () => pzAnswer(false));
   on("pzNext", () => pzNext(1)); on("pzNext2", () => pzNext(1)); on("pzPrev", () => pzNext(-1)); on("pzGame", pzOpenGame);

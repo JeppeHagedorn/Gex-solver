@@ -19,6 +19,8 @@ pub struct ComboRes {
     pub keeper: Option<String>,
     pub equipment: Option<String>,
     pub net_per_loop: i32,
+    /// the loop's mana, one entry per part (text, mana it adds or costs per iteration); the entries sum to net_per_loop
+    pub loop_steps: Vec<(String, i32)>,
     pub line: String,
     pub tutored: Option<String>,
     pub setup: Option<String>,
@@ -97,6 +99,54 @@ pub fn productions_c(keepers: i32, c: &Counts) -> Prod {
 
 pub fn productions(g: &Game, keepers: i32) -> Prod {
     productions_c(keepers, &land_counts(g))
+}
+
+/// The per-iteration mana of a found loop, part by part, with the same arithmetic as the candidate search
+/// (find_combo): Channel's {G}{G}, {2} per card the Channel returns, each untap's production minus the untapper's
+/// cost (and the equip for Llanowar Druid), and each regrowth's cost. Only for the result shown to people.
+fn loop_breakdown(g: &Game, k0: i32, counts: &Counts, cand: &Cand) -> Vec<(String, i32)> {
+    let cd = |c: C| g.cd(c);
+    let cost = |c: C| g.spell_cost(cd(c));
+    let st = &cand.setup;
+    let keepers = k0 + if st.ksrc.is_some() { 1 } else { 0 };
+    let prod = productions_c(keepers, counts);
+    let what = |u: C| -> (i32, &'static str) {
+        let uc = cd(u);
+        if uc.kind == Kind::Druid {
+            (prod.forests, "Forests")
+        } else {
+            match uc.p.what {
+                What::Basics => (prod.basics, "basic lands"),
+                What::Forests => (prod.forests, "Forests"),
+                What::All => (prod.all, "lands"),
+            }
+        }
+    };
+    let keep = if keepers > 0 { format!(" (Keeper x{keepers})") } else { String::new() };
+    let untap = |u: C| -> (String, i32) {
+        let (p, w) = what(u);
+        let eq = if cd(u).kind == Kind::Druid { st.eq_cost.unwrap_or(0) } else { 0 };
+        let eqs = if eq > 0 { format!(", equip {eq}") } else { String::new() };
+        (format!("untap {w} +{p}{keep}, cast {} -{}{eqs}", cd(u).name, cost(u)), p - cost(u) - eq)
+    };
+    let mut out: Vec<(String, i32)> = vec![("Channel Shigeki: {G}{G}".to_string(), -2)];
+    for &u in cand.s.iter() {
+        let (t, v) = untap(u);
+        out.push((format!("{}: Channel returns it {{2}}, {t}", cd(u).name), v - 2));
+    }
+    out.push((format!("{} returns Shigeki to hand: Channel returns it {{2}}, cast -{}", cd(cand.r0).name, cost(cand.r0)),
+              -cost(cand.r0) - 2));
+    if let Some(u) = cand.r0_druid {
+        let (t, v) = untap(u);
+        out.push((format!("{} 2nd slot re-buys {}: {t}", cd(cand.r0).name, cd(u).name), v));
+    }
+    for &(r, u) in cand.extras.iter() {
+        let (t, v) = untap(u);
+        out.push((format!("{} re-buys {}: Channel returns it {{2}}, cast -{}, {t}", cd(r).name, cd(u).name, cost(r)),
+                  v - cost(r) - 2));
+    }
+    debug_assert_eq!(out.iter().map(|x| x.1).sum::<i32>(), cand.net);
+    out
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Default)]
@@ -620,6 +670,7 @@ fn find_combo_raw(g: &Game, mut diag: Option<&mut Diag>) -> Option<ComboRes> {
                 Src::Bf => "bf",
             };
             let frank = !cand.extras.is_empty() || cand.r0_druid.is_some() || cand.s.len() > 1;
+            let loop_steps = loop_breakdown(g, k0, &counts, cand);
             return Some(ComboRes {
                 czc: czc_desc,
                 untappers: pieces.clone(),
@@ -637,6 +688,7 @@ fn find_combo_raw(g: &Game, mut diag: Option<&mut Diag>) -> Option<ComboRes> {
                 },
                 equipment: st.eq_card.map(|e| format!("{} from {}", cd(e).name, src_name(st.eq_src.unwrap()))),
                 net_per_loop: cand.net,
+                loop_steps,
                 line: pieces.join("+") + if frank { " (frankenstein)" } else { "" },
                 tutored: None,
                 setup: None,

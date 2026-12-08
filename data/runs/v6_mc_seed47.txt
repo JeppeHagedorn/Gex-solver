@@ -1,0 +1,56 @@
+  free mulligan (new 7): expected turn 6.18
+
+=== decklist_gex_v5.txt  (4000 games)
+mean turn to infinite: 5.389 ± 0.023 (95% CI)   median: 5   sd: 0.74
+turn   %games   cumulative
+   3     0.0%      0.0%  
+   4     7.4%      7.4%  ####
+   5    53.4%     60.8%  ###########################
+   6    32.8%     93.5%  ################
+   7     5.8%     99.4%  ###
+   8     0.5%     99.9%  
+   9     0.1%    100.0%  
+  10     0.0%    100.0%  
+  11     0.0%    100.0%  
+  12     0.0%    100.0%  
+combo lines:
+   46.5%  Llanowar Druid (frankenstein)
+   10.9%  Llanowar Druid
+   10.5%  Early Harvest+Llanowar Druid (frankenstein)
+    8.6%  Llanowar Druid+Rude Awakening (frankenstein)
+    5.8%  Early Harvest
+    5.5%  Early Harvest (frankenstein)
+    3.9%  Early Harvest+Rude Awakening (frankenstein)
+    3.3%  Rude Awakening
+won off a tutor this turn: 43.0%
+mulligans: 0: 41.1%, 1: 34.6%, 2: 18.4%, 3: 4.8%, 4: 1.0%, 5: 0.1%, 6: 0.0%
+Monte Carlo: 4.6 card choices/game, rules overridden in 29%; mulligan decisions overridden in 29%; 755 rollouts/game
+  free mulligan (new 7): expected turn 6.16
+
+=== decklist_gex.txt  (4000 games)
+mean turn to infinite: 5.379 ± 0.023 (95% CI)   median: 5   sd: 0.73
+turn   %games   cumulative
+   4     7.1%      7.1%  ####
+   5    54.8%     61.9%  ###########################
+   6    31.8%     93.7%  ################
+   7     5.7%     99.4%  ###
+   8     0.5%    100.0%  
+   9     0.1%    100.0%  
+  10     0.0%    100.0%  
+  11     0.0%    100.0%  
+  12     0.0%    100.0%  
+combo lines:
+   46.6%  Llanowar Druid (frankenstein)
+   12.2%  Llanowar Druid
+    9.9%  Early Harvest+Llanowar Druid (frankenstein)
+    8.3%  Llanowar Druid+Rude Awakening (frankenstein)
+    5.5%  Early Harvest (frankenstein)
+    5.1%  Early Harvest
+    3.8%  Rude Awakening (frankenstein)
+    3.7%  Early Harvest+Rude Awakening (frankenstein)
+won off a tutor this turn: 45.4%
+mulligans: 0: 39.8%, 1: 34.4%, 2: 18.9%, 3: 6.0%, 4: 0.9%, 5: 0.1%
+Monte Carlo: 4.4 card choices/game, rules overridden in 28%; mulligan decisions overridden in 30%; 738 rollouts/game
+
+=== comparison (vs first list)
+decklist_gex.txt: -0.010 turns (faster), ±0.032 -> NOT significant (run more games)
