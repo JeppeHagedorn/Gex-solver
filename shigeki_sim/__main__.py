@@ -64,6 +64,11 @@ def summarize(path, results, max_turns):
               f"{100 * st['overrides'] / max(1, st['decisions']):.0f}%; mulligan decisions overridden in "
               f"{100 * st['mulligan overrides'] / max(1, st['mulligan decisions']):.0f}%; "
               f"{st['rollouts'] / n:.0f} rollouts/game")
+    if "opp removal" in st:
+        print("opponents, per game: " + ", ".join(
+            f"{k[4:]} {st[k] / n:.2f}" for k in ("opp counters", "opp stifles", "opp instant removal", "opp removal",
+                                                 "opp wipes", "opp gy hate", "opp threats")))
+        print(f"lost to combat damage: {100 * st['opp lost to combat'] / n:.1f}%")
     return mean, se
 
 

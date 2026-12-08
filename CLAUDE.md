@@ -43,6 +43,14 @@ fork". In this cloud container cargo *is* on the PATH (the PowerShell note below
   disruption), `a_answer` (action 27, first in `step_skip`), Cursed Totem / Null Rod in `float_all` / `can_activate`.
   No RNG draw without `--pod`: goldfish games are unchanged. Presets in `shigeki_sim/interaction.py`; mulligan cache
   keys on them; tools take `--pod` / `--interact`.
+  Removal modes (`Rm`: destroy / exile / bounce / edict; `spot_mode`, `removal_spell`, `shigeki_leaves`; Shigeki on
+  the battlefield is a removal target, score 40) and lumpy combat (`attack` chance, per-game `opp.power`, per-attack
+  swing; mean stays `damage`). `run_position` op `opp_turn` runs `opp_end_turn` (tests). Sim stats carry
+  `opp ...` counts; the CLI prints them and "lost to combat damage". Pod baselines (v6): rule 10k casual 7.584,
+  high 8.823, cEDH 10.647; planner 6k 6.814, 8.045, 9.985.
+- Fixed with the pods (goldfish never reached them): `determinize` clamps `known_bottom` to the library (milled
+  down past the mulligan bottoms: slice panic), and haste spins check equip + spin with
+  `can_pay_equip_and_ability` (equip can't use `pool_a`: Delighted Halfling's mana; pay panic).
 - `tools/categories.py`: deck-composition local search over Goldwyn's categories (−1 of A, +1 of B; screen on one
   seed block, confirm the best 3 on another).
 - `extra_recursion(r, used)`: the other slots of a multi-target regrowth (slots, `land_slots`, `fetch_modes`) after

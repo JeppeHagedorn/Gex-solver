@@ -616,7 +616,8 @@ impl Game {
 
     pub fn determinize(&mut self) {
         crate::prof!(19);
-        let k = self.known_bottom;
+        // the bottomed cards can be gone (a long game: drawn or milled down to them)
+        let k = self.known_bottom.min(self.library.len());
         let t = self.library.len().saturating_sub(self.known_top).max(k);
         let known: Vec<C> = self.library[t..].to_vec();
         let mut mid: Vec<C> = self.library[k..t].to_vec();
@@ -791,6 +792,14 @@ impl Game {
 
     pub fn can_pay_ability(&self, gen: i32, green: i32) -> bool {
         self.pool_g + self.pool_a >= green && self.total() + self.pool_a >= gen + green
+    }
+
+    /// An equip (never paid with `pool_a`) plus an ability (`pool_a` first).
+    fn can_pay_equip_and_ability(&self, eq: i32, gen: i32, green: i32) -> bool {
+        let ag = self.pool_a.min(green);
+        let an = (self.pool_a - ag).min(gen);
+        let (g, n) = (green - ag, gen - an);
+        self.pool_g >= g && self.pool_g - g + self.pool_c + self.spawns >= n + eq
     }
 
     pub fn pay_ability(&mut self, gen: i32, green: i32) {
@@ -2988,7 +2997,7 @@ impl Game {
         if self.sz == Zone::Hand && self.can_pay(eq + self.shigeki_gen() + 2, 1) {
             self.cast_shigeki();
         }
-        if self.sz == Zone::Bf && !self.can_activate() && self.can_pay_ability(eq + self.shigeki_gen() + 2, 1) {
+        if self.sz == Zone::Bf && !self.can_activate() && self.can_pay_equip_and_ability(eq, self.shigeki_gen() + 2, 1) {
             self.pay(eq, 0);
             self.s_hasted = true;
             lg!(self, "equip haste to Shigeki");
@@ -3009,7 +3018,7 @@ impl Game {
     /// With mana to equip and activate but not to recast: equip and spin anyway (dig 4 cards; Shigeki ends in
     /// hand, where the combo starts from anyway). Mana left floating would be lost at end of turn.
     fn haste_spin_no_recast(&mut self, eq: i32) -> bool {
-        if self.sz != Zone::Bf || self.can_activate() || !self.can_pay_ability(eq + 1, 1) {
+        if self.sz != Zone::Bf || self.can_activate() || !self.can_pay_equip_and_ability(eq, 1, 1) {
             return false;
         }
         self.pay_ability(1, 1); // activation first: the equip's generic must not spend its green
@@ -4979,6 +4988,10 @@ pub fn run_position(db: &'static Db, opts: &'static Opts, pos: &serde_json::Valu
             "check" => json!(g.check()),
             "float_all" => {
                 g.float_all();
+                Value::Null
+            }
+            "opp_turn" => {
+                g.opp_end_turn();
                 Value::Null
             }
             "set" => {

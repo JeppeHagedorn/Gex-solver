@@ -41,7 +41,7 @@ def ensure_built(quiet=False):
         print("building the Rust engine (cargo build --release) ...")
     r = subprocess.run([cargo, "build", "--release"], cwd=CRATE, capture_output=True, text=True)
     if r.returncode != 0:
-        raise RuntimeError("cargo build failed:\n" + r.stderr[-4000:])
+        raise RuntimeError("cargo build failed:\n" + r.stderr[-20000:])
 
 
 def card_json(c, opts=None):
@@ -68,7 +68,7 @@ def run(req):
     ensure_built()
     r = subprocess.run([str(BIN)], input=json.dumps(req), capture_output=True, text=True, encoding="utf-8")
     if r.returncode != 0:
-        raise RuntimeError(f"engine failed ({req.get('task')}):\n" + r.stderr[-4000:])
+        raise RuntimeError(f"engine failed ({req.get('task')}):\n" + r.stderr[-20000:])
     return json.loads(r.stdout)
 
 

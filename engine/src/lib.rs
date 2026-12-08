@@ -145,6 +145,14 @@ fn play_one(db: &'static Db, opts: &'static Opts, seed: u64, record: bool, snaps
         Some(s) => s.stats.iter().map(|(k, v)| (k.to_string(), json!(v))).collect(),
         None => serde_json::Map::new(),
     };
+    if opts.inter.is_some() {
+        const K: [&str; 8] = ["opp counters", "opp stifles", "opp instant removal", "opp removal", "opp wipes",
+            "opp gy hate", "opp threats", "opp lost to combat"];
+        for (k, v) in K.iter().zip(g.opp.stats) {
+            stats.insert(k.to_string(), json!(v));
+        }
+        stats.insert("opp life".into(), json!(g.life));
+    }
     if record {
         let uid = |c: &u16| db.cards[*c as usize].uid;
         stats.insert("first7".into(), json!(g.first7.iter().map(uid).collect::<Vec<_>>()));

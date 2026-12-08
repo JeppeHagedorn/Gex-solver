@@ -7,6 +7,7 @@
 //! piece; the pilot then looks for another line with what is left. Dosan the Falling Leaf stops all of it; Veil of
 //! Summer (cast in response) stops counters and blue/black removal.
 //!
+//! Removal destroys, exiles, bounces or is an edict (rates in the config); Shigeki on the battlefield can be hit.
 //! On their turns: targeted removal on our best permanent, board wipes, graveyard hate, discard, mill, combat damage
 //! (life 40; Spore Frog, Elephant Grass, Glacial Chasm help) and must-answer permanents: Rest in Peace, Rule of Law,
 //! Liesa (lose life on each spell), Cursed Totem, Null Rod, Thalia. While one is out, the combos it stops don't count;
@@ -31,14 +32,26 @@ pub struct InterCfg {
     /// combat damage each opponent deals per turn from `damage_from` on (growing by a quarter each turn)
     pub damage: f64,
     pub damage_from: i32,
+    /// chance an opponent attacks us on a given turn (the damage when they do is `damage / attack`, times their
+    /// board's strength this game, 0.5-1.5, and a 0.5-1.5 swing per attack: lumpy, same mean)
+    pub attack: f64,
     pub life: i32,
+    /// how removal removes (the rest destroys: dies, -X/-X): spot removal exiles / bounces / is an edict (we
+    /// sacrifice our least valuable creature, tokens first); wipes exile (Farewell, half the time our graveyard
+    /// too) / bounce (overloaded Cyclonic Rift). Instant removal at the combo uses the spot split.
+    pub removal_exile: f64,
+    pub removal_bounce: f64,
+    pub removal_edict: f64,
+    pub wipe_exile: f64,
+    pub wipe_bounce: f64,
 }
 
 impl Default for InterCfg {
     fn default() -> Self {
         InterCfg {
             opponents: 3, removal: 0.0, wipe: 0.0, gy_hate: 0.0, discard: 0.0, mill: 0.0, threat: 0.0, counter: 0.0,
-            stifle: 0.0, instant_removal: 0.0, damage: 0.0, damage_from: 4, life: 40,
+            stifle: 0.0, instant_removal: 0.0, damage: 0.0, damage_from: 4, attack: 1.0, life: 40, removal_exile: 0.0,
+            removal_bounce: 0.0, removal_edict: 0.0, wipe_exile: 0.0, wipe_bounce: 0.0,
         }
     }
 }
@@ -86,7 +99,38 @@ pub struct OppState {
     /// nonland permanents on the battlefield at the start of our turn (to find what we cast this turn)
     start: Vec<C>,
     pub stats: [i32; 8], // counters, stifles, instant removals, removals, wipes, gy hate, threats, combat losses
+    /// each opponent's board strength this game (drawn on their first attack)
+    power: Vec<f64>,
 }
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Rm {
+    Destroy,
+    Exile,
+    Bounce,
+    Edict,
+}
+
+impl Rm {
+    fn verb(self) -> &'static str {
+        match self {
+            Rm::Destroy => "destroys",
+            Rm::Exile => "exiles",
+            Rm::Bounce => "bounces",
+            Rm::Edict => "edict: we sacrifice",
+        }
+    }
+}
+
+/// What a removal spell aims at: a card on the battlefield, or Shigeki.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Tgt {
+    Card(C),
+    Shigeki,
+}
+
+/// Shigeki on the battlefield, to opponents
+const SHIGEKI_SCORE: i32 = 40;
 
 const COUNTER: usize = 0;
 const STIFLE: usize = 1;
@@ -131,6 +175,86 @@ impl Game {
 
     fn nonland_bf(&self) -> Vec<C> {
         self.creatures.iter().chain(&self.artifacts).chain(&self.enchantments).filter_map(|p| p.card).collect()
+    }
+
+    fn spot_mode(&mut self, cfg: &InterCfg) -> Rm {
+        let x = self.rng().random();
+        if x < cfg.removal_exile {
+            Rm::Exile
+        } else if x < cfg.removal_exile + cfg.removal_bounce {
+            Rm::Bounce
+        } else if x < cfg.removal_exile + cfg.removal_bounce + cfg.removal_edict {
+            Rm::Edict
+        } else {
+            Rm::Destroy
+        }
+    }
+
+    fn tgt_name(&self, t: Tgt) -> String {
+        match t {
+            Tgt::Card(c) => self.cd(c).name.clone(),
+            Tgt::Shigeki => self.cd(self.cmd).name.clone(),
+        }
+    }
+
+    /// Shigeki leaves the battlefield: bounced to hand; else the command zone (to the graveyard instead when it
+    /// died and a regrowth in hand can bring it back, as after its own Channel).
+    fn shigeki_leaves(&mut self, how: Rm) {
+        let cmd = self.cd(self.cmd);
+        self.sz = match how {
+            Rm::Bounce => Zone::Hand,
+            Rm::Exile => Zone::Cz,
+            _ if self.hand.iter().any(|&c| self.cd(c).kind == Kind::Regrowth && regrowth_ok(self.cd(c), cmd)) => Zone::Gy,
+            _ => Zone::Cz,
+        };
+        self.s_sick = false;
+        self.s_hasted = false;
+    }
+
+    /// Edict: our least valuable creature (tokens first; Shigeki counts). None: we control no creature.
+    fn edict_victim(&self) -> Option<Option<Tgt>> {
+        if self.creatures.iter().any(|p| p.card.is_none()) {
+            return Some(None); // a token: nothing of ours is lost
+        }
+        let best = self.creatures.iter().filter_map(|p| p.card).map(|c| (self.threat_score(c), Tgt::Card(c)))
+            .chain((self.sz == Zone::Bf).then_some((SHIGEKI_SCORE, Tgt::Shigeki)))
+            .min_by_key(|x| x.0)?;
+        Some(Some(best.1))
+    }
+
+    /// Remove a target from the battlefield, `how`. Edicts are resolved by the caller (victim chosen first).
+    fn remove_tgt(&mut self, t: Tgt, how: Rm) {
+        match t {
+            Tgt::Shigeki => self.shigeki_leaves(how),
+            Tgt::Card(c) => {
+                self.remove_perm(c);
+                match how {
+                    Rm::Exile => self.exile.push(c),
+                    Rm::Bounce => self.hand.push(c),
+                    _ => self.gy.push(c),
+                }
+            }
+        }
+    }
+
+    /// One removal spell at `t` (or an edict): returns what it took, for the log.
+    fn removal_spell(&mut self, t: Tgt, how: Rm) -> String {
+        if how == Rm::Edict {
+            return match self.edict_victim() {
+                Some(Some(v)) => {
+                    self.remove_tgt(v, Rm::Edict);
+                    format!("edict: we sacrifice {}", self.tgt_name(v))
+                }
+                Some(None) => {
+                    let i = self.creatures.iter().position(|p| p.card.is_none()).unwrap();
+                    self.creatures.remove(i);
+                    "edict: we sacrifice a token".to_string()
+                }
+                None => "edict: nothing to sacrifice".to_string(),
+            };
+        }
+        self.remove_tgt(t, how);
+        format!("{} {}", how.verb(), self.tgt_name(t))
     }
 
     /// Start of our turn: what each opponent holds up, and what is already on the battlefield.
@@ -254,12 +378,12 @@ impl Game {
             }
             match kind {
                 REMOVAL => {
-                    let i = creature.unwrap();
-                    let p = self.creatures.remove(i);
-                    let c = p.card.unwrap();
-                    self.gy.push(c);
+                    let c = self.creatures[creature.unwrap()].card.unwrap();
+                    let cfg = self.cfg().unwrap();
+                    let how = self.spot_mode(cfg);
+                    let what = self.removal_spell(Tgt::Card(c), how);
                     self.opp.stats[2] += 1;
-                    lg!(self, "opponent {} removes {} in response to the combo", o + 1, self.cd(c).name);
+                    lg!(self, "opponent {} in response to the combo: {}", o + 1, what);
                 }
                 STIFLE => {
                     let k = r.untappers.len() as i32 + 1 + r.extra_regrowths.len() as i32;
@@ -325,32 +449,49 @@ impl Game {
         for o in 0..cfg.opponents {
             if self.roll(cfg.removal) {
                 let best = self.nonland_bf().into_iter().filter(|&c| self.threat_score(c) >= 30)
-                    .max_by_key(|&c| self.threat_score(c));
-                if let Some(c) = best {
-                    self.remove_perm(c);
-                    self.gy.push(c);
+                    .map(|c| (self.threat_score(c), Tgt::Card(c)))
+                    .chain((self.sz == Zone::Bf).then_some((SHIGEKI_SCORE, Tgt::Shigeki)))
+                    .max_by_key(|x| x.0);
+                if let Some((_, t)) = best {
+                    let how = self.spot_mode(cfg);
+                    let what = self.removal_spell(t, how);
                     self.opp.stats[3] += 1;
-                    lg!(self, "opponent {}: removal on {}", o + 1, self.cd(c).name);
+                    lg!(self, "opponent {}: removal, {}", o + 1, what);
                 }
             }
             if self.roll(cfg.wipe) {
-                let all = self.rng().random() < 0.25;
-                let gone: Vec<C> = self.creatures.iter().filter_map(|p| p.card).collect();
+                let x = self.rng().random();
+                let how = if x < cfg.wipe_exile { Rm::Exile } else if x < cfg.wipe_exile + cfg.wipe_bounce { Rm::Bounce } else { Rm::Destroy };
+                // a destroy wipe hits only creatures 3 times in 4; Farewell and Cyclonic Rift take everything
+                let all = how != Rm::Destroy || self.rng().random() < 0.25;
+                let mut gone: Vec<C> = self.creatures.iter().filter_map(|p| p.card).collect();
                 self.creatures.clear();
-                self.gy.extend_from_slice(&gone);
-                let mut what = "creatures";
                 if all {
-                    let more: Vec<C> = self.artifacts.iter().chain(&self.enchantments).filter_map(|p| p.card).collect();
+                    gone.extend(self.artifacts.iter().chain(&self.enchantments).filter_map(|p| p.card));
                     self.artifacts.clear();
                     self.enchantments.clear();
-                    self.gy.extend_from_slice(&more);
-                    what = "nonland permanents";
+                }
+                match how {
+                    Rm::Exile => self.exile.extend_from_slice(&gone),
+                    Rm::Bounce => self.hand.extend_from_slice(&gone),
+                    _ => self.gy.extend_from_slice(&gone),
                 }
                 if self.sz == Zone::Bf {
-                    self.sz = Zone::Cz;
+                    self.shigeki_leaves(how);
+                }
+                let mut gy_too = "";
+                if how == Rm::Exile && self.rng().random() < 0.5 {
+                    self.rip_exile();
+                    gy_too = " and our graveyard";
                 }
                 self.opp.stats[4] += 1;
-                lg!(self, "opponent {}: board wipe (all {})", o + 1, what);
+                let what = match how {
+                    Rm::Exile => "exile",
+                    Rm::Bounce => "bounce",
+                    _ => "destroy",
+                };
+                lg!(self, "opponent {}: board wipe ({} all {}{})", o + 1, what,
+                    if all { "nonland permanents" } else { "creatures" }, gy_too);
             }
             if self.roll(cfg.gy_hate) {
                 if self.rng().random() < 0.75 {
@@ -399,7 +540,17 @@ impl Game {
                 }
             }
             if cfg.damage > 0.0 && self.turn >= cfg.damage_from {
-                let mut dmg = (cfg.damage * (1.0 + 0.25 * (self.turn - cfg.damage_from) as f64)).round() as i32;
+                while self.opp.power.len() <= o {
+                    let f = 0.5 + self.rng().random();
+                    self.opp.power.push(f);
+                }
+                let attack = cfg.attack.clamp(0.01, 1.0);
+                if !self.roll(attack) {
+                    continue;
+                }
+                let swing = 0.5 + self.rng().random();
+                let mean = cfg.damage * (1.0 + 0.25 * (self.turn - cfg.damage_from) as f64);
+                let mut dmg = (mean / attack * self.opp.power[o] * swing).round() as i32;
                 if self.on_bf("Glacial Chasm") {
                     dmg = 0;
                 } else if self.on_bf("Elephant Grass") {

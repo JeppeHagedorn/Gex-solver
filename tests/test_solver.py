@@ -939,6 +939,31 @@ def test_pod_must_answer_permanents_stop_the_combo_until_answered():
     assert out[-1]["value"] is True and g.after["opp_threats"] == []  # answered with Beast Within, then off
     assert any(c[1] == "Beast Within" for c in g.after["gy"])
 
+def test_pod_removal_modes():
+    from shigeki_sim.interaction import config
+    # removal=1 on our best permanent, once per opponent (one opponent here)
+    def pos(**kw):
+        g = state(6, creatures=["Llanowar Druid"], hand=["Regrowth"])
+        g.opts = Opts(interaction=config("casual", ",".join(f"{k}={v}" for k, v in
+                      dict(dict(removal=1, wipe=0, gy_hate=0, discard=0, mill=0, threat=0, damage=0, opponents=1), **kw).items())))
+        g.run({"op": "opp_turn"})
+        return g.after
+    names = lambda zone: [c[1] for c in zone]
+    a = pos(removal_exile=1, removal_bounce=0, removal_edict=0)
+    assert "Llanowar Druid" in names(a["exile"]) and not a["creatures"]
+    a = pos(removal_exile=0, removal_bounce=1, removal_edict=0)
+    assert "Llanowar Druid" in names(a["hand"])
+    a = pos(removal_exile=0, removal_bounce=0, removal_edict=0)
+    assert "Llanowar Druid" in names(a["gy"])
+    # Shigeki on the battlefield is a target too: destroyed with a regrowth in hand -> graveyard
+    g = state(6, hand=["Regrowth"])
+    g.sz = "bf"
+    g.opts = Opts(interaction=config("casual", "removal=1,wipe=0,gy_hate=0,discard=0,mill=0,threat=0,damage=0,"
+                                     "opponents=1,removal_exile=0,removal_bounce=0,removal_edict=0"))
+    g.run({"op": "opp_turn"})
+    assert g.after["shigeki"]["zone"] == "gy"
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_"):
