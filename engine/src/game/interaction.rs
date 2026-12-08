@@ -44,6 +44,11 @@ pub struct InterCfg {
     pub removal_edict: f64,
     pub wipe_exile: f64,
     pub wipe_bounce: f64,
+    /// opponents keep a removal spell that found no target worth it (up to 2 each) and use it on the next one;
+    /// off: a removal roll without a target is wasted
+    pub removal_hold: bool,
+    /// how much opponents want a card gone, by name, over the built-in scores (e.g. a lightning rod)
+    pub fear: std::collections::HashMap<String, i32>,
 }
 
 impl Default for InterCfg {
@@ -51,7 +56,8 @@ impl Default for InterCfg {
         InterCfg {
             opponents: 3, removal: 0.0, wipe: 0.0, gy_hate: 0.0, discard: 0.0, mill: 0.0, threat: 0.0, counter: 0.0,
             stifle: 0.0, instant_removal: 0.0, damage: 0.0, damage_from: 4, attack: 1.0, life: 40, removal_exile: 0.0,
-            removal_bounce: 0.0, removal_edict: 0.0, wipe_exile: 0.0, wipe_bounce: 0.0,
+            removal_bounce: 0.0, removal_edict: 0.0, wipe_exile: 0.0, wipe_bounce: 0.0, removal_hold: false,
+            fear: Default::default(),
         }
     }
 }
@@ -103,6 +109,8 @@ pub struct OppState {
     power: Vec<f64>,
     /// Glacial Chasm on the battlefield (kept out of `lands`: it makes no mana) and its age counters
     pub chasm: Option<(C, i32)>,
+    /// removal each opponent is holding (`removal_hold`)
+    stock: Vec<i32>,
     /// the land drop is saved for Glacial Chasm, played at the end of the turn
     chasm_drop: bool,
 }
@@ -151,6 +159,9 @@ impl Game {
 
     /// How much an opponent wants this card gone.
     pub fn threat_score(&self, c: C) -> i32 {
+        if let Some(f) = self.cfg().and_then(|cfg| cfg.fear.get(&self.cd(c).name)) {
+            return *f;
+        }
         match self.cd(c).kind {
             Kind::Druid => 100,
             Kind::ShangChi => 90,
@@ -524,12 +535,25 @@ impl Game {
             }
         }
         for o in 0..cfg.opponents {
-            if self.roll(cfg.removal) {
+            let mut fire = self.roll(cfg.removal);
+            if cfg.removal_hold {
+                while self.opp.stock.len() <= o {
+                    self.opp.stock.push(0);
+                }
+                if fire {
+                    self.opp.stock[o] = (self.opp.stock[o] + 1).min(2);
+                }
+                fire = self.opp.stock[o] > 0;
+            }
+            if fire {
                 let best = self.nonland_bf().into_iter().filter(|&c| self.threat_score(c) >= 30)
                     .map(|c| (self.threat_score(c), Tgt::Card(c)))
                     .chain((self.sz == Zone::Bf).then_some((SHIGEKI_SCORE, Tgt::Shigeki)))
                     .max_by_key(|x| x.0);
                 if let Some((_, t)) = best {
+                    if cfg.removal_hold {
+                        self.opp.stock[o] -= 1;
+                    }
                     let how = self.spot_mode(cfg);
                     let what = self.removal_spell(t, how);
                     self.opp.stats[3] += 1;

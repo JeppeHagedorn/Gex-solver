@@ -8,7 +8,10 @@ each other), averaged over turns: it starts on `damage_from` and grows a quarter
 kills us around turn 9 and high power around turn 10.
 
 These defaults are judgement calls about typical play at each level, not measured data: tune them with
-`--interact key=value,...` (e.g. `--interact counter=0.3,gy_hate=0.1`).
+`--interact key=value,...` (e.g. `--interact counter=0.3,gy_hate=0.1`). `removal_hold=1`: opponents keep a removal
+spell that found no target worth it (up to 2) for the next one. `fear=Card Name:60|Other:40`: how much opponents want
+a card gone (built-in: Llanowar Druid 100, Shang-Chi 90, Keeper 85, Dosan 80, haste equipment 70, Elixir 60, Sol
+Ring / mox 55, Medallion 50, Joraga 45, dorks 35; removal needs 30, retro counters 50).
 """
 from __future__ import annotations
 
@@ -38,11 +41,16 @@ def config(pod: str | None, overrides: str | None = None) -> dict | None:
         return None
     if pod not in PRESETS:
         raise SystemExit(f"--pod: one of {', '.join(PRESETS)}")
-    cfg = dict(PRESETS[pod], opponents=3, life=40)
+    cfg = dict(PRESETS[pod], opponents=3, life=40, removal_hold=False, fear={})
     for item in filter(None, (overrides or "").split(",")):
         k, v = item.split("=")
         k = k.strip()
         if k not in cfg:
             raise SystemExit(f"--interact: unknown key {k} (keys: {', '.join(sorted(cfg))})")
-        cfg[k] = type(cfg[k])(float(v)) if isinstance(cfg[k], (int, float)) else v
+        if k == "fear":  # fear=Aftermath Analyst:60|Sol Ring:20 (how much opponents want the card gone)
+            cfg[k] = {n.strip(): int(x) for n, x in (e.rsplit(":", 1) for e in v.split("|") if e)}
+        elif isinstance(cfg[k], bool):
+            cfg[k] = v.strip().lower() in ("1", "true", "yes")
+        else:
+            cfg[k] = type(cfg[k])(float(v)) if isinstance(cfg[k], (int, float)) else v
     return cfg

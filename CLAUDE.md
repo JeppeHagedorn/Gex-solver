@@ -53,6 +53,8 @@ fork". In this cloud container cargo *is* on the PATH (the PowerShell note below
   `a_answer` saves the land drop (`chasm_drop`, played in `opp_end_turn`), Crop Rotation fetches it in the damage
   step when `pool_g` >= 1 is left over (unspent mana = an untapped land), `sac_land` for the ETB / Crop's cost,
   upkeep in `opp_begin_turn`, Hierarch can't attack. Snapshot key `chasm` (age); position `set` takes `life`.
+  `InterCfg::removal_hold` (opponents' removal stock, `opp.stock`, max 2) and `fear` (name -> score, overrides
+  `threat_score`); Python `--interact removal_hold=1,fear=Name:60|Other:40`. Both off by default.
 - Fixed with the pods (goldfish never reached them): `determinize` clamps `known_bottom` to the library (milled
   down past the mulligan bottoms: slice panic), and haste spins check equip + spin with
   `can_pay_equip_and_ability` (equip can't use `pool_a`: Delighted Halfling's mana; pay panic).

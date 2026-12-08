@@ -462,6 +462,14 @@ Forest in its slot, rule pilot, 20k paired games: Kenrith is slower than Cemeter
 +0.060, high +0.066, cEDH +0.060; cast as a cantrip instead of held: +0.014 / +0.033, not significant). Most of the
 gap is that Cemetery is a land. A Forest is level with Cemetery (-0.02 to +0.00, not significant in the pods).
 
+Lightning rods: `--interact removal_hold=1` (opponents keep a removal spell that found no target worth it, up to two,
+for the next one) and `fear=Card Name:60|Other:40` (how much opponents want a card gone; built-in: Llanowar Druid 100,
+Shang-Chi 90, Keeper 85, Dosan 80, haste equipment 70, Elixir 60, Sol Ring / mox 55, Medallion 50, Joraga 45, dorks
+35; removal needs 30). Aftermath Analyst in Elephant Grass's slot, rule pilot, 20k paired: opponents treating it as
+the scariest thing on board (fear 95) vs ignoring it (5) is worth -0.016 to -0.023 turns (casual and high, holding
+removal or not): removal aimed at us is too rare (0.6-1.3 a game) for a decoy to save much. Elephant Grass itself
+was worth more than that against combat: combat deaths 13.8% -> 11.8% (casual), 19.7% -> 16.7% (high).
+
 Before removal modes and the combat rework (destroy-only removal, combat deterministic): planner high 7.81, cEDH 9.78.
 Keeper only on the combo turn was worse in both (7.99 and 10.02): playing Keeper early stays right. Interaction
 cards against a blank (high power, rule pilot): Ominous Cemetery +0.075, Voracious Varmint +0.066, Beast Within
