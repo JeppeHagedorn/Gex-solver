@@ -392,6 +392,21 @@ Elixir; 40 lands, 43 counting Bala Ged / Traverse / Analyze):
 | `decklist_gex_optimized.txt` | 5.573 (−0.250 ± 0.031) | 5.327 (−0.204 ± 0.033) |
 | `decklist_other.txt` (a third player's list; 18 blanks here) | 6.006 (+0.183 ± 0.035) | 5.638 (+0.106 ± 0.037) |
 
+## Combo puzzles (viewer: **Puzzles**)
+
+Positions from simulated games of `decklist_gex.txt` (planner pilot), to practise spotting lines, frankenstein lines
+above all: the board at the start of a turn (land drop made, everything tapped and floating), and one question:
+can you go infinite this turn? "Yes" positions are turns the deck went infinite without needing a lucky reveal; the
+answer shows the loop the solver found (untapper, the card that regrows Shigeki, the extra regrowths that re-buy the
+untapper, Keeper, haste, any setup Channel or tutor) and the engine's plays. "No" positions are the turn before a
+win, when the closest loop falls a few mana short. Filters: all, frankenstein lines, hard ones. The score is kept per
+deck in the browser. "Open the game" replays the whole game (planner pilot, Monte Carlo off).
+
+    python3 tools/puzzles.py decklist_gex.txt -n 4000     # data/puzzles/decklist_gex.json (360 puzzles)
+
+The published site (`.github/workflows/pages.yml`, on every push to `main`) carries the puzzles of each deck that has
+a file in `data/puzzles/`.
+
 ## Adding / changing cards
 
 1. Put the card in a decklist and run `python3 tools/fetch_oracle.py yourlist.txt`. This adds its cost and type

@@ -59,8 +59,12 @@ def main():
                 print(f"mulligan table: {path}, max turns {turns}, Keeper only on combo turn {kco}")
                 t = calibrate_cached(path, o)
                 tables[f"{turns}|0|{int(kco)}"] = {str(k): v for k, v in t.items()}
-        decks.append({"name": path, "deck": [engine.card_json(c, o) for c in cards],
-                      "commander": engine.card_json(cmd), "tables": tables})
+        d = {"name": path, "deck": [engine.card_json(c, o) for c in cards],
+             "commander": engine.card_json(cmd), "tables": tables}
+        pz = ROOT / "data" / "puzzles" / (Path(path).stem + ".json")
+        if pz.exists():  # tools/puzzles.py
+            d["puzzles"] = json.loads(pz.read_text())
+        decks.append(d)
     cards = card_meta(loaded)
     for name, c in cards.items():
         imgs = oracle().get(name, {}).get("images") or {}

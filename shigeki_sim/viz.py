@@ -29,6 +29,7 @@ from .mulligan import calibrate_cached
 from .opts import Opts
 
 HTML = Path(__file__).with_name("viz.html")
+ROOT = Path(__file__).resolve().parent.parent
 IMG_DIR = Path(__file__).resolve().parent.parent / "data" / "images"
 IMG_SIZES = ("small", "normal")
 _img_lock = threading.Lock()
@@ -167,6 +168,12 @@ class Handler(BaseHTTPRequestHandler):
                 if data is None:
                     return self.send(404, json.dumps({"error": "no image"}))
                 return self.send(200, data, "image/jpeg", cache="max-age=604800")
+            if u.path == "/api/puzzles":
+                path = State.decks[int(q.get("deck", 0))][0]
+                f = ROOT / "data" / "puzzles" / (Path(path).stem + ".json")
+                if not f.exists():
+                    return self.send(404, json.dumps({"error": f"no puzzles for {path}: run python3 tools/puzzles.py {path}"}))
+                return self.send(200, f.read_bytes())
             if u.path == "/api/meta":
                 return self.send(200, json.dumps({"decks": [d[0] for d in State.decks], "cards": card_meta()}))
             deck_i = int(q.get("deck", 0))

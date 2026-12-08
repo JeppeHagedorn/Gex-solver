@@ -4,7 +4,7 @@ name: Viewer site
 
 on:
   push:
-    branches: [master]
+    branches: [main, master]
   workflow_dispatch:
 
 permissions:
@@ -31,7 +31,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Build the site (engine for WebAssembly, mulligan tables, page)
-        run: python3 tools/build_site.py
+        # the main list, the paper list it came from, v4 and upstream's list (each needs Monte Carlo mulligan tables)
+        run: python3 tools/build_site.py decklist_gex.txt decklist_gex_paper.txt decklist_gex_v4.txt decklist.txt
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

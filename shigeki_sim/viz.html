@@ -146,6 +146,15 @@ details summary { cursor: pointer; color: var(--ink-2); font-size: 12px; }
 #tip { position: fixed; z-index: 10; max-width: 270px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; box-shadow: 0 6px 24px rgba(0,0,0,.18); font-size: 12.5px; pointer-events: none; display: none; white-space: pre-wrap; }
 #tip .t { font-weight: 650; font-size: 13.5px; } #tip .m { color: var(--ink-2); margin: 2px 0 6px; }
 .err { color: var(--k-keeper); padding: 16px; }
+.pz-q { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.pz-q .btn { font-size: 15px; padding: 8px 14px; }
+.pz-verdict { font-weight: 700; font-size: 16px; margin-bottom: 8px; }
+.pz-verdict.right { color: var(--ok); } .pz-verdict.wrong { color: var(--k-keeper); }
+.pz-list { margin: 6px 0 0 18px; padding: 0; } .pz-list li { margin: 3px 0; }
+.pz-plays { margin: 6px 0 0 18px; padding: 0; color: var(--ink-2); font-size: 13px; } .pz-plays li { margin: 2px 0; }
+.pz-note { color: var(--ink-2); font-size: 13px; margin-top: 8px; }
+.pz-side select { margin-top: 6px; }
+.steps li.pz-right::before { content: "✓ "; color: var(--ok); } .steps li.pz-wrong::before { content: "✗ "; color: var(--k-keeper); }
 .loading { opacity: .5; }
 
 @media (max-width: 800px) {
@@ -174,6 +183,7 @@ details summary { cursor: pointer; color: var(--ink-2); font-size: 12px; }
       <label for="seed">Seed</label><input id="seed" class="seed" type="number" min="1">
       <button class="btn" id="loadSeed">Load</button>
       <button class="btn primary" id="newGame" title="n">New game</button>
+      <button class="btn" id="puzzleBtn" title="Is there an infinite line this turn? Positions from simulated games">Puzzles</button>
     </div>
     <div class="sep"></div>
     <div class="ctl">
@@ -313,6 +323,10 @@ async function staticApi(url) {
   const path = u.pathname.slice(u.pathname.lastIndexOf("/api/"));
   if (path === "/api/meta") return { decks: SITE.decks.map((d) => d.name), cards: SITE.cards };
   const d = SITE.decks[+(q.deck || 0)];
+  if (path === "/api/puzzles") {
+    if (!d.puzzles) throw new Error(`no puzzles for ${d.name} on this site`);
+    return d.puzzles;
+  }
   const opts = { ...SITE.opts, max_turns: +(q.max_turns || 12), mulligan: (q.mulligan || "1") === "1",
                  keeper_early: q.keeper_early === "1", mc: (q.mc || "1") === "1", plan: (q.plan || "1") === "1",
                  keeper_combo_only: q.keeper_combo_only === "1" };
@@ -356,6 +370,7 @@ function optsQuery() {
   return `deck=${$("#deck").value}&mulligan=${$("#mull").checked ? 1 : 0}&max_turns=${$("#maxT").value}&mc=${$("#mc").checked ? 1 : 0}&plan=${$("#plan").checked ? 1 : 0}&keeper_combo_only=${$("#kco").checked ? 1 : 0}`;
 }
 async function load(url) {
+  PZ = null;
   document.body.classList.add("loading");
   try {
     GAME = await getJSON(url + (url.includes("?") ? "&" : "?") + optsQuery());
@@ -518,6 +533,7 @@ function render() {
   $("#nextT").onclick = () => jumpTurn(1);
   $("#prev").disabled = $("#first").disabled = idx === 0;
   $("#next").disabled = $("#last").disabled = idx === g.steps.length - 1;
+  if (PZ) decoratePuzzle();
 }
 
 function go(i) {
@@ -544,6 +560,122 @@ function jumpTurn(dir) {
   go(Math.max(0, p));
 }
 
+// ---------------------------------------------------------------- puzzles: can you go infinite this turn?
+// data/puzzles/<deck>.json (tools/puzzles.py): positions from planner-pilot games at the start of a turn (land drop
+// made, everything tapped). "Yes": the turn the game went infinite (no random reveal needed); "No": the turn before.
+let PZ = null;
+const pzKey = () => "puzzles:" + (META ? META.decks[+$("#deck").value] : "");
+function pzStore() { try { return JSON.parse(localStorage.getItem(pzKey())) || {}; } catch (_) { return {}; } }
+function pzSave(s) { try { localStorage.setItem(pzKey(), JSON.stringify(s)); } catch (_) {} }
+function pzList() {
+  const f = PZ.filter, all = PZ.data.puzzles;
+  if (f === "frank") return all.filter((p) => !p.answer || p.frankenstein);
+  if (f === "hard") return all.filter((p) => p.answer && (p.extras >= 2 || p.result.setup || p.result.tutored || p.result.keeper));
+  if (f === "no") return all.filter((p) => !p.answer || p.plays.length);
+  return all;
+}
+async function startPuzzles() {
+  document.body.classList.add("loading");
+  try {
+    const data = await getJSON(`/api/puzzles?deck=${$("#deck").value}`);
+    let filter = "all"; try { filter = localStorage.getItem("puzzleFilter") || "all"; } catch (_) {}
+    PZ = { data, filter, i: 0, choice: null };
+    const st = pzStore(), list = pzList();
+    const firstOpen = list.findIndex((p) => !(p.id in st));
+    PZ.i = firstOpen < 0 ? 0 : firstOpen;
+    showPuzzle();
+  } catch (e) {
+    $("#view").innerHTML = `<div class="err">${esc(e.message)}</div>`;
+  } finally {
+    document.body.classList.remove("loading");
+  }
+}
+function showPuzzle() {
+  const list = pzList(), p = list[PZ.i];
+  PZ.choice = null;
+  GAME = { steps: [p.state], commander_uid: PZ.data.commander_uid, seed: p.seed, turn: null, mulligans: 0, max_turns: 12 };
+  idx = 0;
+  renderPuzzleSidebar(); render();
+}
+function renderPuzzleSidebar() {
+  const list = pzList(), st = pzStore();
+  const done = list.filter((p) => p.id in st), right = done.filter((p) => st[p.id]).length;
+  $("#summary").innerHTML = `<div class="big">Puzzle ${PZ.i + 1} / ${list.length}</div>
+    <div class="muted">Score ${right} / ${done.length}${done.length ? ` (${Math.round(100 * right / done.length)}%)` : ""} · ${esc(PZ.data.deck)}</div>
+    <div class="pz-side"><select id="pzFilter" aria-label="Puzzle set">
+      <option value="all">All puzzles</option><option value="frank">Frankenstein lines (and the no's)</option>
+      <option value="hard">Hard: 2+ extra regrowths, a setup, tutor or Keeper</option></select>
+    <button class="btn" id="pzExit">Back to games</button> <button class="btn" id="pzReset" title="Forget the score for this deck">Reset score</button></div>`;
+  $("#pzFilter").value = PZ.filter;
+  $("#pzFilter").onchange = (e) => { PZ.filter = e.target.value; try { localStorage.setItem("puzzleFilter", PZ.filter); } catch (_) {} PZ.i = 0; showPuzzle(); };
+  $("#pzExit").onclick = () => { PZ = null; load("/api/game"); };
+  $("#pzReset").onclick = () => { pzSave({}); renderPuzzleSidebar(); };
+  $("#steps").innerHTML = list.map((q, i) => {
+    const cls = (i === PZ.i ? "cur " : "") + (q.id in st ? (st[q.id] ? "pz-right" : "pz-wrong") : "");
+    return `<li data-pz="${i}" class="${cls}">Puzzle ${i + 1}: turn ${q.turn}</li>`;
+  }).join("");
+}
+function pzAnswer(yes) {
+  const p = pzList()[PZ.i];
+  PZ.choice = yes;
+  const st = pzStore();
+  if (!(p.id in st)) { st[p.id] = yes === p.answer; pzSave(st); }
+  renderPuzzleSidebar(); render();
+}
+function pzNext(d = 1) {
+  const n = pzList().length;
+  PZ.i = (PZ.i + d + n) % n;
+  showPuzzle();
+}
+async function pzOpenGame() {
+  const p = pzList()[PZ.i];
+  $("#mc").checked = false; $("#plan").checked = true; $("#mull").checked = true; $("#kco").checked = false; $("#maxT").value = 12;
+  optsDot();
+  PZ = null;
+  await load(`/api/game?seed=${p.seed}`);
+  if (!GAME) return;
+  const h = GAME.steps.findIndex((s) => s.text.startsWith(`=== TURN ${p.turn} ===`));
+  const t = GAME.steps.findIndex((s, i) => i > h && s.text.startsWith("tap everything"));
+  go(t > 0 ? t : Math.max(0, h));
+}
+function decoratePuzzle() {
+  const p = pzList()[PZ.i], answered = PZ.choice !== null;
+  const head = document.querySelector(".stephead");
+  if (head) head.innerHTML = `<button class="btn" id="pzPrev" title="←">◀ Previous</button><button class="btn primary" id="pzNext" title="→">Next puzzle ▶</button>
+    <span class="where">Puzzle ${PZ.i + 1} · turn ${p.turn} · land drop made, everything tapped</span><span class="kbd">y / n answer · ← → puzzles</span>`;
+  const act = document.querySelector(".action");
+  if (act) act.textContent = "Can you go infinite this turn? Find the line, then answer.";
+  const diag = document.querySelector(".zone.diag");
+  if (!diag) return;
+  let html = "<h3>Your call</h3>";
+  if (!answered) {
+    html += `<div class="pz-q"><button class="btn primary" id="pzYes">Yes, there's a line (y)</button><button class="btn" id="pzNo">No, not this turn (n)</button></div>
+      <div class="pz-note">Count what an untap gives (the stats above), what Shigeki's Channel can return, and which regrowths can re-buy an untapper in the loop.</div>`;
+  } else {
+    const right = PZ.choice === p.answer;
+    html += `<div class="pz-verdict ${right ? "right" : "wrong"}">${right ? "Right" : "Not quite"}: ${p.answer ? "yes, this turn goes infinite." : `no. The deck went infinite on turn ${p.won_turn}.`}</div>`;
+    if (p.answer) {
+      const r = p.result, li = (k, v) => v ? `<li><b>${k}:</b> ${esc(v)}</li>` : "";
+      html += `<div><b>${esc(r.line)}</b>, nets ${r.net_per_loop} mana per loop</div><ul class="pz-list">
+        ${li("Untapper", r.untappers.join(" + "))}
+        ${li("Shigeki comes back with", r.shigeki_regrowth)}
+        ${li(p.frankenstein ? "Frankenstein: extra regrowths re-buy the untapper" : "Extra regrowths", (r.extra_regrowths || []).join(", "))}
+        ${li("Keeper of Progenitus", r.keeper)}${li("Haste", r.equipment)}${li("Setup first", r.setup)}${li("Tutor", r.tutored)}
+        ${li("Channel to the command zone", r.czc)}</ul>`;
+      if (p.frankenstein) html += `<div class="pz-note">Each loop: Channel Shigeki for the untapper and the regrowths, cast them, and let the extra regrowths bring the untapper back so it untaps the lands more than once per Shigeki.</div>`;
+    } else {
+      html += `<div>${esc(p.blocker || "No loop starts.")}</div><div class="pz-note">Closest loop: ${esc(p.best_loop)} (${p.best_net} mana per iteration).</div>`;
+    }
+    if (p.plays.length) html += `<div class="pz-note">What the engine played next this turn:</div><ol class="pz-plays">${p.plays.map((t) => `<li>${esc(t.startsWith("***") ? "infinite" : t)}</li>`).join("")}</ol>`;
+    html += `<div class="pz-q" style="margin-top:10px"><button class="btn primary" id="pzNext2">Next puzzle ▶</button><button class="btn" id="pzGame">Open the game (seed ${p.seed}, planner pilot)</button></div>`;
+  }
+  diag.innerHTML = html;
+  const on = (id, f) => { const el = document.getElementById(id); if (el) el.onclick = f; };
+  on("pzYes", () => pzAnswer(true)); on("pzNo", () => pzAnswer(false));
+  on("pzNext", () => pzNext(1)); on("pzNext2", () => pzNext(1)); on("pzPrev", () => pzNext(-1)); on("pzGame", pzOpenGame);
+}
+$("#puzzleBtn").onclick = startPuzzles;
+
 // tooltip with oracle text
 const tip = $("#tip");
 document.addEventListener("mouseover", (e) => {
@@ -567,6 +699,15 @@ document.addEventListener("mousemove", (e) => {
 document.addEventListener("keydown", (e) => {
   if (e.target.matches("input, select") || !GAME) return;
   const k = e.key;
+  if (PZ) {
+    if (k === "y" && PZ.choice === null) pzAnswer(true);
+    else if (k === "n" && PZ.choice === null) pzAnswer(false);
+    else if (k === "ArrowRight") pzNext(1);
+    else if (k === "ArrowLeft") pzNext(-1);
+    else return;
+    e.preventDefault();
+    return;
+  }
   if (k === "ArrowRight" || k === "j") go(idx + 1);
   else if (k === "ArrowLeft" || k === "k") go(idx - 1);
   else if (k === "ArrowDown") jumpTurn(1);
@@ -577,7 +718,11 @@ document.addEventListener("keydown", (e) => {
   else return;
   e.preventDefault();
 });
-$("#steps").addEventListener("click", (e) => { const li = e.target.closest("li"); if (li) go(+li.dataset.i); });
+$("#steps").addEventListener("click", (e) => {
+  const li = e.target.closest("li");
+  if (!li) return;
+  if (PZ && li.dataset.pz !== undefined) { PZ.i = +li.dataset.pz; showPuzzle(); } else if (!PZ) go(+li.dataset.i);
+});
 $("#newGame").onclick = () => load("/api/game");
 $("#imgs").checked = IMG;
 $("#imgs").onchange = () => {
