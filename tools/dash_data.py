@@ -19,7 +19,7 @@ from shigeki_sim.cards import load_decklist, make_card  # noqa: E402
 from shigeki_sim.opts import Opts  # noqa: E402
 
 OUT = ROOT / "data" / "dash"
-HAND = "hand_stats_v5.json"
+HAND = "hand_stats_v6.json"
 CODE = {p: (ROOT / "tools" / p).read_text() for p in ("hand_stats.py", "doe_curves.py", "dash_data.py")}
 
 
@@ -197,13 +197,17 @@ def lists():
     names = {"decklist_gex.txt": None, "decklist_gex_v2.txt": "v2 (6-card change)",
              "decklist_gex_optimized.txt": "Optimized (search)", "decklist_other.txt": "Third player's list",
              "v_molt_skate.txt": "v3 (Skateboard over Molt Tender)",
-             "v_both.txt": "v3 − Rift Sower + Forest", "v4_road.txt": "v4, Road of Return in the Reap slot"}
+             "v_both.txt": "v3 − Rift Sower + Forest", "v4_road.txt": "v4, Road of Return in the Reap slot",
+             "decklist_gex_v5.txt": "skip"}
     rows = []
     for f, first in (("mc_lists_seed21.txt", "Previous list"), ("mc_v3_seed21.txt", "List before v3"),
-                     ("mc_v4_seed21.txt", "v4"), ("mc_v5_seed21.txt", "v5 (main list)")):
+                     ("mc_v4_seed21.txt", "v4"), ("mc_v5_seed21.txt", "v5"),
+                     ("mc_v6_seed21.txt", "v6 (main list)")):
         text = (ROOT / "data" / "runs" / f).read_text()
         for m in re.finditer(r"=== (\S+)\s+\((\d+) games\)\nmean turn to infinite: ([\d.]+) ± ([\d.]+)", text):
             base = m.group(1).split("/")[-1]
+            if names.get(base) == "skip":
+                continue  # v5 again (in the v6 run): already its own row
             rows.append({"list": names.get(base) or first, "games": int(m.group(2)),
                          "mean_turn": float(m.group(3)), "ci": float(m.group(4)), "run": f})
     write("lists", rows, ())
