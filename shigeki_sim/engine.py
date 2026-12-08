@@ -59,7 +59,7 @@ def opts_json(o):
             "keeper_early": o.keeper_early, "mulligan": o.mulligan, "mc": o.mc, "mc_rollouts": o.mc_rollouts,
             "mc_mulligan": o.mc_mulligan, "plan": o.plan, "plan_samples": o.plan_samples,
             "plan_horizon": o.plan_horizon, "keeper_combo_only": o.keeper_combo_only,
-            "mull_pilot": o.mull_pilot, "protect": o.protect,
+            "mull_pilot": o.mull_pilot, "protect": o.protect, "interaction": o.interaction,
             "mull_table": {str(k): v for k, v in o.mull_table.items()} if o.mull_table else None}
 
 

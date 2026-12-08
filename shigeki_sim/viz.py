@@ -26,6 +26,7 @@ import os
 from . import engine
 from .cards import load_decklist, oracle
 from .mulligan import calibrate_cached
+from .interaction import config as interaction_config
 from .opts import Opts
 
 HTML = Path(__file__).with_name("viz.html")
@@ -179,8 +180,9 @@ class Handler(BaseHTTPRequestHandler):
             deck_i = int(q.get("deck", 0))
             opts = Opts(max_turns=int(q.get("max_turns", 12)), mulligan=q.get("mulligan", "1") == "1",
                         keeper_early=q.get("keeper_early", "0") == "1", mc=q.get("mc", "1") == "1",
-                        plan=q.get("plan", "1") == "1", keeper_combo_only=q.get("keeper_combo_only", "0") == "1")
-            opts = with_table(deck_i, opts)
+                        plan=q.get("plan", "1") == "1", keeper_combo_only=q.get("keeper_combo_only", "0") == "1",
+                        interaction=interaction_config(q.get("pod", "none")))
+            opts = with_table(deck_i, opts) if not opts.interaction else dataclasses.replace(opts, mc_mulligan=False)
             if u.path == "/api/game":
                 seed = int(q["seed"]) if q.get("seed") else random.randrange(1, 10 ** 9)
                 return self.send(200, json.dumps(game_json(deck_i, seed, opts)))

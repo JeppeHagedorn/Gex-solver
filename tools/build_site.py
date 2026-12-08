@@ -69,7 +69,9 @@ def main():
     for name, c in cards.items():
         imgs = oracle().get(name, {}).get("images") or {}
         c["img"] = {k: imgs[k] for k in ("small", "normal") if imgs.get(k)}
-    site = {"decks": decks, "cards": cards, "opts": engine.opts_json(Opts()), "table_turns": list(TABLE_TURNS)}
+    from shigeki_sim.interaction import PRESETS
+    site = {"decks": decks, "cards": cards, "opts": engine.opts_json(Opts()), "table_turns": list(TABLE_TURNS),
+            "pods": PRESETS}
 
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)

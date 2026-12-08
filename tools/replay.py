@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from shigeki_sim import engine  # noqa: E402
 from shigeki_sim.mulligan import calibrate_cached  # noqa: E402
+from shigeki_sim.interaction import config as interaction_config  # noqa: E402
 from shigeki_sim.opts import Opts  # noqa: E402
 
 
@@ -32,13 +33,16 @@ def main():
     ap.add_argument("--max-turns", type=int, default=12)
     ap.add_argument("--protect", action="store_true")
     ap.add_argument("--black-permanents", type=int, default=0)
+    ap.add_argument("--pod", default="none", help="opponents interact: casual, high or cedh (shigeki_sim/interaction.py)")
+    ap.add_argument("--interact", default="", help="override --pod rates, e.g. counter=0.3")
     ap.add_argument("--diag", type=int, metavar="TURN", help="print the combo check's verdict after each step of TURN")
     ap.add_argument("--all", action="store_true", help="also print 'play land' / 'tap everything' steps")
     a = ap.parse_args()
 
     opts = Opts(max_turns=a.max_turns, mc=not a.no_mc, plan=not a.no_plan,
                 keeper_combo_only=a.keeper_combo_only, mulligan=not a.no_mulligan,
-                protect=a.protect, black_permanents=a.black_permanents)
+                protect=a.protect, black_permanents=a.black_permanents,
+                interaction=interaction_config(a.pod, a.interact))
     if opts.mc:  # same mulligan table as the viewer and CLI (cached in data/mulligan_tables.json)
         opts = dataclasses.replace(opts, mull_table=calibrate_cached(a.deck, opts, log=lambda *x: None))
     tr = engine.trace(a.deck, a.seed, opts, snaps=a.diag is not None)

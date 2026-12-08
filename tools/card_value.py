@@ -21,6 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from shigeki_sim import engine  # noqa: E402
 from shigeki_sim.cards import load_decklist, make_card  # noqa: E402
+from shigeki_sim.interaction import config as interaction_config  # noqa: E402
 from shigeki_sim.opts import Opts  # noqa: E402
 
 
@@ -42,9 +43,12 @@ def main():
     ap.add_argument("--jobs", type=int, default=0)
     ap.add_argument("--protect", action="store_true")
     ap.add_argument("--black-permanents", type=int, default=0)
+    ap.add_argument("--pod", default="none", help="opponents interact: casual, high or cedh (shigeki_sim/interaction.py)")
+    ap.add_argument("--interact", default="", help="override --pod rates, e.g. counter=0.3")
     a = ap.parse_args()
 
-    opts = Opts(mc=a.pilot == "mc", plan=a.pilot != "rule", protect=a.protect, black_permanents=a.black_permanents)
+    opts = Opts(mc=a.pilot == "mc", plan=a.pilot != "rule", protect=a.protect, black_permanents=a.black_permanents,
+                interaction=interaction_config(a.pod, a.interact))
     if a.pilot == "mc":
         from shigeki_sim.mulligan import calibrate_cached
         opts = dataclasses.replace(opts, mull_table=calibrate_cached(a.decklist, opts, log=lambda *x: None))

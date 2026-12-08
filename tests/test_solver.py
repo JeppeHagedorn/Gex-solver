@@ -26,6 +26,7 @@ class Pos:
         self.pool_g = self.pool_c = self.forests_floated = 0
         self.pool_a = self.pact_due = 0
         self.land_played = False
+        self.opp_threats = []
         self.opts = Opts()
         self.after = None
 
@@ -44,6 +45,7 @@ class Pos:
             "creatures": [dict(c, card=add(c["name"])) for c in self.creatures],
             "sz": self.sz, "tax": self.tax, "s_sick": self.s_sick, "turn": self.turn, "floated": self.floated,
             "pool_g": self.pool_g, "pool_c": self.pool_c, "pool_a": self.pool_a, "pact_due": self.pact_due,
+            "opp_threats": self.opp_threats,
             "forests_floated": self.forests_floated, "land_played": self.land_played,
         }
         req_ops = []
@@ -915,6 +917,27 @@ def test_rofellos_gift_is_the_cheapest_shigeki_regrowth_in_the_loop():
     assert find_combo(state(11, hand=["Early Harvest"], gy=["Rofellos's Gift"])) is not None
     assert find_combo(state(10, hand=["Early Harvest"], gy=["Rofellos's Gift"])) is None
     assert find_combo(state(11, hand=["Early Harvest"], gy=["Regrowth"])) is None
+
+
+def test_pod_must_answer_permanents_stop_the_combo_until_answered():
+    from shigeki_sim.interaction import config
+    def pos(*hand):
+        g = state(14, hand=["Early Harvest", *hand], gy=["Regrowth"])
+        g.opts = Opts(interaction=config("high"))
+        return g
+    g = pos()
+    assert g.run({"op": "check"})[-1]["value"] is True  # no opponent permanents: goes off
+    g = pos()
+    g.opp_threats = ["Rest in Peace"]
+    assert g.run({"op": "check"})[-1]["value"] is False  # graveyard loops are off
+    g = pos()
+    g.opp_threats = ["Cursed Totem"]
+    assert g.run({"op": "check"})[-1]["value"] is True  # Early Harvest line: no creature ability needed
+    g = pos("Beast Within")
+    g.opp_threats = ["Rule of Law"]
+    out = g.run({"op": "main_loop"}, {"op": "check"})
+    assert out[-1]["value"] is True and g.after["opp_threats"] == []  # answered with Beast Within, then off
+    assert any(c[1] == "Beast Within" for c in g.after["gy"])
 
 if __name__ == "__main__":
     for name, f in list(globals().items()):

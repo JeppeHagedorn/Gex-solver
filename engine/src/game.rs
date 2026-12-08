@@ -27,6 +27,8 @@ pub struct Opts {
     pub mull_pilot: u8,
     /// a combo only counts when protected: Dosan the Falling Leaf on the battlefield or Veil of Summer in hand
     pub protect: bool,
+    /// opponents who interact (`--pod`); None: goldfish
+    pub inter: Option<interaction::InterCfg>,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -461,6 +463,8 @@ pub struct Game {
     pub n_actions: i64,
     pub molt_probe: bool,
     support_held: Vec<C>,
+    pub life: i32,
+    pub opp: interaction::OppState,
 }
 
 macro_rules! lg {
@@ -471,6 +475,8 @@ macro_rules! lg {
         }
     };
 }
+
+pub mod interaction;
 
 impl Game {
     pub fn new(db: &'static Db, opts: &'static Opts, rng: PyRandom) -> Game {
@@ -528,6 +534,8 @@ impl Game {
             n_actions: 0,
             molt_probe: false,
             support_held: Vec::new(),
+            life: opts.inter.as_ref().map_or(40, |c| c.life),
+            opp: interaction::OppState::default(),
         }
     }
 
@@ -601,6 +609,8 @@ impl Game {
             n_actions: self.n_actions,
             molt_probe: self.molt_probe,
             support_held: self.support_held.clone(),
+            life: self.life,
+            opp: self.opp.clone(),
         }
     }
 
@@ -732,6 +742,7 @@ impl Game {
             "turn": self.turn, "text": text,
             "pool": {"g": self.pool_g, "c": self.pool_c, "spawns": self.spawns, "creature_abilities": self.pool_a},
             "pact_due": self.pact_due, "lost": self.lost,
+            "life": self.life, "opp_threats": self.opp.threats.iter().map(|t| t.name()).collect::<Vec<_>>(),
             "shigeki": {"zone": zone, "sick": self.s_sick, "hasted": self.s_hasted, "tax": self.tax},
             "hand": cns(&self.hand), "gy": cns(&self.gy), "exile": cns(&self.exile),
             "lib_n": self.library.len(), "lib_top": cns(&top),
@@ -1247,6 +1258,7 @@ impl Game {
         self.reserve_asked = false;
         self.support_held.clear();
         self.orb_untaps(untaps);
+        self.opp_begin_turn();
         // upkeep: suspend (iterate a snapshot, as Python's `for s in list(self.suspended)`)
         let snapshot: Vec<C> = self.suspended.iter().map(|s| s.0).collect();
         for c in snapshot {
@@ -1422,6 +1434,7 @@ impl Game {
             self.gy.push(c);
             lg!(self, "discard to hand size: {}", self.cd(c).name);
         }
+        self.opp_end_turn();
     }
 
     pub fn check(&mut self) -> bool {
@@ -1623,6 +1636,20 @@ impl Game {
                 }
             }
         }
+        if self.opts.inter.is_some() {
+            if let Some(r0) = res.clone() {
+                if let Some(why) = self.threat_blocks(&r0) {
+                    if !self.opp.block_logged {
+                        self.opp.block_logged = true;
+                        lg!(self, "a combo is there, but {} stops it", why);
+                    }
+                    return false;
+                }
+                if self.opp_protect_first() || self.opp_respond(&r0) {
+                    return self.check_once();
+                }
+            }
+        }
         if let Some(mut r) = res {
             r.turn = self.turn;
             let s = if self.tracing() { Some(self.combo_repr(&r)) } else { None };
@@ -1731,13 +1758,14 @@ impl Game {
     /// step() without the actions in `skip` (ids: 0..24 act(), 24 support, 25 Gift, 26 creature tutor).
     fn step_skip(&mut self, skip: &[usize]) -> Option<usize> {
         crate::prof!(23);
-        (24..27).chain(0..24).filter(|a| !skip.contains(a)).find(|&a| self.play(a))
+        (27..28).chain(24..27).chain(0..24).filter(|a| !skip.contains(a)).find(|&a| self.play(a))
     }
 
     /// One main-loop play by id: step_skip's ids, plus 100 aura_first and 101 mill_first.
     fn play(&mut self, a: usize) -> bool {
         match a {
             24 => self.a_support(),
+            27 => self.a_answer(),
             25 => self.a_gift(),
             26 => self.a_creature_tutor(),
             100 => self.aura_first(),
@@ -2133,9 +2161,10 @@ impl Game {
                 self.tap_land(card, bonus, Some(k), false);
             }
         }
+        let totem = self.totem();
         for i in 0..self.creatures.len() {
             let p = &self.creatures[i];
-            if (p.sick && !self.creature_haste()) || p.tapped || p.card.is_none() {
+            if totem || (p.sick && !self.creature_haste()) || p.tapped || p.card.is_none() {
                 continue;
             }
             let cc = self.cd(p.card.unwrap());
@@ -2161,9 +2190,10 @@ impl Game {
             }
             self.creatures[i].tapped = true;
         }
+        let null_rod = self.null_rod();
         for a in self.artifacts.iter_mut() {
             let cc = &self.db.cards[a.card.unwrap() as usize];
-            if matches!(cc.kind, Kind::Rock | Kind::Mox) && !a.tapped {
+            if !null_rod && matches!(cc.kind, Kind::Rock | Kind::Mox) && !a.tapped {
                 a.tapped = true;
                 if cc.p.green_mana {
                     self.pool_g += cc.p.mana;
@@ -2894,7 +2924,7 @@ impl Game {
 
     // --- Shigeki
     fn can_activate(&self) -> bool {
-        self.sz == Zone::Bf && (!self.s_sick || self.s_hasted || self.creature_haste())
+        self.sz == Zone::Bf && (!self.s_sick || self.s_hasted || self.creature_haste()) && !self.totem()
     }
 
     fn shigeki_activate(&mut self) {
@@ -4876,6 +4906,9 @@ pub fn run_position(db: &'static Db, opts: &'static Opts, pos: &serde_json::Valu
         g.pool_a = int(v, "pool_a", g.pool_a as i64);
         g.pact_due = int(v, "pact_due", g.pact_due as i64);
         g.spawns = int(v, "spawns", g.spawns as i64);
+        if let Some(ts) = v.get("opp_threats").and_then(|t| t.as_array()) {
+            g.opp.threats = ts.iter().filter_map(|t| t.as_str()).filter_map(interaction::Threat::from_name).collect();
+        }
         if v.get("forests_floated").is_some() {
             // that many tapped Forests whose mana was floated (their taps can still wait, e.g. for Keeper)
             let n = int(v, "forests_floated", 0) as usize;

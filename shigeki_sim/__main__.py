@@ -15,6 +15,7 @@ from collections import Counter
 from . import engine
 from .cards import load_decklist
 from .mulligan import calibrate_cached, describe_table
+from .interaction import config as interaction_config
 from .opts import Opts
 
 
@@ -89,6 +90,10 @@ def main():
                     help="a combo only counts with Dosan the Falling Leaf on the battlefield or Veil of Summer in hand")
     ap.add_argument("--black-permanents", type=int, default=0, metavar="N",
                     help="Reap returns up to N cards (black permanents of an opponent; default 0: Reap is blank)")
+    ap.add_argument("--pod", choices=("none", "casual", "high", "cedh"), default="none",
+                    help="opponents interact at this pod level (shigeki_sim/interaction.py; default none: goldfish)")
+    ap.add_argument("--interact", default="", metavar="KEY=VALUE,...",
+                    help="override --pod rates, e.g. counter=0.3,gy_hate=0.1")
     ap.add_argument("--plan-horizon", type=int, default=2,
                     help="planner scores plans by 'infinite within N turns', counting this one (default 2)")
     ap.add_argument("--plan-samples", type=int, default=48, help="sampled draws per plan (default 48; 12 is 4x faster for --no-mc, ~0.02 turns worse)")
@@ -98,7 +103,8 @@ def main():
                 hierarch_connect=a.hierarch_connect, mc=not a.no_mc, mc_rollouts=a.mc_rollouts,
                 mc_mulligan=not a.mc_rules_mulligan, plan=not a.no_plan, plan_horizon=a.plan_horizon,
                 keeper_combo_only=a.keeper_combo_only,
-                plan_samples=a.plan_samples, protect=a.protect, black_permanents=a.black_permanents)
+                plan_samples=a.plan_samples, protect=a.protect, black_permanents=a.black_permanents,
+                interaction=interaction_config(a.pod, a.interact))
 
     def deck_opts(path):
         if not opts.mc or not opts.mc_mulligan:

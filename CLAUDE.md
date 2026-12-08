@@ -37,6 +37,12 @@ fork". In this cloud container cargo *is* on the PATH (the PowerShell note below
 - Puzzles: `tools/puzzles.py` -> `data/puzzles/<deck>.json`, viewer Puzzles mode (`PZ`, `decoratePuzzle`, mana
   tracker `PZ.mana`), `/api/puzzles` in viz.py, `d.puzzles` in site.json. `ComboRes::loop_steps` (`loop_breakdown`
   in solver.rs, same arithmetic as the candidate search; sums to `net_per_loop`) is in `combo_json`.
+- Opponents (`--pod`, `Opts::inter: Option<InterCfg>`): `engine/src/game/interaction.rs` (child module of game, so
+  it sees private fields): `opp_begin_turn` (held responses), `opp_end_turn` (counters on permanents cast this turn,
+  then each opponent's events), `threat_blocks` + `opp_protect_first` + `opp_respond` in `check_once` (re-check after a
+  disruption), `a_answer` (action 27, first in `step_skip`), Cursed Totem / Null Rod in `float_all` / `can_activate`.
+  No RNG draw without `--pod`: goldfish games are unchanged. Presets in `shigeki_sim/interaction.py`; mulligan cache
+  keys on them; tools take `--pod` / `--interact`.
 - `tools/categories.py`: deck-composition local search over Goldwyn's categories (−1 of A, +1 of B; screen on one
   seed block, confirm the best 3 on another).
 - `extra_recursion(r, used)`: the other slots of a multi-target regrowth (slots, `land_slots`, `fetch_modes`) after

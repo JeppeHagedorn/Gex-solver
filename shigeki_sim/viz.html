@@ -214,6 +214,7 @@ details summary { cursor: pointer; color: var(--ink-2); font-size: 12px; }
       <label title="Mulligans and card choices decided by rollouts. The first game for a new decklist or engine version takes ~10 s to calibrate; after that it is cached. Untick for the faster rule-based pilot."><input type="checkbox" id="mc" checked> Monte Carlo pilot</label>
       <label><input type="checkbox" id="imgs" checked> card images</label>
       <label><input type="checkbox" id="mull" checked> mulligans</label>
+      <label for="pod" title="Opponents who interact: removal, wipes, counters, graveyard hate, stax, combat damage (shigeki_sim/interaction.py). Monte Carlo mulligans use the rules with opponents on.">opponents <select id="pod"><option value="none">none (goldfish)</option><option value="casual">casual</option><option value="high">high power</option><option value="cedh">cEDH</option></select></label>
       <label for="maxT">max turns <input id="maxT" class="turnin" type="number" value="12" min="2" max="30"></label>
       <label for="searchN" title="How many games Slow game / Fast game play at most before giving up. Blank: 5,000 with the Monte Carlo pilot, 50,000 without.">search up to <input id="searchN" class="searchin" type="number" min="1" step="1000" placeholder="auto"> games</label>
       <div class="hint">Changes apply to the next game.</div>
@@ -344,11 +345,13 @@ async function staticApi(url) {
   }
   const opts = { ...SITE.opts, max_turns: +(q.max_turns || 12), mulligan: (q.mulligan || "1") === "1",
                  keeper_early: q.keeper_early === "1", mc: (q.mc || "1") === "1", plan: (q.plan || "1") === "1",
-                 keeper_combo_only: q.keeper_combo_only === "1" };
+                 keeper_combo_only: q.keeper_combo_only === "1",
+                 interaction: q.pod && q.pod !== "none" && SITE.pods ? { ...SITE.pods[q.pod], opponents: 3, life: 40 } : null };
   let note = "";
+  if (opts.interaction) opts.mc_mulligan = false;  // the mulligan tables are goldfish values: rules with opponents
   if (opts.mc) {
     const key = `${opts.max_turns}|${+opts.keeper_early}|${+opts.keeper_combo_only}`;
-    opts.mull_table = d.tables[key] || null;
+    opts.mull_table = opts.interaction ? null : (d.tables[key] || null);
     if (!opts.mull_table) note = `Mulligans by the rules: this site has Monte Carlo mulligan values for max turns ${SITE.table_turns.join(", ")} only.`;
   }
   const base = { deck: d.deck, commander: d.commander, opts };
@@ -382,7 +385,7 @@ async function staticApi(url) {
   throw new Error("not found: " + path);
 }
 function optsQuery() {
-  return `deck=${$("#deck").value}&mulligan=${$("#mull").checked ? 1 : 0}&max_turns=${$("#maxT").value}&mc=${$("#mc").checked ? 1 : 0}&plan=${$("#plan").checked ? 1 : 0}&keeper_combo_only=${$("#kco").checked ? 1 : 0}`;
+  return `pod=${$("#pod").value}&deck=${$("#deck").value}&mulligan=${$("#mull").checked ? 1 : 0}&max_turns=${$("#maxT").value}&mc=${$("#mc").checked ? 1 : 0}&plan=${$("#plan").checked ? 1 : 0}&keeper_combo_only=${$("#kco").checked ? 1 : 0}`;
 }
 async function load(url) {
   PZ = null;
@@ -503,6 +506,8 @@ function render() {
       <div class="stat"><div class="l">Untap gives (basics / forests / all)</div><div class="v">${st.prod.basics} / ${st.prod.forests} / ${st.prod.all}</div></div>
       <div class="stat"><div class="l">Shigeki</div><div class="v">${{ cz: "command zone", hand: "hand", bf: "battlefield", gy: "graveyard" }[s.zone]}</div></div>
       <div class="stat"><div class="l">Library</div><div class="v">${st.lib_n}</div></div>
+      ${st.life !== undefined && (st.life < 40 || (st.opp_threats || []).length) ? `<div class="stat"><div class="l">Life</div><div class="v">${st.life}</div></div>` : ""}
+      ${(st.opp_threats || []).length ? `<div class="stat"><div class="l">Opponents' permanents</div><div class="v">${esc(st.opp_threats.join(", "))}</div></div>` : ""}
     </div>
     <div class="zone diag wide">
       <h3>Combo check</h3>
@@ -824,7 +829,7 @@ $("#seed").addEventListener("keydown", (e) => { if (e.key === "Enter") $("#loadS
 const searchQuery = () => (+$("#searchN").value > 0 ? `&limit=${Math.floor(+$("#searchN").value)}` : "");
 $("#slowGame").onclick = () => load(`/api/find?min_turn=${$("#slowT").value}${searchQuery()}`);
 $("#fastGame").onclick = () => load(`/api/find?max_turn=${$("#fastT").value}${searchQuery()}`);
-const OPT_IDS = ["plan", "kco", "mc", "mull", "maxT", "searchN"];  // not card images: a display preference, saved
+const OPT_IDS = ["plan", "kco", "mc", "mull", "maxT", "searchN", "pod"];  // not card images: a display preference, saved
 const OPT_DEFAULTS = Object.fromEntries(OPT_IDS.map((id) => [id, $("#" + id).type === "checkbox" ? $("#" + id).defaultChecked : $("#" + id).defaultValue]));
 function optsDot() {  // a dot on the gear when the options aren't the defaults, so hidden settings aren't forgotten
   const changed = OPT_IDS.some((id) => { const el = $("#" + id); return (el.type === "checkbox" ? el.checked : el.value) !== OPT_DEFAULTS[id]; });

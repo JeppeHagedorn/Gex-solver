@@ -47,6 +47,8 @@ struct OptsJson {
     mull_pilot: u8,
     #[serde(default)]
     protect: bool,
+    #[serde(default)]
+    interaction: Option<game::interaction::InterCfg>,
 }
 
 #[derive(Deserialize)]
@@ -97,6 +99,7 @@ fn to_opts(o: OptsJson) -> Opts {
         mull_table,
         mull_pilot: o.mull_pilot,
         protect: o.protect,
+        inter: o.interaction,
     }
 }
 

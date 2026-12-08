@@ -392,6 +392,42 @@ Elixir; 40 lands, 43 counting Bala Ged / Traverse / Analyze):
 | `decklist_gex_optimized.txt` | 5.573 (−0.250 ± 0.031) | 5.327 (−0.204 ± 0.033) |
 | `decklist_other.txt` (a third player's list; 18 blanks here) | 6.006 (+0.183 ± 0.035) | 5.638 (+0.106 ± 0.037) |
 
+## Opponents who interact (`--pod casual|high|cedh`)
+
+Three opponents, at rates set per pod level (`shigeki_sim/interaction.py`; override any with `--interact
+key=value,...`, e.g. `--interact counter=0.3,gy_hate=0.1`). The rates are judgement calls about play aimed at you,
+not measured data; per game of about six rounds they give roughly:
+
+| | casual | high power | cEDH |
+|---|---|---|---|
+| removal spells on your permanents | 0.7 | 1.3 | 1.4 |
+| someone holds a counter on a given turn | 9% | 25% | 70% |
+| a must-answer permanent lands | 9% | 25% | 45% |
+
+- **Their turns:** targeted removal on your most important permanent (Llanowar Druid, Shang-Chi, Keeper, Dosan,
+  equipment, Sol Ring … a dork only when nothing better is out; an early Shriekhorn never), board wipes (a quarter
+  also hit artifacts and enchantments; Shigeki goes to the command zone), graveyard hate (usually the whole yard),
+  discard, mill, combat damage (your share; life 40) and must-answer permanents: Rest in Peace, Rule of Law, Liesa
+  (life loss per spell), Cursed Totem (no creature abilities: no dorks, no spin, no Druid line), Null Rod (no Sol
+  Ring, no equip lines), Thalia (each spell in the loop costs 1 more).
+- **Your turn:** an opponent may hold a counterspell (key permanents you cast get countered), a Stifle-like ability
+  counter (Shigeki's Channel) or instant removal. When the combo is found they answer it: counter its untapper or
+  Shigeki regrowth, Stifle the Channel, or kill the Druid / Shang-Chi / Keeper; the pilot then looks for another
+  line with what is left.
+- **The pilot uses your answers:** Dosan before going off when the combo still works after paying for it (nobody can
+  respond), Veil of Summer in response (stops counters and blue/black removal), Beast Within / Wear Down / Voracious
+  Varmint / Lizard / Ominous Cemetery / All Is Dust on a must-answer permanent (All Is Dust last: your colored
+  permanents go too), Spore Frog / Elephant Grass against combat damage.
+- Not modelled (yet): the pilot doesn't play around interaction (holding pieces, baiting counters); Rule of Law and
+  Thalia only affect the combo, not your setup turns; Crop Rotation into Glacial Chasm isn't played. Monte Carlo
+  mulligans use the rules with opponents on (the calibrated tables are goldfish values). The viewer has the same
+  option (⚙ → opponents) and shows your life and their permanents.
+
+v6, planner pilot, 6,000 games (not infinite counts as 13): high power 7.81 (infinite by turn 12: 85%), cEDH 9.78
+(66%). Keeper only on the combo turn is worse in both (7.99 and 10.02): playing Keeper early stays right. Interaction
+cards against a blank (high power, rule pilot): Ominous Cemetery +0.075, Voracious Varmint +0.066, Beast Within
++0.064, Veil +0.052, Wear Down +0.051, Dosan +0.037, All Is Dust / Lizard +0.03, Spore Frog about 0.
+
 ## Combo puzzles (viewer: **Puzzles**)
 
 Positions from simulated games of `decklist_gex.txt` (planner pilot), to practise spotting lines, frankenstein lines
