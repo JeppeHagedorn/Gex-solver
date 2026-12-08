@@ -101,6 +101,10 @@ pub struct OppState {
     pub stats: [i32; 8], // counters, stifles, instant removals, removals, wipes, gy hate, threats, combat losses
     /// each opponent's board strength this game (drawn on their first attack)
     power: Vec<f64>,
+    /// Glacial Chasm on the battlefield (kept out of `lands`: it makes no mana) and its age counters
+    pub chasm: Option<(C, i32)>,
+    /// the land drop is saved for Glacial Chasm, played at the end of the turn
+    chasm_drop: bool,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -175,6 +179,58 @@ impl Game {
 
     fn nonland_bf(&self) -> Vec<C> {
         self.creatures.iter().chain(&self.artifacts).chain(&self.enchantments).filter_map(|p| p.card).collect()
+    }
+
+    /// Expected combat damage from all opponents in the round after our turn `turn`.
+    fn expected_damage(&self, turn: i32) -> f64 {
+        match self.cfg() {
+            Some(cfg) if cfg.damage > 0.0 && turn >= cfg.damage_from =>
+                cfg.opponents as f64 * cfg.damage * (1.0 + 0.25 * (turn - cfg.damage_from) as f64),
+            _ => 0.0,
+        }
+    }
+
+    /// A land aura left the battlefield: its land loses the bonus.
+    fn aura_off(&mut self, c: C) {
+        let b = self.cd(c).p.bonus;
+        if self.cd(c).kind != Kind::LandAura || b <= 0 {
+            return;
+        }
+        if let Some(i) = first_max_by(0..self.lands.len(), |i| self.lands[i].bonus) {
+            self.lands[i].bonus = (self.lands[i].bonus - b).max(0);
+        }
+    }
+
+    /// Sacrifice our least useful land (no aura on it, not a Forest, least mana), to the graveyard; its auras go too.
+    fn sac_land(&mut self) -> Option<C> {
+        let i = first_min_by(0..self.lands.len(), |i| {
+            let cd = self.cd(self.lands[i].card.unwrap());
+            (self.lands[i].bonus, cd.is_forest, cd.p.mana)
+        })?;
+        let p = self.lands.remove(i);
+        let c = p.card.unwrap();
+        let mut bonus = p.bonus;
+        while bonus > 0 {
+            let a = self.enchantments.iter().filter_map(|e| e.card)
+                .find(|&a| self.cd(a).kind == Kind::LandAura && self.cd(a).p.bonus <= bonus);
+            match a {
+                Some(a) => {
+                    bonus -= self.cd(a).p.bonus;
+                    self.remove_perm_only(a);
+                    self.gy.push(a);
+                }
+                None => break,
+            }
+        }
+        self.gy.push(c);
+        Some(c)
+    }
+
+    fn put_chasm(&mut self, c: C) {
+        self.opp.chasm = Some((c, 0));
+        let sac = self.sac_land();
+        lg!(self, "Glacial Chasm enters: sacrifice {}; all damage to us is prevented",
+            sac.map_or("nothing".to_string(), |x| self.cd(x).name.clone()));
     }
 
     fn spot_mode(&mut self, cfg: &InterCfg) -> Rm {
@@ -271,6 +327,20 @@ impl Game {
             self.opp.held.push(h);
         }
         self.opp.start = self.nonland_bf();
+        self.opp.chasm_drop = false;
+        if let Some((c, age)) = self.opp.chasm {
+            // cumulative upkeep: pay 2 life per age counter while the damage it prevents is worth more
+            let cost = 2 * (age + 1);
+            if self.life > cost && self.expected_damage(self.turn) >= cost as f64 {
+                self.life -= cost;
+                self.opp.chasm = Some((c, age + 1));
+                lg!(self, "Glacial Chasm: cumulative upkeep, pay {} life (life {})", cost, self.life);
+            } else {
+                self.opp.chasm = None;
+                self.gy.push(c);
+                lg!(self, "Glacial Chasm: don't pay its upkeep ({} life), sacrifice it", cost);
+            }
+        }
         if self.opp.threats.contains(&Threat::RestInPeace) {
             self.rip_exile();
         }
@@ -446,6 +516,13 @@ impl Game {
                 lg!(self, "opponent {} counters {}", o + 1, self.cd(c).name);
             }
         }
+        if self.opp.chasm_drop && self.opp.chasm.is_none() {
+            if let Some(c) = self.hand.iter().copied().find(|&c| self.cd(c).name == "Glacial Chasm") {
+                remove_first(&mut self.hand, c);
+                lg!(self, "play Glacial Chasm (land drop, against combat damage)");
+                self.put_chasm(c);
+            }
+        }
         for o in 0..cfg.opponents {
             if self.roll(cfg.removal) {
                 let best = self.nonland_bf().into_iter().filter(|&c| self.threat_score(c) >= 30)
@@ -470,6 +547,11 @@ impl Game {
                     gone.extend(self.artifacts.iter().chain(&self.enchantments).filter_map(|p| p.card));
                     self.artifacts.clear();
                     self.enchantments.clear();
+                }
+                if all {
+                    for &c in &gone {
+                        self.aura_off(c);
+                    }
                 }
                 match how {
                     Rm::Exile => self.exile.extend_from_slice(&gone),
@@ -551,7 +633,10 @@ impl Game {
                 let swing = 0.5 + self.rng().random();
                 let mean = cfg.damage * (1.0 + 0.25 * (self.turn - cfg.damage_from) as f64);
                 let mut dmg = (mean / attack * self.opp.power[o] * swing).round() as i32;
-                if self.on_bf("Glacial Chasm") {
+                if self.opp.chasm.is_some() {
+                    if dmg > 0 {
+                        lg!(self, "opponent {} attacks: Glacial Chasm prevents {} damage", o + 1, dmg);
+                    }
                     dmg = 0;
                 } else if self.on_bf("Elephant Grass") {
                     dmg = (dmg as f64 * 0.3).round() as i32;
@@ -561,6 +646,24 @@ impl Game {
                         let c = self.creatures.remove(i).card.unwrap();
                         self.gy.push(c);
                         lg!(self, "Spore Frog: prevent opponent {}'s combat damage ({})", o + 1, dmg);
+                        dmg = 0;
+                    }
+                }
+                // Crop Rotation (instant, {G} left unspent this turn) for Glacial Chasm: two lands for the rest
+                // of the game without combat damage
+                if dmg > 0 && (dmg >= self.life || dmg >= 10) && self.pool_g >= 1 && self.lands.len() >= 2 {
+                    let crop = self.hand.iter().copied().find(|&c| self.cd(c).name == "Crop Rotation");
+                    let chasm = self.library.iter().copied().find(|&c| self.cd(c).name == "Glacial Chasm");
+                    if let (Some(crop), Some(chasm)) = (crop, chasm) {
+                        remove_first(&mut self.hand, crop);
+                        self.pool_g -= 1;
+                        self.gy.push(crop);
+                        let sac = self.sac_land();
+                        remove_first(&mut self.library, chasm);
+                        self.shuffle();
+                        lg!(self, "Crop Rotation (sacrifice {}) for Glacial Chasm before opponent {}'s {} damage",
+                            sac.map_or("nothing".to_string(), |x| self.cd(x).name.clone()), o + 1, dmg);
+                        self.put_chasm(chasm);
                         dmg = 0;
                     }
                 }
@@ -579,6 +682,11 @@ impl Game {
     }
 
     fn remove_perm(&mut self, c: C) {
+        self.remove_perm_only(c);
+        self.aura_off(c);
+    }
+
+    fn remove_perm_only(&mut self, c: C) {
         for zone in [&mut self.creatures, &mut self.artifacts, &mut self.enchantments] {
             if let Some(i) = zone.iter().position(|p| p.card == Some(c)) {
                 zone.remove(i);
@@ -668,6 +776,16 @@ impl Game {
                 lg!(self, "answer {} with {}", t.name(), cc.name);
                 return true;
             }
+        }
+        // Glacial Chasm from hand: save the land drop for it (played at the end of the turn) when the next rounds'
+        // combat damage could kill us (life within three expected rounds)
+        let d = self.expected_damage(self.turn);
+        if !self.land_played && self.opp.chasm.is_none() && !self.lands.is_empty() && d > 0.0
+            && self.life as f64 <= 3.0 * d && self.hand.iter().any(|&c| self.cd(c).name == "Glacial Chasm") {
+            self.land_played = true;
+            self.opp.chasm_drop = true;
+            lg!(self, "save the land drop for Glacial Chasm (life {}, about {:.0} damage a round)", self.life, d);
+            return true;
         }
         // fogs: cast Elephant Grass / Spore Frog when opponents deal damage and it is cheap to have
         let cfg = self.cfg().unwrap();

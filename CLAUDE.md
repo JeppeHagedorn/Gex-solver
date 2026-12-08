@@ -47,7 +47,12 @@ fork". In this cloud container cargo *is* on the PATH (the PowerShell note below
   the battlefield is a removal target, score 40) and lumpy combat (`attack` chance, per-game `opp.power`, per-attack
   swing; mean stays `damage`). `run_position` op `opp_turn` runs `opp_end_turn` (tests). Sim stats carry
   `opp ...` counts; the CLI prints them and "lost to combat damage". Pod baselines (v6): rule 10k casual 7.584,
-  high 8.823, cEDH 10.647; planner 6k 6.814, 8.045, 9.985.
+  high 8.857, cEDH 10.661; planner 6k 6.824, 8.091, 10.006.
+  Land auras: `aura_off` (in `remove_perm`, and for wipes that take enchantments) takes the bonus off a land.
+  Glacial Chasm stays a blank card; on the battlefield it is `opp.chasm` (card, age), outside `lands` (no mana):
+  `a_answer` saves the land drop (`chasm_drop`, played in `opp_end_turn`), Crop Rotation fetches it in the damage
+  step when `pool_g` >= 1 is left over (unspent mana = an untapped land), `sac_land` for the ETB / Crop's cost,
+  upkeep in `opp_begin_turn`, Hierarch can't attack. Snapshot key `chasm` (age); position `set` takes `life`.
 - Fixed with the pods (goldfish never reached them): `determinize` clamps `known_bottom` to the library (milled
   down past the mulligan bottoms: slice panic), and haste spins check equip + spin with
   `can_pay_equip_and_ability` (equip can't use `pool_a`: Delighted Halfling's mana; pay panic).

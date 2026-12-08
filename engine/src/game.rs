@@ -744,6 +744,7 @@ impl Game {
             "pool": {"g": self.pool_g, "c": self.pool_c, "spawns": self.spawns, "creature_abilities": self.pool_a},
             "pact_due": self.pact_due, "lost": self.lost,
             "life": self.life, "opp_threats": self.opp.threats.iter().map(|t| t.name()).collect::<Vec<_>>(),
+            "chasm": self.opp.chasm.map(|(_, age)| age),
             "shigeki": {"zone": zone, "sick": self.s_sick, "hasted": self.s_hasted, "tax": self.tax},
             "hand": cns(&self.hand), "gy": cns(&self.gy), "exile": cns(&self.exile),
             "lib_n": self.library.len(), "lib_top": cns(&top),
@@ -1429,7 +1430,7 @@ impl Game {
         }
         for i in 0..self.creatures.len() {
             let p = &self.creatures[i];
-            if p.card.map_or(false, |c| self.cd(c).kind == Kind::Hierarch) && !p.renowned && !p.sick {
+            if p.card.map_or(false, |c| self.cd(c).kind == Kind::Hierarch) && !p.renowned && !p.sick && self.opp.chasm.is_none() {
                 let r = self.rng().random();
                 if r < self.opts.hierarch_connect {
                     self.creatures[i].renowned = true;
@@ -4915,6 +4916,7 @@ pub fn run_position(db: &'static Db, opts: &'static Opts, pos: &serde_json::Valu
         g.pool_a = int(v, "pool_a", g.pool_a as i64);
         g.pact_due = int(v, "pact_due", g.pact_due as i64);
         g.spawns = int(v, "spawns", g.spawns as i64);
+        g.life = int(v, "life", g.life as i64);
         if let Some(ts) = v.get("opp_threats").and_then(|t| t.as_array()) {
             g.opp.threats = ts.iter().filter_map(|t| t.as_str()).filter_map(interaction::Threat::from_name).collect();
         }

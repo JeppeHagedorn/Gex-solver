@@ -507,6 +507,7 @@ function render() {
       <div class="stat"><div class="l">Shigeki</div><div class="v">${{ cz: "command zone", hand: "hand", bf: "battlefield", gy: "graveyard" }[s.zone]}</div></div>
       <div class="stat"><div class="l">Library</div><div class="v">${st.lib_n}</div></div>
       ${st.life !== undefined && (st.life < 40 || (st.opp_threats || []).length) ? `<div class="stat"><div class="l">Life</div><div class="v">${st.life}</div></div>` : ""}
+      ${st.chasm !== undefined && st.chasm !== null ? `<div class="stat"><div class="l">Glacial Chasm</div><div class="v">age ${st.chasm}</div></div>` : ""}
       ${(st.opp_threats || []).length ? `<div class="stat"><div class="l">Opponents' permanents</div><div class="v">${esc(st.opp_threats.join(", "))}</div></div>` : ""}
     </div>
     <div class="zone diag wide">

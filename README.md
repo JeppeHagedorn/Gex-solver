@@ -417,11 +417,17 @@ not measured data; per game of about six rounds they give roughly:
 - **The pilot uses your answers:** Dosan before going off when the combo still works after paying for it (nobody can
   respond), Veil of Summer in response (stops counters and blue/black removal), Beast Within / Wear Down / Voracious
   Varmint / Lizard / Ominous Cemetery / All Is Dust on a must-answer permanent (All Is Dust last: your colored
-  permanents go too), Spore Frog / Elephant Grass against combat damage.
+  permanents go too), Spore Frog / Elephant Grass against combat damage, and **Glacial Chasm**: from hand the pilot
+  saves the land drop for it (played at the end of the turn) once life is within three expected rounds of combat
+  damage; with Crop Rotation and {G} left unspent it fetches Chasm at instant speed in front of a lethal (or 10+)
+  attack. Chasm sacrifices our least useful land as it enters (Crop Rotation another), prevents all damage to us,
+  stops Hierarch from attacking, and its cumulative upkeep (2 life per age counter) is paid while the damage it
+  prevents is worth more, else it's sacrificed.
 - **How removal removes:** a fifth of spot removal exiles (gone for good: no regrowth), about a tenth bounces
   (Cyclonic Rift, Into the Roil: back to hand), some are edicts (you sacrifice your least valuable creature, a Spawn
   token first), the rest destroy (dies, -X/-X counters). Wipes rarely exile (Farewell, half the time with your
-  graveyard) and sometimes bounce everything (overloaded Rift). The same split applies to instant removal on the
+  graveyard) and sometimes bounce everything (overloaded Rift: land auras back to hand too, and their lands lose the
+  mana; any wipe that takes enchantments takes the auras' mana). The same split applies to instant removal on the
   combo. Shigeki leaves to hand when bounced, else to the command zone (to the graveyard when it died and a regrowth
   in hand can bring it back). Rates per pod: exile 20%, bounce 12-15%, edict 8% casual / 12-15% higher.
 - **Combat:** a combo deck with no real blockers and nothing that punishes attacks is a favourite target, above all
@@ -430,8 +436,8 @@ not measured data; per game of about six rounds they give roughly:
   0.5-1.5x, so some games one opponent runs you over by turn 7 and others nobody bothers you. The mean per opponent
   per turn is 1.8 from turn 4 in casual (1.5 from turn 5 high, 0.5 from turn 6 cEDH), growing a quarter each turn.
 - Not modelled (yet): the pilot doesn't play around interaction (holding pieces, baiting counters); Rule of Law and
-  Thalia only affect the combo, not your setup turns; Glacial Chasm is never played (it is a blank, so its value
-below means nothing); Rift's bounce of your land auras isn't modelled. Monte Carlo
+  Thalia only affect the combo, not your setup turns; Chasm's other land and Crop Rotation's are your least useful
+ones, not chosen by search. Monte Carlo
   mulligans use the rules with opponents on (the calibrated tables are goldfish values). The viewer has the same
   option (⚙ → opponents) and shows your life and their permanents.
 
@@ -440,14 +446,16 @@ share that died to combat first):
 
 | pilot | casual | high power | cEDH |
 |---|---|---|---|
-| rule, 10k | 7.58 (14.0%, combat 13.0%) | 8.82 (23.6%, 18.8%) | 10.65 (45.2%, 0.3%) |
-| planner, 6k | 6.81 (8.8%, combat 8.0%) | 8.05 (17.0%, 13.3%) | 9.99 (36.5%, 0.2%) |
+| rule, 10k | 7.59 (13.2%, combat 12.0%) | 8.86 (23.4%, 17.1%) | 10.66 (45.5%, 0.3%) |
+| planner, 6k | 6.82 (8.3%, combat 7.4%) | 8.09 (17.1%, 12.3%) | 10.01 (36.8%, 0.2%) |
 
 In casual, combat is now 9 in 10 of the games the deck doesn't win by turn 12. Exile / bounce / edict instead of
 destroy-only removal made the deck slightly faster (rule: casual -0.06, high -0.15, cEDH -0.15): edicts hit a token
 or a dork rather than the Druid, bounce hands the piece back, and a destroyed piece was rarely regrown anyway.
-Fogs in casual against a Forest (rule, 40k): Elephant Grass -0.045, Spore Frog -0.068; still a Forest is better, partly
-because turn to infinite can't count games a fog keeps you alive in past turn 12.
+Defensive cards against a Forest (rule pilot, 40k games; casual / high): Elephant Grass -0.048 / -0.076, Glacial
+Chasm -0.050 / -0.061, Crop Rotation -0.066 / -0.072, Spore Frog -0.069 / -0.090. A Forest is faster, partly because
+turn to infinite can't count games a fog keeps you alive in past turn 12. Glacial Chasm vs a Forest, casual, rule,
+20k paired: combat deaths 12.9% -> 12.2%, not infinite by turn 12 13.9% -> 13.2%, mean +0.043 turns slower.
 
 Before removal modes and the combat rework (destroy-only removal, combat deterministic): planner high 7.81, cEDH 9.78.
 Keeper only on the combo turn was worse in both (7.99 and 10.02): playing Keeper early stays right. Interaction

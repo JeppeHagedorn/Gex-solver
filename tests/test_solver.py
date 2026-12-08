@@ -964,6 +964,41 @@ def test_pod_removal_modes():
     assert g.after["shigeki"]["zone"] == "gy"
 
 
+def _pod(g, **kw):
+    from shigeki_sim.interaction import config
+    base = dict(removal=0, wipe=0, gy_hate=0, discard=0, mill=0, threat=0, counter=0, instant_removal=0, damage=0,
+                opponents=1, removal_exile=0, removal_bounce=0, removal_edict=0, wipe_exile=0, wipe_bounce=0)
+    base.update(kw)
+    g.opts = Opts(interaction=config("casual", ",".join(f"{k}={v}" for k, v in base.items())))
+    return g
+
+
+def test_pod_rift_bounces_land_auras():
+    g = _pod(state(4), wipe=1, wipe_bounce=1)
+    g.lands[0]["bonus"] = 1
+    g.enchantments = ["Utopia Sprawl"]
+    g.run({"op": "opp_turn"})
+    assert "Utopia Sprawl" in [c[1] for c in g.after["hand"]], g.after["hand"]
+    assert all(l["bonus"] == 0 for l in g.after["lands"]), g.after["lands"]
+
+
+def test_pod_glacial_chasm():
+    # Crop Rotation with {G} left over, in front of lethal combat damage: fetch Glacial Chasm, two lands go
+    g = _pod(state(6, hand=["Crop Rotation"], pool=1), damage=30, damage_from=1, attack=1)
+    g.library = ["Glacial Chasm", "Forest", "Forest"]
+    g.turn = 8
+    g.run({"op": "set", "life": 5}, {"op": "opp_turn"})
+    a = g.after
+    assert a["chasm"] == 0 and a["life"] == 5 and len(a["lands"]) == 4, (a["chasm"], a["life"], len(a["lands"]))
+    assert "Crop Rotation" in [c[1] for c in a["gy"]]
+    # from hand: the land drop is saved for it when three expected rounds of damage would kill us
+    g = _pod(state(6, hand=["Glacial Chasm", "Forest"]), damage=3, damage_from=1, attack=1)
+    g.turn = 8
+    g.run({"op": "set", "life": 10}, {"op": "main_loop"}, {"op": "opp_turn"})
+    a = g.after
+    assert a["chasm"] == 0 and a["life"] == 10 and "Forest" in [c[1] for c in a["hand"]], (a["chasm"], a["life"])
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_"):
