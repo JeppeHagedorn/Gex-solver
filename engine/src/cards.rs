@@ -68,6 +68,9 @@ pub struct Params {
     pub mdfc_land: bool,
     /// Rofellos's Gift: a regrowth of enchantments (Shigeki included) that needs another green card in hand to reveal
     pub gift: bool,
+    /// a regrowth with gift a card (Peerless Recycling): cast every round, it draws the opponents out, so a
+    /// break-even loop wins too
+    pub gift_draw: bool,
 }
 
 pub const T_LAND: u16 = 1;
@@ -165,7 +168,7 @@ fn params(p: &serde_json::Map<String, Value>) -> Params {
         let known = matches!(k.as_str(), "mana" | "colorless" | "suspend" | "bonus" | "forest_only" | "n" | "tapped" | "threshold_n"
             | "kicked_n" | "to_hand" | "alt_sac" | "sac_land" | "sac_lands" | "any_land" | "forest_search" | "what" | "target" | "slots" | "clue" | "mill"
             | "take" | "spawn" | "charges" | "equip" | "mode" | "extra_land" | "land_slots" | "fetch_modes" | "green_mana" | "imprint_land"
-            | "gy_lands" | "mdfc_land" | "gift");
+            | "gy_lands" | "mdfc_land" | "gift" | "gift_draw");
         assert!(known, "unknown card param {k}");
         // a 0 used to mean "absent" in Python's truthiness checks; equip is only ever used as a cost (Lightning
         // Greaves: equip {0})
@@ -248,6 +251,7 @@ fn params(p: &serde_json::Map<String, Value>) -> Params {
         gy_lands: flag("gy_lands"),
         mdfc_land: flag("mdfc_land"),
         gift: flag("gift"),
+        gift_draw: flag("gift_draw"),
     }
 }
 

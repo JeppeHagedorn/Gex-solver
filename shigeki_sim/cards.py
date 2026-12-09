@@ -106,7 +106,7 @@ KINDS: dict[str, tuple[str, dict]] = {
     "Recollect": ("regrowth", {"target": "any"}),
     "Dryad's Revival": ("regrowth", {"target": "any"}),
     "Revive": ("regrowth", {"target": "green"}),
-    "Peerless Recycling": ("regrowth", {"target": "permanent", "slots": 2}),
+    "Peerless Recycling": ("regrowth", {"target": "permanent", "slots": 2, "gift_draw": 1}),  # gift: an opponent draws per cast
     "True Ancestry": ("regrowth", {"target": "permanent", "clue": True}),
     "Grapple with the Past": ("regrowth", {"target": "creature_land", "mill": 3}),
     "Say Its Name": ("regrowth", {"target": "creature_land", "mill": 3}),

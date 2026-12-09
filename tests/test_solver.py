@@ -104,6 +104,14 @@ def test_early_harvest_needs_12():
     assert find_combo(state(11, hand=["Early Harvest"], gy=["Regrowth"])) is None
 
 
+def test_peerless_recycling_wins_with_a_break_even_loop():
+    # cast every round with the gift promised, it draws the opponents out: net 0 is enough (Regrowth needs +1)
+    r = find_combo(state(11, hand=["Early Harvest"], gy=["Peerless Recycling"]))
+    assert r is not None and r["net_per_loop"] == 0 and r["line"].endswith("(draw-out)")
+    assert find_combo(state(11, hand=["Early Harvest"], gy=["Regrowth"])) is None
+    assert find_combo(state(10, hand=["Early Harvest"], gy=["Peerless Recycling"])) is None
+
+
 def test_rude_awakening_needs_14():
     # RA 5 + channel X=2 6 + regrowth 2 = 13 -> need 14 lands
     assert find_combo(state(14, hand=["Rude Awakening"], gy=["Regrowth"])) is not None
@@ -156,9 +164,10 @@ def test_shigeki_on_battlefield_costs_activation():
 
 
 def test_permanent_only_regrowth_cant_loop_early_harvest_extra():
-    # Peerless Recycling can return Shigeki but not Early Harvest
-    assert find_combo(state(11, hand=["Early Harvest"], gy=["Peerless Recycling"])) is None
-    assert find_combo(state(12, hand=["Early Harvest"], gy=["Peerless Recycling"])) is not None
+    # Peerless Recycling can return Shigeki but not Early Harvest: no second untap, so it nets what Regrowth does
+    # (11 Forests: break-even, a draw-out; see test_peerless_recycling_wins_with_a_break_even_loop)
+    assert find_combo(state(12, hand=["Early Harvest"], gy=["Peerless Recycling"]))["net_per_loop"] == 1
+    assert find_combo(state(12, hand=["Early Harvest"], gy=["Regrowth"]))["net_per_loop"] == 1
 
 
 def test_equipment_from_graveyard_via_channel():
@@ -632,6 +641,13 @@ def test_shang_chi_gives_activation_haste_and_restricted_mana():
     g.run({"op": "float_all"}, {"op": "cast", "card": "Birds of Paradise"})
     assert g.after["hand"][0][1] == "Birds of Paradise"
     assert g.after["pool"]["creature_abilities"] == 2
+
+
+def test_elixir_untaps_shang_chi_for_two_more_creature_ability_mana():
+    # {1}: untap Shang-Chi, tap it again: +2 for creature abilities (spins, Channel)
+    g = state(0, sz="gy", creatures=["Shang-Chi, Master of Kung Fu"], artifacts=["Thousand-Year Elixir", "Sol Ring"])
+    g.run({"op": "float_all"})
+    assert g.after["pool"]["creature_abilities"] == 4 and g.after["pool"]["c"] == 1
 
 
 def test_shang_chi_mana_pays_channel_but_not_its_returned_spell():

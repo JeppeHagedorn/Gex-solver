@@ -1757,7 +1757,11 @@ impl Game {
         if let Some(t) = &r.tutored {
             s += &format!("; tutored {t}");
         }
-        s += &format!(". Each round nets +{} mana.", r.net_per_loop);
+        if r.net_per_loop == 0 {
+            s += ". Each round breaks even: the gift draws the opponents out.";
+        } else {
+            s += &format!(". Each round nets +{} mana.", r.net_per_loop);
+        }
         s
     }
 
@@ -2234,8 +2238,9 @@ impl Game {
     }
 
     /// Thousand-Year Elixir's `{1},{T}: Untap target creature`, once per turn after everything is tapped: Arbor Elf
-    /// again (its best Forest: a land aura's Forest nets +1 or more), a levelled Joraga (+1), or a green dork paid
-    /// with colorless (Sol Ring's mana turned green). Only when it nets mana or turns colorless into green.
+    /// again (its best Forest: a land aura's Forest nets +1 or more), a levelled Joraga (+1), Shang-Chi (+1, its 2
+    /// pay creature abilities only; loses ties to unrestricted mana), or a green dork paid with colorless (Sol Ring's
+    /// mana turned green). Only when it nets mana or turns colorless into green.
     fn elixir_untap(&mut self) {
         let ei = match (0..self.artifacts.len()).find(|&i| {
             let a = &self.artifacts[i];
@@ -2266,12 +2271,16 @@ impl Game {
                     .map(|j| 1 + k + hb + self.lands[j].bonus)
                     .max()
                     .unwrap_or(0),
+                // Shang-Chi: 2 mana for creature abilities only (spins, Channel, Joraga's level-up)
+                Kind::ShangChi => 2,
                 _ => 0,
             };
             if gain == 0 {
                 continue;
             }
             let net = gain - 1;
+            // restricted mana: loses ties to unrestricted mana (its "green gained" is 0)
+            let gain = if cc.kind == Kind::ShangChi { 0 } else { gain };
             if net <= 0 && self.pool_c < 1 {
                 continue; // pays green to make green: nothing gained
             }
@@ -2301,6 +2310,7 @@ impl Game {
                 self.tap_land(land, bonus, None, true);
             }
             Kind::Joraga => self.pool_g += 2,
+            Kind::ShangChi => self.pool_a += 2,
             _ => self.pool_g += cc.p.mana.max(1),
         }
         lg!(self, "Thousand-Year Elixir untaps {}", cc.name);
@@ -3068,7 +3078,9 @@ impl Game {
             let has = |z: &[C]| z.iter().any(|&c| self.cd(c).kind == Kind::Keeper);
             k = if has(&self.hand) || has(&self.gy) || has(&self.library) { 1 } else { 0 };
         }
-        productions(self, k).all + 2 * (1 + k) >= MIN_LOOP_PRODUCTION
+        // a gift regrowth anywhere (it can be found) lowers the bar by one: a break-even loop draws them out
+        let gift = self.hand.iter().chain(&self.gy).chain(&self.library).any(|&c| self.cd(c).p.gift_draw) as i32;
+        productions(self, k).all + 2 * (1 + k) >= MIN_LOOP_PRODUCTION - gift
     }
 
     fn next_turn_combo(&self, recast: bool) -> bool {
@@ -5053,3 +5065,4 @@ pub fn run_position(db: &'static Db, opts: &'static Opts, pos: &serde_json::Valu
     }
     json!(out)
 }
+

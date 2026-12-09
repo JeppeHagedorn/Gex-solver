@@ -73,6 +73,15 @@ fork". In this cloud container cargo *is* on the PATH (the PowerShell note below
   The INFINITE log line is a sentence now (`combo_repr`), not a dict; the viewer shows the story with the old
   steady-state `loop_steps` folded under it, and counts Shang-Chi / Elixir as the Druid's haste. User's seed
   746100760 ("X=7 from 4G + 2C?": round 1 is X=6 after Druid + True Ancestry from hand). Baselines unchanged.
+- Draw-out (`p.gift_draw`, Peerless Recycling): a loop that casts it every round (Shigeki regrowth or extra) wins at
+  net 0 too: the gift makes an opponent draw each cast, so a break-even loop draws them out. Candidates take
+  `nk == 0` with a gift card, `simulate_inner` accepts equal round totals, `min_loop_production` / the game's
+  `combo_possible_soon` gate are one lower when one is in reach; line suffix "(draw-out)". No outlet check (user's
+  call: mana-positive loops find a win con). Paired vs before: rule −0.0175 ± 0.0010 (330 faster / 1 slower, 20k),
+  planner −0.017 ± 0.003 (103 / 38, 4k), MC −0.011 ± 0.006 (74 / 51, 2000).
+- Thousand-Year Elixir also untaps Shang-Chi ({1} for 2 creature-ability mana, +1; loses ties to unrestricted mana).
+  Paired after draw-out: rule −0.0008 ± 0.0003 (31 / 13), planner +0.0003 ± 0.0007 (3 / 4), MC −0.0025 ± 0.0019
+  (9 / 3); "only when nothing else" measured the same.
 - `tools/categories.py`: deck-composition local search over Goldwyn's categories (−1 of A, +1 of B; screen on one
   seed block, confirm the best 3 on another).
 - `extra_recursion(r, used)`: the other slots of a multi-target regrowth (slots, `land_slots`, `fetch_modes`) after

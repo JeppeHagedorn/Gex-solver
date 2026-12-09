@@ -7,7 +7,9 @@ use crate::game::{Game, Zone};
 pub const MIN_LOOP_PRODUCTION: i32 = 7;
 
 pub fn min_loop_production(g: &Game) -> i32 {
-    if g.discount() > 0 { 5 } else { MIN_LOOP_PRODUCTION }
+    // a gift regrowth in reach makes a break-even loop a win: one mana less is enough
+    let gift = g.hand.iter().chain(g.gy.iter()).any(|&c| g.cd(c).p.gift_draw) as i32;
+    if g.discount() > 0 { 5 - gift } else { MIN_LOOP_PRODUCTION - gift }
 }
 
 #[derive(Clone, Debug, Default)]
@@ -591,7 +593,9 @@ fn find_combo_raw(g: &Game, mut diag: Option<&mut Diag>) -> Option<ComboRes> {
                         }
                         for k in (0..=ext.len()).rev() {
                             let nk = net + ext.as_slice()[..k].iter().map(|e| e.2).sum::<i32>();
-                            if nk > 0 {
+                            // break-even is enough when a gift regrowth is cast every round (draw-out)
+                            let gift = cd(r0).p.gift_draw || ext.as_slice()[..k].iter().any(|e| cd(e.0).p.gift_draw);
+                            if nk > 0 || (nk == 0 && gift) {
                                 let mut extras = Ex::new();
                                 for e in &ext.as_slice()[..k] {
                                     extras.push((e.0, e.1));
@@ -681,6 +685,7 @@ fn find_combo_raw(g: &Game, mut diag: Option<&mut Diag>) -> Option<ComboRes> {
                 Src::Bf => "bf",
             };
             let frank = !cand.extras.is_empty() || cand.r0_druid.is_some() || cand.s.len() > 1;
+            let draw_out = cand.net == 0;
             let loop_steps = loop_breakdown(g, k0, &counts, cand);
             let mut story = Vec::new();
             if g.explain {
@@ -706,7 +711,7 @@ fn find_combo_raw(g: &Game, mut diag: Option<&mut Diag>) -> Option<ComboRes> {
                 net_per_loop: cand.net,
                 loop_steps,
                 story,
-                line: pieces.join("+") + if frank { " (frankenstein)" } else { "" },
+                line: pieces.join("+") + if frank { " (frankenstein)" } else { "" } + if draw_out { " (draw-out)" } else { "" },
                 tutored: None,
                 setup: None,
                 turn: 0,
@@ -1183,8 +1188,12 @@ fn simulate_inner(
             say!("Round 2, the same plays again (Channel X={}): ends with {} mana", x, totals[1]);
         }
     }
+    let gift = cd(r0).p.gift_draw || extras.iter().any(|e| cd(e.0).p.gift_draw);
     if totals[1] > totals[0] {
         say!("Each round ends {} mana richer than the one before: repeat for arbitrarily large mana", totals[1] - totals[0]);
+    } else if gift && totals[1] == totals[0] {
+        let gname = if cd(r0).p.gift_draw { nm(r0) } else { nm(extras.iter().find(|e| cd(e.0).p.gift_draw).unwrap().0) };
+        say!("Each round breaks even, so it repeats forever: cast {gname} with the gift promised every round and an opponent draws a card each time: draw them all out");
     }
-    Ok(totals[1] > totals[0])
+    Ok(totals[1] > totals[0] || (gift && totals[1] == totals[0]))
 }
