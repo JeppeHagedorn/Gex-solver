@@ -990,7 +990,7 @@ fn simulate_inner(
             zone[i] = Z::Gy;
         }
         say!("Equip {} to the Llanowar Druid in play ({eqc}) for haste; sacrifice it: untap your Forests, +{}",
-             nm(eq_card.unwrap()), prods[(st_k - k0) as usize].forests);
+             eq_card.map_or("the equipment in play", nm), prods[(st_k - k0) as usize].forests);
     }
     // get Shigeki into hand
     let sz = g.sz;
