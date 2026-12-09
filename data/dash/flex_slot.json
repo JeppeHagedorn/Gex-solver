@@ -6,47 +6,47 @@
    "games": 60000,
    "delta": 0.0,
    "ci": 0.0,
-   "mean_turn": 6.17805
+   "mean_turn": 6.158416666666667
   },
   {
    "option": "Reap, 1 black permanent",
    "pilot": "rule",
    "games": 60000,
-   "delta": -0.03975,
-   "ci": 0.002248614270190036,
-   "mean_turn": 6.1383
+   "delta": -0.0391,
+   "ci": 0.0022405499209691123,
+   "mean_turn": 6.119316666666666
   },
   {
    "option": "Reap, 2 black permanents",
    "pilot": "rule",
    "games": 60000,
-   "delta": -0.07565,
-   "ci": 0.0028043429571036806,
-   "mean_turn": 6.1024
+   "delta": -0.07511666666666666,
+   "ci": 0.002796116169430938,
+   "mean_turn": 6.0833
   },
   {
    "option": "Road of Return",
    "pilot": "rule",
    "games": 60000,
-   "delta": -0.02723333333333333,
-   "ci": 0.001653315290918053,
-   "mean_turn": 6.150816666666667
+   "delta": -0.02665,
+   "ci": 0.0016445416471934733,
+   "mean_turn": 6.131766666666667
   },
   {
    "option": "Survivors' Bond",
    "pilot": "rule",
    "games": 60000,
-   "delta": -0.0279,
-   "ci": 0.001584698559208888,
-   "mean_turn": 6.15015
+   "delta": -0.0273,
+   "ci": 0.0015738830133202031,
+   "mean_turn": 6.131116666666666
   },
   {
    "option": "Wildwood Rebirth",
    "pilot": "rule",
    "games": 60000,
-   "delta": -0.02785,
-   "ci": 0.0015796965111747859,
-   "mean_turn": 6.1502
+   "delta": -0.027283333333333333,
+   "ci": 0.0015681277995839749,
+   "mean_turn": 6.1311333333333335
   },
   {
    "option": "Reap, no black permanents",
@@ -54,47 +54,47 @@
    "games": 12000,
    "delta": 0.0,
    "ci": 0.0,
-   "mean_turn": 5.649416666666666
+   "mean_turn": 5.63775
   },
   {
    "option": "Reap, 1 black permanent",
    "pilot": "plan",
    "games": 12000,
-   "delta": -0.04566666666666667,
-   "ci": 0.0053752921139294495,
-   "mean_turn": 5.60375
+   "delta": -0.04583333333333333,
+   "ci": 0.005443888582712038,
+   "mean_turn": 5.591916666666667
   },
   {
    "option": "Reap, 2 black permanents",
    "pilot": "plan",
    "games": 12000,
-   "delta": -0.0675,
-   "ci": 0.006226934447618677,
-   "mean_turn": 5.581916666666666
+   "delta": -0.06858333333333333,
+   "ci": 0.006293485004853091,
+   "mean_turn": 5.569166666666667
   },
   {
    "option": "Road of Return",
    "pilot": "plan",
    "games": 12000,
-   "delta": -0.028666666666666667,
-   "ci": 0.004431724319569831,
-   "mean_turn": 5.62075
+   "delta": -0.028833333333333332,
+   "ci": 0.004508967983189744,
+   "mean_turn": 5.6089166666666666
   },
   {
    "option": "Survivors' Bond",
    "pilot": "plan",
    "games": 12000,
-   "delta": -0.027916666666666666,
-   "ci": 0.004351253521139634,
-   "mean_turn": 5.6215
+   "delta": -0.027833333333333335,
+   "ci": 0.004397168933752724,
+   "mean_turn": 5.609916666666667
   },
   {
    "option": "Wildwood Rebirth",
    "pilot": "plan",
    "games": 12000,
-   "delta": -0.027916666666666666,
-   "ci": 0.004345117628213033,
-   "mean_turn": 5.6215
+   "delta": -0.027833333333333335,
+   "ci": 0.004391097201126122,
+   "mean_turn": 5.609916666666667
   }
  ],
  "meta": [

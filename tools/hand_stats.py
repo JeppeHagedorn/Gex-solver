@@ -88,6 +88,8 @@ def main():
         ways[("Line", unt + (" (frankenstein)" if frank else ""))].append(g[0])
         ways[("Untapper", unt)].append(g[0])
         ways[("Loop type", "Frankenstein (regrowths re-buy untappers)" if frank else "Single loop")].append(g[0])
+        ways[("Loop pays", "Breaks even: Peerless Recycling's gift draws them out" if r.get("net_per_loop") == 0
+              else "Mana-positive")].append(g[0])
         k = r.get("keeper")
         ways[("Keeper of Progenitus", "Not used" if not k else ("Cast or tutored in the combo turn" if k != "on battlefield" else "Already on the battlefield"))].append(g[0])
         ways[("Card that regrows Shigeki", r["shigeki_regrowth"])].append(g[0])

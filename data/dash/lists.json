@@ -73,7 +73,7 @@
   {
    "list": "v6 (main list)",
    "games": 4000,
-   "mean_turn": 5.371,
+   "mean_turn": 5.348,
    "ci": 0.023,
    "run": "mc_v6_seed21.txt"
   }

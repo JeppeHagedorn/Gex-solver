@@ -4,64 +4,64 @@
    "lands": 0,
    "games": 748,
    "share": 0.0187,
-   "mean_turn": 5.719251336898396,
-   "ci": 0.062438560836547294,
+   "mean_turn": 5.69385026737968,
+   "ci": 0.06232001836738774,
    "mulligan_rate": 1.0,
-   "by_turn_5": 0.43315508021390375
+   "by_turn_5": 0.4451871657754011
   },
   {
    "lands": 1,
    "games": 4111,
    "share": 0.102775,
-   "mean_turn": 5.806616395037704,
-   "ci": 0.029048393190540183,
+   "mean_turn": 5.79153490634882,
+   "ci": 0.029216523359666013,
    "mulligan_rate": 0.6268547798589151,
-   "by_turn_5": 0.4013621989783508
+   "by_turn_5": 0.41328144003892
   },
   {
    "lands": 2,
    "games": 9702,
    "share": 0.24255,
-   "mean_turn": 5.631828488971346,
-   "ci": 0.01660206330174986,
+   "mean_turn": 5.61142032570604,
+   "ci": 0.016631739615236073,
    "mulligan_rate": 0.2884972170686456,
-   "by_turn_5": 0.4710368996083282
+   "by_turn_5": 0.48330241187384043
   },
   {
    "lands": 3,
    "games": 12076,
    "share": 0.3019,
-   "mean_turn": 5.56467373302418,
-   "ci": 0.014565186219068237,
+   "mean_turn": 5.547283868830739,
+   "ci": 0.014644116533652976,
    "mulligan_rate": 0.37363365352765815,
-   "by_turn_5": 0.5172242464392183
+   "by_turn_5": 0.5278237827095065
   },
   {
    "lands": 4,
    "games": 8748,
    "share": 0.2187,
-   "mean_turn": 5.654092363968907,
-   "ci": 0.01708079781723105,
+   "mean_turn": 5.64288980338363,
+   "ci": 0.01733332912175296,
    "mulligan_rate": 0.47599451303155005,
-   "by_turn_5": 0.46399176954732513
+   "by_turn_5": 0.47039323273891176
   },
   {
    "lands": 5,
    "games": 3728,
    "share": 0.0932,
-   "mean_turn": 5.725590128755365,
-   "ci": 0.027222524717552606,
+   "mean_turn": 5.706545064377682,
+   "ci": 0.027387988854585592,
    "mulligan_rate": 0.6217811158798283,
-   "by_turn_5": 0.4281115879828326
+   "by_turn_5": 0.43910944206008584
   },
   {
    "lands": 6,
    "games": 822,
    "share": 0.02055,
-   "mean_turn": 5.81265206812652,
-   "ci": 0.06486559558045141,
+   "mean_turn": 5.799270072992701,
+   "ci": 0.06454586031701626,
    "mulligan_rate": 1.0,
-   "by_turn_5": 0.39172749391727496
+   "by_turn_5": 0.40145985401459855
   }
  ],
  "meta": [
@@ -73,7 +73,7 @@
   },
   {
    "label": "hand_stats.py",
-   "value": "\"\"\"Opening-hand statistics for a deck: kill-turn distribution, mulligans, combo lines, lands in the opening hand vs\nspeed, and each card's effect when it is in the first seven / the kept hand. Writes JSON for the dashboard.\n\n    python3 tools/hand_stats.py decklist_gex.txt -n 40000 [--pilot plan|rule] [--out data/hand_stats.json]\n\n\"First seven\" = the first seven cards drawn (random: a clean natural experiment, before any mulligan); \"kept\" = the\nhand kept after mulligans and bottoming (selected by the mulligan rule, so it mixes card and keep effects).\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nimport json\nimport math\nimport sys\nfrom collections import Counter, defaultdict\nfrom pathlib import Path\n\nsys.path.insert(0, str(Path(__file__).resolve().parent.parent))\nfrom shigeki_sim import engine  # noqa: E402\nfrom shigeki_sim.cards import LANDISH, load_decklist  # noqa: E402\nfrom shigeki_sim.opts import Opts  # noqa: E402\n\n\ndef ci(xs):\n    n = len(xs)\n    if n < 2:\n        return None\n    m = sum(xs) / n\n    sd = math.sqrt(sum((x - m) ** 2 for x in xs) / (n - 1))\n    return 1.96 * sd / math.sqrt(n)\n\n\ndef main():\n    ap = argparse.ArgumentParser()\n    ap.add_argument(\"decklist\")\n    ap.add_argument(\"-n\", type=int, default=40000)\n    ap.add_argument(\"--pilot\", choices=(\"rule\", \"plan\"), default=\"plan\")\n    ap.add_argument(\"--seed\", type=int, default=17)\n    ap.add_argument(\"--out\", default=\"data/hand_stats.json\")\n    a = ap.parse_args()\n    o = Opts(mc=False, plan=a.pilot == \"plan\")\n    deck, cmd = load_decklist(a.decklist, quiet=True)\n    by_uid = {c.uid: c for c in deck}\n    seeds = [a.seed * 1_000_003 + i for i in range(a.n)]\n    games = []\n    for k in range(0, a.n, 5000):\n        r = engine.run({\"task\": \"traces\", \"deck\": [engine.card_json(c, o) for c in deck],\n                        \"commander\": engine.card_json(cmd, o), \"opts\": engine.opts_json(o),\n                        \"seeds\": seeds[k:k + 5000], \"jobs\": 0, \"snaps\": False})\n        for g in r[\"games\"]:\n            t = g[\"game\"][0] if g[\"game\"][0] is not None else o.max_turns + 1\n            games.append((t, g[\"game\"][1], g[\"game\"][2], g[\"game\"][4][\"first7\"], g[\"game\"][4][\"kept\"],\n                          g.get(\"result\"), g[\"game\"][3]))\n        print(f\"{len(games)}/{a.n}\", flush=True)\n    turns = [g[0] for g in games]\n    mean = sum(turns) / len(turns)\n    out = {\"deck\": a.decklist, \"pilot\": a.pilot, \"games\": len(games), \"mean\": mean, \"ci\": ci(turns)}\n    out[\"turns\"] = sorted(Counter(turns).items())\n    out[\"mulligans\"] = sorted(Counter(g[2] for g in games).items())\n    lines = Counter((g[1] or \"none\").split(\" (\")[0] if g[1] else \"none\" for g in games)\n    out[\"lines\"] = lines.most_common(12)\n    out[\"lines_full\"] = Counter(g[1] or \"none\" for g in games).most_common(15)\n\n    def landish(c):\n        return c.is_land or c.name in LANDISH\n\n    def group(key):\n        d = defaultdict(list)\n        for g in games:\n            d[key(g)].append(g)\n        rows = []\n        for k in sorted(d):\n            gs = d[k]\n            ts = [x[0] for x in gs]\n            rows.append({\"k\": k, \"n\": len(gs), \"share\": len(gs) / len(games), \"mean\": sum(ts) / len(ts),\n                         \"ci\": ci(ts), \"mull\": sum(x[2] > 0 for x in gs) / len(gs),\n                         \"le5\": sum(x[0] <= 5 for x in gs) / len(gs)})\n        return rows\n\n    # how the deck wins: one row per (dimension, value)\n    ways = defaultdict(list)\n    for g in games:\n        r = g[5]\n        if not r:\n            ways[(\"Line\", \"Not infinite by turn 12\")].append(g[0])\n            continue\n        unt = \"+\".join(sorted(r[\"untappers\"]))\n        frank = \"frankenstein\" in (r[\"line\"] or \"\")\n        ways[(\"Line\", unt + (\" (frankenstein)\" if frank else \"\"))].append(g[0])\n        ways[(\"Untapper\", unt)].append(g[0])\n        ways[(\"Loop type\", \"Frankenstein (regrowths re-buy untappers)\" if frank else \"Single loop\")].append(g[0])\n        k = r.get(\"keeper\")\n        ways[(\"Keeper of Progenitus\", \"Not used\" if not k else (\"Cast or tutored in the combo turn\" if k != \"on battlefield\" else \"Already on the battlefield\"))].append(g[0])\n        ways[(\"Card that regrows Shigeki\", r[\"shigeki_regrowth\"])].append(g[0])\n        n_extra = len(r.get(\"extra_regrowths\") or [])\n        ways[(\"Extra regrowths in the loop\", str(n_extra) if n_extra < 3 else \"3+\")].append(g[0])\n        eq = r.get(\"equipment\")\n        ways[(\"Haste equipment used\", eq.split(\" from \")[0] if eq else \"None needed\")].append(g[0])\n        ways[(\"Shigeki channelled to the command zone\", \"Yes\" if r.get(\"czc\") else \"No\")].append(g[0])\n        ways[(\"A tutor found a piece this turn\", \"Yes\" if g[6] else \"No\")].append(g[0])\n    out[\"win_ways\"] = [{\"dimension\": d, \"value\": v, \"games\": len(ts), \"share\": len(ts) / len(games),\n                        \"mean_turn\": sum(ts) / len(ts)} for (d, v), ts in sorted(ways.items(), key=lambda kv: -len(kv[1]))]\n    out[\"first7_lands\"] = group(lambda g: sum(landish(by_uid[u]) for u in g[3]))\n    out[\"first7_real_lands\"] = group(lambda g: sum(by_uid[u].is_land for u in g[3]))\n    out[\"kept_lands\"] = group(lambda g: sum(landish(by_uid[u]) for u in g[4]))\n    out[\"kept_size\"] = group(lambda g: len(g[4]))\n    # per card (one entry per distinct name; Forest = at least one Forest)\n    names = sorted({c.name for c in deck})\n    per = []\n    for name in names:\n        uids = {c.uid for c in deck if c.name == name}\n        for field, idx in ((\"first7\", 3), (\"kept\", 4)):\n            pass\n        row = {\"name\": name, \"copies\": len(uids), \"kind\": next(c.kind for c in deck if c.name == name)}\n        for field, idx in ((\"first7\", 3), (\"kept\", 4)):\n            with_ = [g[0] for g in games if uids & set(g[idx])]\n            without = [g[0] for g in games if not uids & set(g[idx])]\n            if len(with_) < 30:\n                continue\n            m1, m0 = sum(with_) / len(with_), sum(without) / len(without)\n            se = math.sqrt((ci(with_) / 1.96) ** 2 + (ci(without) / 1.96) ** 2)\n            row[field] = {\"n\": len(with_), \"share\": len(with_) / len(games), \"mean_with\": m1, \"mean_without\": m0,\n                          \"delta\": m1 - m0, \"ci\": 1.96 * se}\n        per.append(row)\n    out[\"cards\"] = per\n    Path(a.out).write_text(json.dumps(out, indent=1))\n    print(f\"mean {mean:.3f}; wrote {a.out}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "value": "\"\"\"Opening-hand statistics for a deck: kill-turn distribution, mulligans, combo lines, lands in the opening hand vs\nspeed, and each card's effect when it is in the first seven / the kept hand. Writes JSON for the dashboard.\n\n    python3 tools/hand_stats.py decklist_gex.txt -n 40000 [--pilot plan|rule] [--out data/hand_stats.json]\n\n\"First seven\" = the first seven cards drawn (random: a clean natural experiment, before any mulligan); \"kept\" = the\nhand kept after mulligans and bottoming (selected by the mulligan rule, so it mixes card and keep effects).\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nimport json\nimport math\nimport sys\nfrom collections import Counter, defaultdict\nfrom pathlib import Path\n\nsys.path.insert(0, str(Path(__file__).resolve().parent.parent))\nfrom shigeki_sim import engine  # noqa: E402\nfrom shigeki_sim.cards import LANDISH, load_decklist  # noqa: E402\nfrom shigeki_sim.opts import Opts  # noqa: E402\n\n\ndef ci(xs):\n    n = len(xs)\n    if n < 2:\n        return None\n    m = sum(xs) / n\n    sd = math.sqrt(sum((x - m) ** 2 for x in xs) / (n - 1))\n    return 1.96 * sd / math.sqrt(n)\n\n\ndef main():\n    ap = argparse.ArgumentParser()\n    ap.add_argument(\"decklist\")\n    ap.add_argument(\"-n\", type=int, default=40000)\n    ap.add_argument(\"--pilot\", choices=(\"rule\", \"plan\"), default=\"plan\")\n    ap.add_argument(\"--seed\", type=int, default=17)\n    ap.add_argument(\"--out\", default=\"data/hand_stats.json\")\n    a = ap.parse_args()\n    o = Opts(mc=False, plan=a.pilot == \"plan\")\n    deck, cmd = load_decklist(a.decklist, quiet=True)\n    by_uid = {c.uid: c for c in deck}\n    seeds = [a.seed * 1_000_003 + i for i in range(a.n)]\n    games = []\n    for k in range(0, a.n, 5000):\n        r = engine.run({\"task\": \"traces\", \"deck\": [engine.card_json(c, o) for c in deck],\n                        \"commander\": engine.card_json(cmd, o), \"opts\": engine.opts_json(o),\n                        \"seeds\": seeds[k:k + 5000], \"jobs\": 0, \"snaps\": False})\n        for g in r[\"games\"]:\n            t = g[\"game\"][0] if g[\"game\"][0] is not None else o.max_turns + 1\n            games.append((t, g[\"game\"][1], g[\"game\"][2], g[\"game\"][4][\"first7\"], g[\"game\"][4][\"kept\"],\n                          g.get(\"result\"), g[\"game\"][3]))\n        print(f\"{len(games)}/{a.n}\", flush=True)\n    turns = [g[0] for g in games]\n    mean = sum(turns) / len(turns)\n    out = {\"deck\": a.decklist, \"pilot\": a.pilot, \"games\": len(games), \"mean\": mean, \"ci\": ci(turns)}\n    out[\"turns\"] = sorted(Counter(turns).items())\n    out[\"mulligans\"] = sorted(Counter(g[2] for g in games).items())\n    lines = Counter((g[1] or \"none\").split(\" (\")[0] if g[1] else \"none\" for g in games)\n    out[\"lines\"] = lines.most_common(12)\n    out[\"lines_full\"] = Counter(g[1] or \"none\" for g in games).most_common(15)\n\n    def landish(c):\n        return c.is_land or c.name in LANDISH\n\n    def group(key):\n        d = defaultdict(list)\n        for g in games:\n            d[key(g)].append(g)\n        rows = []\n        for k in sorted(d):\n            gs = d[k]\n            ts = [x[0] for x in gs]\n            rows.append({\"k\": k, \"n\": len(gs), \"share\": len(gs) / len(games), \"mean\": sum(ts) / len(ts),\n                         \"ci\": ci(ts), \"mull\": sum(x[2] > 0 for x in gs) / len(gs),\n                         \"le5\": sum(x[0] <= 5 for x in gs) / len(gs)})\n        return rows\n\n    # how the deck wins: one row per (dimension, value)\n    ways = defaultdict(list)\n    for g in games:\n        r = g[5]\n        if not r:\n            ways[(\"Line\", \"Not infinite by turn 12\")].append(g[0])\n            continue\n        unt = \"+\".join(sorted(r[\"untappers\"]))\n        frank = \"frankenstein\" in (r[\"line\"] or \"\")\n        ways[(\"Line\", unt + (\" (frankenstein)\" if frank else \"\"))].append(g[0])\n        ways[(\"Untapper\", unt)].append(g[0])\n        ways[(\"Loop type\", \"Frankenstein (regrowths re-buy untappers)\" if frank else \"Single loop\")].append(g[0])\n        ways[(\"Loop pays\", \"Breaks even: Peerless Recycling's gift draws them out\" if r.get(\"net_per_loop\") == 0\n              else \"Mana-positive\")].append(g[0])\n        k = r.get(\"keeper\")\n        ways[(\"Keeper of Progenitus\", \"Not used\" if not k else (\"Cast or tutored in the combo turn\" if k != \"on battlefield\" else \"Already on the battlefield\"))].append(g[0])\n        ways[(\"Card that regrows Shigeki\", r[\"shigeki_regrowth\"])].append(g[0])\n        n_extra = len(r.get(\"extra_regrowths\") or [])\n        ways[(\"Extra regrowths in the loop\", str(n_extra) if n_extra < 3 else \"3+\")].append(g[0])\n        eq = r.get(\"equipment\")\n        ways[(\"Haste equipment used\", eq.split(\" from \")[0] if eq else \"None needed\")].append(g[0])\n        ways[(\"Shigeki channelled to the command zone\", \"Yes\" if r.get(\"czc\") else \"No\")].append(g[0])\n        ways[(\"A tutor found a piece this turn\", \"Yes\" if g[6] else \"No\")].append(g[0])\n    out[\"win_ways\"] = [{\"dimension\": d, \"value\": v, \"games\": len(ts), \"share\": len(ts) / len(games),\n                        \"mean_turn\": sum(ts) / len(ts)} for (d, v), ts in sorted(ways.items(), key=lambda kv: -len(kv[1]))]\n    out[\"first7_lands\"] = group(lambda g: sum(landish(by_uid[u]) for u in g[3]))\n    out[\"first7_real_lands\"] = group(lambda g: sum(by_uid[u].is_land for u in g[3]))\n    out[\"kept_lands\"] = group(lambda g: sum(landish(by_uid[u]) for u in g[4]))\n    out[\"kept_size\"] = group(lambda g: len(g[4]))\n    # per card (one entry per distinct name; Forest = at least one Forest)\n    names = sorted({c.name for c in deck})\n    per = []\n    for name in names:\n        uids = {c.uid for c in deck if c.name == name}\n        for field, idx in ((\"first7\", 3), (\"kept\", 4)):\n            pass\n        row = {\"name\": name, \"copies\": len(uids), \"kind\": next(c.kind for c in deck if c.name == name)}\n        for field, idx in ((\"first7\", 3), (\"kept\", 4)):\n            with_ = [g[0] for g in games if uids & set(g[idx])]\n            without = [g[0] for g in games if not uids & set(g[idx])]\n            if len(with_) < 30:\n                continue\n            m1, m0 = sum(with_) / len(with_), sum(without) / len(without)\n            se = math.sqrt((ci(with_) / 1.96) ** 2 + (ci(without) / 1.96) ** 2)\n            row[field] = {\"n\": len(with_), \"share\": len(with_) / len(games), \"mean_with\": m1, \"mean_without\": m0,\n                          \"delta\": m1 - m0, \"ci\": 1.96 * se}\n        per.append(row)\n    out[\"cards\"] = per\n    Path(a.out).write_text(json.dumps(out, indent=1))\n    print(f\"mean {mean:.3f}; wrote {a.out}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
    "type": "code",
    "lang": "python"
   }
