@@ -77,6 +77,9 @@ fork". In this cloud container cargo *is* on the PATH (the PowerShell note below
   opts wherever cards are exported). Dosan / Veil kinds are never cast without `--protect`.
 - Measured, not kept: Winding Way always-land (+0.002), always-creature (+0.010), creature-only-when-missing-a-piece
   (same as the kept rule). Crop Rotation as ramp (−0.006 ± 0.005, so it's held).
+- Measured, not kept: `mull_pilot=1` (planner-valued mulligan table and keep rollouts) vs the default rule pilot,
+  MC games, 2000 paired seeds: −0.0055 ± 0.026 (217 faster / 208 slower), ~100× the compute (table 40 min,
+  games 95 min vs 1 min). The planner table is ~0.55 turns lower across the board, so keep/mulligan calls barely move.
 
 ## Layout
 The engine is Rust (`engine/`); Python (`shigeki_sim/`) is the card data, CLI, viewer server and tools, and talks to
