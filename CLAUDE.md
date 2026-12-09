@@ -62,6 +62,10 @@ fork". In this cloud container cargo *is* on the PATH (the PowerShell note below
   `mc_rollouts` 64): at 64 a close keep was half a turn off (user's seed 826845188, hand #3: 6.78 at 64 rollouts,
   6.25 at 512 and 2048, a keep against the mulligan's 6.74). Paired MC 4k: -0.0075 +- 0.014 (267 faster / 252
   slower), +16% rollouts. MC baseline 5.361 -> 5.356.
+- `tutor_whatif` logs the tutor line itself, naming every card the tutor fetched (Shared Summons' second creature,
+  Uncage's extras; the what-if runs quiet, so their own lines were lost), *before* a ritual or Shang-Chi cast the
+  what-if found; `ComboRes::tutored` names them too. User's seed 389157580 read "cast Llanowar Druid" before the
+  Summons that fetched it. Log-only: baselines unchanged.
 - `tools/categories.py`: deck-composition local search over Goldwyn's categories (−1 of A, +1 of B; screen on one
   seed block, confirm the best 3 on another).
 - `extra_recursion(r, used)`: the other slots of a multi-target regrowth (slots, `land_slots`, `fetch_modes`) after

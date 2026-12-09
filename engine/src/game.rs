@@ -3654,6 +3654,10 @@ impl Game {
                     let is_keeper = self.cd(tgt).kind == Kind::Keeper;
                     let pre = if is_keeper && !opt.2 { opt.0 + opt.1 } else { 0 };
                     self.whatif_pre_keeper += pre;
+                    // hand before the tutor (traced games only): names every card it fetched in the log line
+                    // (and for multi-creature tutors in every game, so the result names them all)
+                    let multi = matches!(self.cd(t).p.mode, Mode::Summons | Mode::Uncage);
+                    let before = if multi || self.tracing() { Some(self.hand.clone()) } else { None };
                     self.quiet = true;
                     self.whatif_depth += 1;
                     self.do_tutor_ev(t, tgt, opt, ev.as_deref());
@@ -3664,6 +3668,25 @@ impl Game {
                         let left = base - self.whatif_pre_keeper - opt.0 - opt.1;
                         self.pool_g += self.ledger.keeper_credit(left, left);
                     }
+                    let fetched = match before {
+                        Some(mut b) => Some({
+                            let mut fetched = vec![self.cd(tgt).name.clone()];
+                            for &x in &self.hand {
+                                if let Some(i) = b.iter().position(|&y| y == x) {
+                                    b.swap_remove(i);
+                                } else if x != tgt {
+                                    fetched.push(self.cd(x).name.clone());
+                                }
+                            }
+                            fetched.join(" + ")
+                        }),
+                        None => None,
+                    };
+                    let msg = match &fetched {
+                        Some(f) if self.log.is_some() => format!("tutor {} -> {} (enables the combo)", self.cd(t).name, f),
+                        _ => String::new(), // not traced: never logged
+                    };
+                    let mut logged = false;
                     let mut res = find_combo(self);
                     if res.is_none() && self.cd(t).p.mode == Mode::Summons {
                         for u in self.hand.clone() {
@@ -3677,6 +3700,8 @@ impl Game {
                                 probe.whatif_pre_keeper = 0;
                                 res = find_combo(&probe);
                                 if res.is_some() {
+                                    lg!(self, "{}", msg);
+                                    logged = true;
                                     self.m_ritual(u);
                                     break;
                                 }
@@ -3689,6 +3714,8 @@ impl Game {
                         if probe.m_cast(tgt) {
                             res = find_combo(&probe);
                             if res.is_some() {
+                                lg!(self, "{}", msg);
+                                logged = true;
                                 self.m_cast(tgt);
                             }
                         }
@@ -3698,8 +3725,11 @@ impl Game {
                         self.whatif_pool_g = None;
                     }
                     if let Some(mut r) = res {
-                        r.tutored = Some(format!("{} -> {}", self.cd(t).name, self.cd(tgt).name));
-                        lg!(self, "tutor {} -> {} (enables the combo)", self.cd(t).name, self.cd(tgt).name);
+                        let f = fetched.unwrap_or_else(|| self.cd(tgt).name.clone());
+                        r.tutored = Some(format!("{} -> {}", self.cd(t).name, f));
+                        if !logged {
+                            lg!(self, "{}", msg);
+                        }
                         return Some(r);
                     }
                     self.restore(snap);
