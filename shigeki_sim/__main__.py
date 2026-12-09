@@ -131,6 +131,7 @@ def main():
                 print(f"  T{turn} [{g}g {c + sp}c] {text}")
             t, line, m, tut, _ = tr["game"]
             print(f"=> infinite on turn {t}: {line}" + (f" (tutored {tut})" if tut else ""))
+            print("\n".join(engine.story_lines(tr["result"])))
         return
 
     for path in a.decklists:  # validate + print notes once, before spawning workers

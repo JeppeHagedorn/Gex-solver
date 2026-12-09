@@ -93,6 +93,7 @@ impl Search {
         for &s in seeds {
             crate::prof!(7);
             let mut c = g.clone_game();
+            c.explain = false;
             c.set_rng(PyRandom::new(s as u64));
             c.determinize();
             prepare(&mut c);
@@ -205,6 +206,7 @@ impl Search {
 /// Carlo decisions): rule bottoms (no nested bottom search).
 pub fn pilot_game(g: &Game, n: i32, seed: u32, opts: &'static Opts) -> i32 {
     let mut c = g.clone_game();
+    c.explain = false;
     c.set_rng(PyRandom::new(seed as u64));
     c.determinize();
     c.mulligans = n;

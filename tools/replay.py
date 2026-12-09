@@ -59,6 +59,9 @@ def main():
                                                            if not st["result"] and "best_loop" in d else ""))
     turn = tr["game"][0]
     print(f"\ninfinite on turn {turn}" if turn else f"\nno infinite by turn {opts.max_turns}")
+    if tr["result"] and tr["result"].get("story"):
+        print("how it goes infinite (pool after each step):")
+        print("\n".join(engine.story_lines(tr["result"])))
 
 
 if __name__ == "__main__":

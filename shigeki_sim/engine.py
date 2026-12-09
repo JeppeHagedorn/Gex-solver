@@ -101,3 +101,11 @@ def calibrate(path, opts, jobs=0, hands=400, rollouts=48, seed=12345, log=print)
     for line in out["log"]:
         log(line)
     return {int(k): v for k, v in out["table"].items()}
+
+
+def story_lines(result, indent="    "):
+    """The win, step by step as the solver checked it (combo result's "story"): one line per play with the pool after it."""
+    out = []
+    for i, (text, g, o) in enumerate((result or {}).get("story") or []):
+        out.append(f"{indent}{i + 1:>2}. [{g}g {o}c] {text}")
+    return out

@@ -139,6 +139,7 @@ fn play_one(db: &'static Db, opts: &'static Opts, seed: u64, record: bool, snaps
     if record {
         g.log = Some(Vec::new());
         g.snaps = snaps;
+        g.explain = true;
     }
     if opts.mc {
         g.search = Some(Box::new(Search::new(PyRandom::new(seed ^ 0xC0FFEE), opts)));

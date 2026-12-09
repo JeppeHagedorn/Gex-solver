@@ -476,6 +476,7 @@ function render() {
   const eqBf = st.artifacts.some((a) => kindOf(a.name) === "haste_equip");
   const eqWhere = eqBf ? "on battlefield" : st.hand.some((x) => kindOf(x[1]) === "haste_equip") ? "in hand"
     : st.gy.some((x) => kindOf(x[1]) === "haste_equip") ? "in graveyard (Channel can fetch it)" : null;
+  const hasteSrc = ((st.creatures || []).concat(st.artifacts || [], st.enchantments || []).find((p) => ["shang_chi", "elixir"].includes(kindOf(p.name))) || {}).name;
   const keeperWhere = st.keepers ? "on battlefield" : st.hand.some((x) => kindOf(x[1]) === "keeper") ? "in hand"
     : st.gy.some((x) => kindOf(x[1]) === "keeper") ? "in graveyard" : null;
   const untappers = names((k) => k === "untapper" || k === "druid");
@@ -485,7 +486,14 @@ function render() {
   const status = st.result
     ? `<div class="status ok">INFINITE: ${esc(st.result.line)} · Shigeki returned by ${esc(st.result.shigeki_regrowth)}${st.result.extra_regrowths.length ? " · extras: " + esc(st.result.extra_regrowths.join(", ")) : ""}${st.result.keeper ? " · Keeper " + esc(st.result.keeper) : ""}${st.result.equipment ? " · " + esc(st.result.equipment) : ""}${st.result.setup ? " · " + esc(st.result.setup) : ""}${st.result.tutored ? " · tutored " + esc(st.result.tutored) : ""} · nets ${st.result.net_per_loop} per loop</div>`
     : `<div class="status">${esc(d.blocker || "not checked yet")}</div>`;
-  const ledger = st.result && st.result.loop_steps ? `<table class="pz-ledger">${st.result.loop_steps.map(([t, v]) => `<tr><td class="n">${v > 0 ? "+" : ""}${v}</td><td>${esc(t)}</td></tr>`).join("")}</table>` : "";
+  const perRound = st.result && st.result.loop_steps ? `<table class="pz-ledger">${st.result.loop_steps.map(([t, v]) => `<tr><td class="n">${v > 0 ? "+" : ""}${v}</td><td>${esc(t)}</td></tr>`).join("")}</table>` : "";
+  // the win step by step from this position, as the solver checked it (engine ComboRes::story), pool after each step
+  const story = st.result && (st.result.story || []).length
+    ? `<div class="pz-note">How it goes infinite from here (pool after each step):</div><table class="pz-ledger story">${st.result.story.map(([t, g, o], i) => `<tr><td class="n">${i + 1}.</td><td class="n">${g}G${o ? " " + o : ""}</td><td>${esc(t)}</td></tr>`).join("")}</table>`
+    : "";
+  const ledger = story
+    ? story + (perRound ? `<details><summary>Mana per round, steady state</summary>${perRound}</details>` : "")
+    : perRound;
   const best = (!st.result && d.best_loop) ? `<div>Closest loop: ${esc(d.best_loop)} (net ${d.best_net} per iteration)</div>` : "";
 
   $("#view").innerHTML = `
@@ -517,7 +525,7 @@ function render() {
       <div class="checks">
         <div>${yn(untappers.length)} Untapper: ${untappers.length ? esc(untappers.join(", ")) : "none in hand/graveyard"}</div>
         <div>${yn(regrowths.length)} Regrowths: ${regrowths.length ? esc(regrowths.join(", ")) : "none"}</div>
-        <div>${yn(eqWhere)} Haste equipment: ${eqWhere || "none"}${untappers.length === 1 && untappers[0] === "Llanowar Druid" ? " (Druid needs it)" : ""}</div>
+        <div>${yn(eqWhere || hasteSrc)} Haste for the Druid: ${eqWhere ? "equipment " + eqWhere : hasteSrc ? esc(hasteSrc) + " on battlefield" : "none"}${!eqWhere && !hasteSrc && untappers.length === 1 && untappers[0] === "Llanowar Druid" ? " (Druid needs it)" : ""}</div>
         <div>${yn(keeperWhere)} Keeper of Progenitus: ${keeperWhere || "not found"}</div>
         ${best}
       </div>

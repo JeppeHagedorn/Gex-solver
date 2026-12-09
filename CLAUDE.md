@@ -66,6 +66,13 @@ fork". In this cloud container cargo *is* on the PATH (the PowerShell note below
   Uncage's extras; the what-if runs quiet, so their own lines were lost), *before* a ritual or Shang-Chi cast the
   what-if found; `ComboRes::tutored` names them too. User's seed 389157580 read "cast Llanowar Druid" before the
   Summons that fetched it. Log-only: baselines unchanged.
+- Win explanations: `ComboRes::story` is the solver's own check (`simulate_inner`, arg `narr`) re-run with narration
+  for the found candidate: one line per play with the pool after it (opener from the current position, round 1 in
+  full, round 2 as a total, the per-round gain). Only when `Game::explain` (set on the traced game in `play_one`,
+  copied by `clone_game`, off in MC rollouts and `pilot_game`); a cache hit without a story is re-solved for it.
+  The INFINITE log line is a sentence now (`combo_repr`), not a dict; the viewer shows the story with the old
+  steady-state `loop_steps` folded under it, and counts Shang-Chi / Elixir as the Druid's haste. User's seed
+  746100760 ("X=7 from 4G + 2C?": round 1 is X=6 after Druid + True Ancestry from hand). Baselines unchanged.
 - `tools/categories.py`: deck-composition local search over Goldwyn's categories (−1 of A, +1 of B; screen on one
   seed block, confirm the best 3 on another).
 - `extra_recursion(r, used)`: the other slots of a multi-target regrowth (slots, `land_slots`, `fetch_modes`) after

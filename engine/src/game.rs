@@ -319,6 +319,7 @@ pub fn combo_json(r: &ComboRes) -> serde_json::Value {
         "extra_regrowths": r.extra_regrowths, "keeper": r.keeper, "equipment": r.equipment,
         "net_per_loop": r.net_per_loop, "line": r.line, "turn": r.turn,
         "loop_steps": r.loop_steps.iter().map(|(t, v)| serde_json::json!([t, v])).collect::<Vec<_>>(),
+        "story": r.story.iter().map(|(t, g, o)| serde_json::json!([t, g, o])).collect::<Vec<_>>(),
     });
     if let Some(t) = &r.tutored {
         v["tutored"] = serde_json::json!(t);
@@ -446,6 +447,8 @@ pub struct Game {
     pub clues: i32,
     pub floated: bool,
     pub log: Option<Vec<LogEntry>>, // the recorder (Python: recorder); None in copies
+    /// the solver writes ComboRes::story (step-by-step line); on for the traced game and its probes, off in rollouts
+    pub explain: bool,
     pub snaps: bool,                // with log: also record a full state snapshot per entry (the viewer)
     pub search: Option<Box<Search>>,
     pub known_bottom: usize,
@@ -520,6 +523,7 @@ impl Game {
             floated: false,
             log: None,
             snaps: false,
+            explain: false,
             search: None,
             known_bottom: 0,
             known_top: 0,
@@ -595,6 +599,7 @@ impl Game {
             floated: self.floated,
             log: None,
             snaps: false,
+            explain: self.explain,
             search: None,
             known_bottom: self.known_bottom,
             known_top: self.known_top,
@@ -1728,21 +1733,31 @@ impl Game {
     }
 
     /// Python repr of the result dict (for logs)
+    /// The log line of a win: what the loop is made of, in words (the step-by-step play is ComboRes::story).
     pub fn combo_repr(&self, r: &ComboRes) -> String {
-        let opt = |o: &Option<String>| o.as_ref().map_or("None".to_string(), |s| py_repr_str(s));
-        let list = |v: &Vec<String>| format!("[{}]", v.iter().map(|s| py_repr_str(s)).collect::<Vec<_>>().join(", "));
-        let mut s = format!(
-            "{{'czc': {}, 'untappers': {}, 'shigeki_regrowth': {}, 'extra_regrowths': {}, 'keeper': {}, 'equipment': {}, 'net_per_loop': {}, 'line': {}",
-            opt(&r.czc), list(&r.untappers), py_repr_str(&r.shigeki_regrowth), list(&r.extra_regrowths),
-            opt(&r.keeper), opt(&r.equipment), r.net_per_loop, py_repr_str(&r.line)
-        );
-        if let Some(t) = &r.tutored {
-            s += &format!(", 'tutored': {}", py_repr_str(t));
+        let mut s = format!("{} untaps the lands each round", r.untappers.join(" + "));
+        s += &format!("; {} returns Shigeki", r.shigeki_regrowth);
+        if !r.extra_regrowths.is_empty() {
+            s += &format!("; extra regrowths re-buy the untapper: {}", r.extra_regrowths.join(", "));
+        }
+        match r.keeper.as_deref() {
+            Some("on battlefield") => s += "; Keeper of Progenitus in play doubles the Forests",
+            Some(k) => s += &format!("; Keeper of Progenitus {k} doubles the Forests"),
+            None => {}
+        }
+        if let Some(e) = &r.equipment {
+            s += &format!("; haste from {e}");
+        }
+        if let Some(c) = &r.czc {
+            s += &format!("; opener: {c}");
         }
         if let Some(t) = &r.setup {
-            s += &format!(", 'setup': {}", py_repr_str(t));
+            s += &format!("; setup: {t}");
         }
-        s += &format!(", 'turn': {}}}", r.turn);
+        if let Some(t) = &r.tutored {
+            s += &format!("; tutored {t}");
+        }
+        s += &format!(". Each round nets +{} mana.", r.net_per_loop);
         s
     }
 

@@ -21,6 +21,9 @@ pub struct ComboRes {
     pub net_per_loop: i32,
     /// the loop's mana, one entry per part (text, mana it adds or costs per iteration); the entries sum to net_per_loop
     pub loop_steps: Vec<(String, i32)>,
+    /// how the line is played from this position, step by step as the solver checked it: (text, green, other mana
+    /// after the step). Only for games with `explain` on (the traced game); empty otherwise.
+    pub story: Vec<(String, i32, i32)>,
     pub line: String,
     pub tutored: Option<String>,
     pub setup: Option<String>,
@@ -349,7 +352,10 @@ pub fn find_combo(g: &Game) -> Option<ComboRes> {
 pub fn find_combo_keyed(g: &Game, key: u128) -> Option<ComboRes> {
     crate::prof!(16);
     if let Some(r) = CACHE.with(|c| c.borrow().get(&key).map(|r| r.as_deref().cloned())) {
-        return r;
+        // a hit from an unexplained game has no story: solve again for the explained one
+        if !(g.explain && r.as_ref().map_or(false, |r| r.story.is_empty())) {
+            return r;
+        }
     }
     let r = find_combo_raw(g, None);
     CACHE.with(|c| {
@@ -676,6 +682,11 @@ fn find_combo_raw(g: &Game, mut diag: Option<&mut Diag>) -> Option<ComboRes> {
             };
             let frank = !cand.extras.is_empty() || cand.r0_druid.is_some() || cand.s.len() > 1;
             let loop_steps = loop_breakdown(g, k0, &counts, cand);
+            let mut story = Vec::new();
+            if g.explain {
+                let cz = czc.as_ref().map(|(a, ck)| (a.as_slice(), *ck));
+                let _ = simulate_inner(g, k0, &cand.setup, cs, cand.r0, cand.r0_druid, cx, druid_bf, ua, &counts, cz, Some(&mut story));
+            }
             return Some(ComboRes {
                 czc: czc_desc,
                 untappers: pieces.clone(),
@@ -694,6 +705,7 @@ fn find_combo_raw(g: &Game, mut diag: Option<&mut Diag>) -> Option<ComboRes> {
                 equipment: st.eq_card.map(|e| format!("{} from {}", cd(e).name, src_name(st.eq_src.unwrap()))),
                 net_per_loop: cand.net,
                 loop_steps,
+                story,
                 line: pieces.join("+") + if frank { " (frankenstein)" } else { "" },
                 tutored: None,
                 setup: None,
@@ -798,7 +810,7 @@ fn simulate(
     czc: Option<(&[C], bool)>,
 ) -> bool {
     crate::prof!(9);
-    match simulate_inner(g, k0, setup, s, r0, r0_druid, extras, druid_bf, unt_all, counts, czc) {
+    match simulate_inner(g, k0, setup, s, r0, r0_druid, extras, druid_bf, unt_all, counts, czc, None) {
         Ok(b) => b,
         Err(Fail) => false,
     }
@@ -825,6 +837,7 @@ fn simulate_inner(
     unt_all: &[C],
     counts: &Counts,
     czc: Option<(&[C], bool)>,
+    mut narr: Option<&mut Vec<(String, i32, i32)>>,
 ) -> Result<bool, Fail> {
     let db = g.db;
     let cd = |c: C| -> &'static Card { &db.cards[c as usize] };
@@ -837,6 +850,25 @@ fn simulate_inner(
     let mut st_eq = matches!(eq_src, Some(Src::Bf) | Some(Src::Hand));
     let eqc = eq_cost.unwrap_or(0);
 
+    // narration (explain mode only): text, then the pool after the step
+    let mut mute = false; // round 2 repeats round 1: only its total is told
+    macro_rules! say {
+        ($($arg:tt)*) => {
+            if let (false, Some(n)) = (mute, narr.as_deref_mut()) {
+                n.push((format!($($arg)*), pool[0], pool[1] + pool[2]));
+            }
+        };
+    }
+    let nm = |c: C| -> &'static str { cd(c).name.as_str() };
+    let haste_src: Option<&'static str> = if narr.is_some() {
+        g.creatures.iter().chain(&g.artifacts).chain(&g.enchantments).filter_map(|p| p.card)
+            .find(|&c| matches!(cd(c).kind, Kind::ShangChi | Kind::Elixir)).map(nm)
+    } else {
+        None
+    };
+    say!("Start: {} green + {} colorless{}, Shigeki in {}", pool[0], pool[1],
+         if pool[2] > 0 { format!(" + {} for creature abilities only (Shang-Chi's mana; Channel is one)", pool[2]) } else { String::new() },
+         match g.sz { Zone::Bf => "play", Zone::Cz => "the command zone", Zone::Gy => "the graveyard", Zone::Hand => "hand" });
     macro_rules! can {
         ($gen:expr, $green:expr) => {{
             let (gen, green) = ($gen, $green);
@@ -879,7 +911,21 @@ fn simulate_inner(
             }
             let (gc, gr) = ucost(u);
             pay!(gc, gr);
-            pool[0] += prod_of!(u);
+            let n = prod_of!(u);
+            pool[0] += n;
+            if narr.is_some() {
+                let w = if cd(u).kind == Kind::Druid { "Forests" } else {
+                    match cd(u).p.what { What::Basics => "basic lands", What::Forests => "Forests", What::All => "lands" } };
+                let dbl = if st_k > 0 { format!(", Keeper x{st_k} doubles them") } else { String::new() };
+                if cd(u).kind == Kind::Druid {
+                    let haste = if st_eq { format!("equip {} for haste", eq_card.map_or("equipment", nm)) }
+                        else { format!("haste from {}", haste_src.unwrap_or("your haste source")) };
+                    let c = if eqc > 0 { format!("{} + equip {eqc}", gc + gr - eqc) } else { format!("{}", gc + gr) };
+                    say!("Cast {} ({c}), {haste}; sacrifice it: untap your {w}, +{n}{dbl}", nm(u));
+                } else {
+                    say!("Cast {} ({}): untap your {w}, +{n}{dbl}", nm(u), gc + gr);
+                }
+            }
         }};
     }
 
@@ -914,7 +960,9 @@ fn simulate_inner(
         st_k += 1;
         let base = g.whatif_pool_g.unwrap_or(g.pool_g);
         let left = base - g.whatif_pre_keeper - g.spell_cost(kc);
-        pool[0] += g.ledger.keeper_credit(left, left);
+        let credit = g.ledger.keeper_credit(left, left);
+        pool[0] += credit;
+        say!("Cast {} ({}) before tapping the Forests it doubles: +{credit}", kc.name, g.spell_cost(kc));
     }
     // Llanowar Druid on the battlefield untaps the Forests as early as it can (after Keeper doubles them):
     // before the equipment from hand, unless it is summoning sick and needs that equipment
@@ -924,9 +972,11 @@ fn simulate_inner(
         if let Some(i) = zi(&pieces, dcard.unwrap()) {
             zone[i] = Z::Gy;
         }
+        say!("Sacrifice the Llanowar Druid already in play: untap your Forests, +{}", prods[(st_k - k0) as usize].forests);
     }
     if eq_src == Some(Src::Hand) {
         pay!(cd(eq_card.unwrap()).gen, 0);
+        say!("Cast {} ({})", nm(eq_card.unwrap()), cd(eq_card.unwrap()).gen);
     }
     if druid_sick == Some(true) && st_eq {
         pay!(eqc, 0);
@@ -934,6 +984,8 @@ fn simulate_inner(
         if let Some(i) = zi(&pieces, dcard.unwrap()) {
             zone[i] = Z::Gy;
         }
+        say!("Equip {} to the Llanowar Druid in play ({eqc}) for haste; sacrifice it: untap your Forests, +{}",
+             nm(eq_card.unwrap()), prods[(st_k - k0) as usize].forests);
     }
     // get Shigeki into hand
     let sz = g.sz;
@@ -944,16 +996,21 @@ fn simulate_inner(
                     return Ok(false);
                 }
                 pay!(eqc, 0);
+                say!("Equip {} to Shigeki ({eqc}) for haste", eq_card.map_or("the equipment", nm));
             }
             ability!(1, 1);
+            say!("Activate Shigeki (1G): it returns to your hand (whatever it reveals is a bonus)");
         }
         Zone::Cz => {
             if !st_eq {
                 return Ok(false);
             }
-            pay!((1 + 2 * g.tax - g.discount()).max(0), 1);
+            let c = (1 + 2 * g.tax - g.discount()).max(0) + 1;
+            pay!(c - 1, 1);
             pay!(eqc, 0);
             ability!(1, 1);
+            say!("Cast Shigeki from the command zone ({c}), equip {} ({eqc}), activate it (1G): back to your hand",
+                 eq_card.map_or("the equipment", nm));
         }
         Zone::Gy => {
             let mut r: Option<C> = None;
@@ -967,6 +1024,7 @@ fn simulate_inner(
             if let Some(i) = zi(&pieces, r) {
                 zone[i] = Z::Gy;
             }
+            say!("Cast {} ({}): Shigeki from the graveyard to your hand", nm(r), g.spell_cost(cd(r)));
         }
         Zone::Hand => {}
     }
@@ -981,6 +1039,7 @@ fn simulate_inner(
             && (cd(u).kind != Kind::Druid || st_eq || g.creature_haste())
             && can!(gc, gr)
         {
+            say!("{} is already in hand: use it now, so the first Channel returns it from the graveyard", nm(u));
             cast_untapper!(u);
             zone[i] = Z::Gy;
         }
@@ -994,6 +1053,7 @@ fn simulate_inner(
         }
         let (gc, gr) = ucost(u);
         if prod_of!(u) - gc - gr > 0 && can!(gc, gr) {
+            say!("(a spare {} in hand is cast once as a ritual; it is not part of the loop)", nm(u));
             cast_untapper!(u);
         }
     }
@@ -1008,6 +1068,7 @@ fn simulate_inner(
             if can!(g.spell_gen(cd(r)) + gc, cd(r).green + gr) {
                 pay!(g.spell_gen(cd(r)), cd(r).green);
                 zone[ri] = Z::Gy;
+                say!("Cast {} from hand ({}): {} back from the graveyard", nm(r), g.spell_cost(cd(r)), nm(u));
                 cast_untapper!(u);
             }
         }
@@ -1019,19 +1080,29 @@ fn simulate_inner(
     if let Some((a, ck)) = czc {
         czc_k = ck;
         czc_eq = eq_src == Some(Src::Gy);
-        ability!(2 * (a.len() as i32 + czc_k as i32 + czc_eq as i32), 2);
+        let xa = a.len() as i32 + czc_k as i32 + czc_eq as i32;
+        ability!(2 * xa, 2);
         for &u in a {
             let i = zi(&pieces, u).unwrap();
             zone[i] = Z::Hand;
+        }
+        if narr.is_some() {
+            let mut got: Vec<&str> = a.iter().map(|&u| nm(u)).collect();
+            if czc_k { got.push(nm(kcard.unwrap())); }
+            if czc_eq { got.push(nm(eq_card.unwrap())); }
+            say!("Opener: Channel Shigeki from hand, X={xa} ({}): return {}; Shigeki goes to the command zone",
+                 2 * xa + 2, got.join(", "));
         }
         if czc_k {
             let kc = cd(kcard.unwrap());
             pay!(g.spell_gen(kc), kc.green);
             st_k += 1;
+            say!("Cast {} ({})", kc.name, g.spell_cost(kc));
         }
         if czc_eq {
             pay!(cd(eq_card.unwrap()).gen, 0);
             st_eq = true;
+            say!("Cast {} ({})", nm(eq_card.unwrap()), cd(eq_card.unwrap()).gen);
         }
         if !st_eq {
             return Ok(false);
@@ -1043,18 +1114,29 @@ fn simulate_inner(
             let i = zi(&pieces, u).unwrap();
             zone[i] = Z::Gy;
         }
-        pay!((1 + 2 * (g.tax + if sz == Zone::Cz { 1 } else { 0 }) - g.discount()).max(0), 1);
+        let c = (1 + 2 * (g.tax + if sz == Zone::Cz { 1 } else { 0 }) - g.discount()).max(0);
+        pay!(c, 1);
         pay!(eqc, 0);
         ability!(1, 1);
+        say!("Cast Shigeki from the command zone ({}), equip {} ({eqc}), activate it (1G): back to your hand",
+             c + 1, eq_card.map_or("the equipment", nm));
     }
     // two loop iterations
     stage = 3;
     let mut totals = [0i32; 2];
     for it in 0..2 {
+        mute = it == 1;
         let x = zone.iter().filter(|&&z| z == Z::Gy).count() as i32;
         let fetch_k = it == 0 && ksrc == Some(Src::Gy) && !czc_k;
         let fetch_eq = it == 0 && eq_src == Some(Src::Gy) && !czc_eq;
-        ability!(2 * (x + fetch_k as i32 + fetch_eq as i32), 2);
+        let xx = x + fetch_k as i32 + fetch_eq as i32;
+        ability!(2 * xx, 2);
+        if narr.is_some() {
+            let mut got: Vec<&str> = pieces.iter().zip(zone.iter()).filter(|(_, &z)| z == Z::Gy).map(|(&c, _)| nm(c)).collect();
+            if fetch_k { got.push(nm(kcard.unwrap())); }
+            if fetch_eq { got.push(nm(eq_card.unwrap())); }
+            say!("Round {}: Channel Shigeki, X={xx} ({}): return {} to your hand", it + 1, 2 * xx + 2, got.join(", "));
+        }
         for z in zone.as_mut_slice().iter_mut() {
             if *z == Z::Gy {
                 *z = Z::Hand;
@@ -1064,10 +1146,12 @@ fn simulate_inner(
             let kc = cd(kcard.unwrap());
             pay!(g.spell_gen(kc), kc.green);
             st_k += 1;
+            say!("Cast {} ({}); it stays, doubling the Forests from now on", kc.name, g.spell_cost(kc));
         }
         if fetch_eq {
             pay!(cd(eq_card.unwrap()).gen, 0);
             st_eq = true;
+            say!("Cast {} ({}); it stays", nm(eq_card.unwrap()), cd(eq_card.unwrap()).gen);
         }
         for &u in s {
             cast_untapper!(u);
@@ -1078,15 +1162,29 @@ fn simulate_inner(
             pay!(g.spell_gen(cd(r)), cd(r).green);
             let ri = zi(&pieces, r).unwrap();
             zone[ri] = Z::Gy;
+            say!("Cast {} ({}): return {} again", nm(r), g.spell_cost(cd(r)), nm(u));
             cast_untapper!(u);
         }
         pay!(g.spell_gen(cd(r0)), cd(r0).green);
         let i0 = zi(&pieces, r0).unwrap();
         zone[i0] = Z::Gy;
+        match r0_druid {
+            Some(d) => say!("Cast {} ({}): return Shigeki to your hand, and {} with its second target", nm(r0), g.spell_cost(cd(r0)), nm(d)),
+            None => say!("Cast {} ({}): return Shigeki to your hand", nm(r0), g.spell_cost(cd(r0))),
+        }
         if let Some(d) = r0_druid {
             cast_untapper!(d);
         }
         totals[it] = pool[0] + pool[1];
+        mute = false;
+        if it == 0 {
+            say!("End of round 1: {} mana left, the loop cards back in the graveyard and Shigeki in hand", totals[0]);
+        } else {
+            say!("Round 2, the same plays again (Channel X={}): ends with {} mana", x, totals[1]);
+        }
+    }
+    if totals[1] > totals[0] {
+        say!("Each round ends {} mana richer than the one before: repeat for arbitrarily large mana", totals[1] - totals[0]);
     }
     Ok(totals[1] > totals[0])
 }
