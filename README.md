@@ -260,11 +260,17 @@ mostly keeps hands with an untapper in them. Caveats:
 
 Card support (oracle text checked on Scryfall):
 
+* **Peerless Recycling draws the opponents out**: cast every round with the gift promised, an opponent draws a card
+  each time, so a loop that only breaks even (net 0 mana per round) is a win too, shown as "(draw-out)". Only mana
+  is modelled, no win-condition check: a mana-positive loop is assumed to find one. Paired: rule −0.0175 ± 0.0010
+  turns (330 faster / 1 slower), planner −0.017 ± 0.003, Monte Carlo −0.011 ± 0.006.
+
 * **Thousand-Year Elixir** (`elixir`): activation haste for creatures, like Shang-Chi without the mana (Shigeki's
   spin, Llanowar Druid). Its `{1},{T}` untap is used once per turn after everything is tapped (`elixir_untap`):
   Arbor Elf again on its best Forest (a Wild Growth / Utopia Sprawl Forest nets +1 or more), a levelled Joraga
   (+1), or a green dork paid with colorless (Sol Ring's mana turned green). Rule −0.0041 ± 0.0005 turns (100k
-  paired, 459 faster / 57 slower), planner −0.003 ± 0.002. **Surrak and Goreclaw** uses the same kind (haste for
+  paired, 459 faster / 57 slower), planner −0.003 ± 0.002. It also untaps **Shang-Chi** ({1} for 2 more creature-ability
+  mana): rule −0.0008 ± 0.0003, planner neutral, Monte Carlo −0.0025 ± 0.0019. **Surrak and Goreclaw** uses the same kind (haste for
   creatures entering after it).
 * **Return of the Mole Man** (`mole_man`): every land entering mills two.
 * **Chord of Calling** (tutor `chord`, X = the creature's mana value, onto the battlefield; convoke not modelled),
@@ -320,10 +326,10 @@ Pilot changes (paired over the same seeds; rule = `--no-mc --no-plan`, planner =
 
 | `decklist_gex.txt` | mean turn |
 |---|---|
-| rule, `-n 10000 --seed 1 --no-mc --no-plan` | 6.185 (v6; v5 6.168; v4 6.153; the starting list 6.413) |
-| rule, same, `--protect` | 9.108 |
-| planner, `-n 2000 --seed 1 --no-mc` | 5.671 (v5 5.643; v4 5.621; starting list 5.821) |
-| Monte Carlo, `-n 2000 --seed 11` | 5.356 (256 mulligan rollouts; 5.361 with 64; v5 5.378; v4 5.378; starting list 5.524) |
+| rule, `-n 10000 --seed 1 --no-mc --no-plan` | 6.165 (v6, with draw-out loops; 6.185 before; v5 6.168; v4 6.153; the starting list 6.413) |
+| rule, same, `--protect` | 9.101 (9.108 before draw-out) |
+| planner, `-n 2000 --seed 1 --no-mc` | 5.652 (5.671 before draw-out; v5 5.643; v4 5.621; starting list 5.821) |
+| Monte Carlo, `-n 2000 --seed 11` | 5.342 (5.356 before draw-out; 256 mulligan rollouts; 5.361 with 64; v5 5.378; v4 5.378; starting list 5.524) |
 
 Options added here: `--black-permanents N` (Reap returns up to N cards; default 0, Reap is blank) and `--protect`
 (a combo only counts with Dosan the Falling Leaf on the battlefield or Veil of Summer in hand; before going off the

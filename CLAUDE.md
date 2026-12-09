@@ -47,7 +47,7 @@ fork". In this cloud container cargo *is* on the PATH (the PowerShell note below
   the battlefield is a removal target, score 40) and lumpy combat (`attack` chance, per-game `opp.power`, per-attack
   swing; mean stays `damage`). `run_position` op `opp_turn` runs `opp_end_turn` (tests). Sim stats carry
   `opp ...` counts; the CLI prints them and "lost to combat damage". Pod baselines (v6): rule 10k casual 7.584,
-  high 8.857, cEDH 10.661; planner 6k 6.824, 8.091, 10.006.
+  high 8.857, cEDH 10.661; planner 6k 6.824, 8.091, 10.006 (before draw-out; not re-run).
   Land auras: `aura_off` (in `remove_perm`, and for wipes that take enchantments) takes the bonus off a land.
   Glacial Chasm stays a blank card; on the battlefield it is `opp.chasm` (card, age), outside `lands` (no mana):
   `a_answer` saves the land drop (`chasm_drop`, played in `opp_end_turn`), Crop Rotation fetches it in the damage
@@ -209,12 +209,12 @@ Rust one was checked game-for-game against it, viewer snapshots included.)
 
   | command | current mean turn |
   |---|---|
-  | `python3 -m shigeki_sim decklist.txt -n 10000 --seed 1 --no-mc --no-plan` (< 1 s) | 6.440 (fork; upstream 6.447) |
-  | `python3 -m shigeki_sim decklist.txt -n 10000 --seed 1 --no-mc` (~25 s) | 6.032 (fork; upstream 6.034) |
+  | `python3 -m shigeki_sim decklist.txt -n 10000 --seed 1 --no-mc --no-plan` (< 1 s) | 6.423 (fork; upstream 6.447; 6.440 before draw-out) |
+  | `python3 -m shigeki_sim decklist.txt -n 10000 --seed 1 --no-mc` (~25 s) | 6.018 (fork; upstream 6.034; 6.032 before draw-out) |
   | `python3 -m shigeki_sim decklist.txt -n 2000 --seed 11` (Monte Carlo, ~10 s + calibration) | 5.767 (upstream; not re-run in the fork) |
-  | `python3 -m shigeki_sim decklist_gex.txt -n 10000 --seed 1 --no-mc --no-plan` | 6.185 (`--protect`: 9.108) |
-  | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 1 --no-mc` | 5.671 |
-  | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 11` | 5.356 |
+  | `python3 -m shigeki_sim decklist_gex.txt -n 10000 --seed 1 --no-mc --no-plan` | 6.165 (`--protect`: 9.101; 6.185 / 9.108 before draw-out) |
+  | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 1 --no-mc` | 5.652 (5.671 before draw-out) |
+  | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 11` | 5.342 (5.356 before draw-out) |
 
   (Fork moves on decklist.txt: Kenrith's Transformation held as blank, multi-target recursion -0.014.)
 
