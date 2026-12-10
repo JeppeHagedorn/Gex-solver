@@ -1427,6 +1427,7 @@ impl Game {
     pub fn end_turn(&mut self) {
         crate::prof!(21);
         self.top_tutor_eot();
+        self.spare_mana_eot();
         // Burgeoning: each of three opponents plays a land in their turn
         for _ in 0..3 * self.burgeonings() {
             if let Some(c) = self.hand.iter().copied().find(|&c| self.cd(c).is_land) {
@@ -3532,6 +3533,41 @@ impl Game {
             -priority
         });
         targets.first().copied()
+    }
+
+    /// Mana that would empty at the end of the turn goes into permanents that are worth having out next turn:
+    /// Llanowar Druid (untapped and unsick next turn: one free untap of the Forests), haste equipment, Shriekhorn.
+    fn spare_mana_eot(&mut self) {
+        if self.result.is_some() || self.lost || self.turn >= self.opts.max_turns {
+            return;
+        }
+        loop {
+            let pick = self.hand.iter().copied().find(|&c| {
+                let k = self.cd(c).kind;
+                matches!(k, Kind::Druid | Kind::HasteEquip | Kind::Shriekhorn)
+                    && self.can_pay(self.spell_gen(self.cd(c)), self.cd(c).green)
+            });
+            match pick {
+                Some(c) => {
+                    let cc = self.cd(c);
+                    if cc.kind == Kind::Shriekhorn {
+                        remove_first(&mut self.hand, c);
+                        self.pay(self.spell_gen(cc), cc.green);
+                        let mut p = Perm::new(c, false);
+                        p.counters = cc.p.charges;
+                        self.artifacts.push(p);
+                        lg!(self, "end of turn: Shriekhorn with mana that would be lost");
+                        self.activate_shriekhorn();
+                        continue;
+                    }
+                    if !self.m_cast(c) {
+                        return;
+                    }
+                    lg!(self, "end of turn: {} with mana that would be lost", cc.name);
+                }
+                None => return,
+            }
+        }
     }
 
     /// Worldly Tutor at the end of the turn, with mana left over: the creature goes on top and is drawn next turn.

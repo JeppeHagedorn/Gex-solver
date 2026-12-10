@@ -664,6 +664,16 @@ def test_shigeki_cast_with_creature_haste_keeps_the_turn_going():
     assert g.after["shigeki"]["zone"] == "hand" and g.after["pool"]["g"] == 0 and len(g.after["gy"]) == 3
 
 
+def test_spare_mana_at_end_of_turn_casts_druid_equipment_and_shriekhorn():
+    # mana that would empty goes into permanents worth having next turn (Druid unsick: one free Forest untap)
+    g = state(0, hand=["Llanowar Druid", "Shriekhorn", "Skateboard", "Regrowth"], sz="bf", pool=5)
+    g.library = ["Forest"] * 10
+    g.run({"op": "end_turn"})
+    names = [c["name"] for c in g.after["creatures"]] + [a["name"] for a in g.after["artifacts"]]
+    assert {"Llanowar Druid", "Shriekhorn", "Skateboard"} <= set(names)
+    assert [x[1] for x in g.after["hand"]] == ["Regrowth"] and len(g.after["gy"]) == 2  # Shriekhorn milled two
+
+
 def test_shang_chi_mana_pays_channel_but_not_its_returned_spell():
     g = state(2, gy=["Regrowth"], creatures=["Shang-Chi, Master of Kung Fu"])
     g.floated = True

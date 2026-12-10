@@ -87,6 +87,12 @@ fork". In this cloud container cargo *is* on the PATH (the PowerShell note below
   floating (user's seed 467490697, T3: Medallion + Shang-Chi, 3G: cast {G}, then 2G unused instead of a second
   spin). A cast now counts as a play. Paired: rule −0.024 ± 0.001 (1001 faster / 86 slower, 40k), planner
   −0.005 ± 0.0015 (51 / 21, 6k), MC −0.0015 ± 0.007 (64 / 62). Seed 467490697: turn 6 -> 5.
+- End of turn, mana that would empty (`spare_mana_eot`, after Worldly Tutor in `end_turn`): Llanowar Druid (unsick
+  next turn: one free Forest untap, then in the graveyard for the loop), haste equipment, Shriekhorn (cast with its
+  counters and tapped at once). Found by an end-of-turn audit (unspent mana vs castable cards in hand: mills, dorks
+  and land auras were never left; Druid 2.3% of turns, equipment ~1%). Paired: rule −0.036 ± 0.001 (1473 faster /
+  151 slower, 40k; Druid alone −0.031, equipment + Shriekhorn −0.006), planner −0.018 ± 0.003 (153 / 51, 6k),
+  MC −0.0075 ± 0.008 (109 / 97).
 - `tools/categories.py`: deck-composition local search over Goldwyn's categories (−1 of A, +1 of B; screen on one
   seed block, confirm the best 3 on another).
 - `extra_recursion(r, used)`: the other slots of a multi-target regrowth (slots, `land_slots`, `fetch_modes`) after
@@ -214,12 +220,12 @@ Rust one was checked game-for-game against it, viewer snapshots included.)
 
   | command | current mean turn |
   |---|---|
-  | `python3 -m shigeki_sim decklist.txt -n 10000 --seed 1 --no-mc --no-plan` (< 1 s) | 6.423 (fork; upstream 6.447; 6.440 before draw-out) |
-  | `python3 -m shigeki_sim decklist.txt -n 10000 --seed 1 --no-mc` (~25 s) | 6.018 (fork; upstream 6.034; 6.032 before draw-out) |
+  | `python3 -m shigeki_sim decklist.txt -n 10000 --seed 1 --no-mc --no-plan` (< 1 s) | 6.382 (fork; upstream 6.447; 6.423 before end-of-turn spare mana; 6.440 before draw-out) |
+  | `python3 -m shigeki_sim decklist.txt -n 10000 --seed 1 --no-mc` (~25 s) | 5.993 (fork; upstream 6.034; 6.018 before end-of-turn spare mana; 6.032 before draw-out) |
   | `python3 -m shigeki_sim decklist.txt -n 2000 --seed 11` (Monte Carlo, ~10 s + calibration) | 5.767 (upstream; not re-run in the fork) |
-  | `python3 -m shigeki_sim decklist_gex.txt -n 10000 --seed 1 --no-mc --no-plan` | 6.138 (`--protect`: 9.068; 6.165 / 9.101 before the haste-cast fix; 6.185 / 9.108 before draw-out) |
-  | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 1 --no-mc` | 5.643 (5.652 before the haste-cast fix; 5.671 before draw-out) |
-  | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 11` | 5.335 (5.342 before the haste-cast fix; 5.356 before draw-out) |
+  | `python3 -m shigeki_sim decklist_gex.txt -n 10000 --seed 1 --no-mc --no-plan` | 6.101 (`--protect`: 8.993; 6.138 / 9.068 before end-of-turn spare mana; 6.165 / 9.101 before the haste-cast fix; 6.185 / 9.108 before draw-out) |
+  | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 1 --no-mc` | 5.619 (5.643 before end-of-turn spare mana; 5.652 before the haste-cast fix; 5.671 before draw-out) |
+  | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 11` | 5.322 (5.335 before end-of-turn spare mana; 5.342 before the haste-cast fix; 5.356 before draw-out) |
 
   (Fork moves on decklist.txt: Kenrith's Transformation held as blank, multi-target recursion -0.014.)
 

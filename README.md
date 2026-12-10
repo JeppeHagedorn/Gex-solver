@@ -326,10 +326,10 @@ Pilot changes (paired over the same seeds; rule = `--no-mc --no-plan`, planner =
 
 | `decklist_gex.txt` | mean turn |
 |---|---|
-| rule, `-n 10000 --seed 1 --no-mc --no-plan` | 6.138 (v6; 6.165 before the haste-cast fix; 6.185 before draw-out; v5 6.168; v4 6.153; the starting list 6.413) |
-| rule, same, `--protect` | 9.068 (9.101 before the haste-cast fix) |
-| planner, `-n 2000 --seed 1 --no-mc` | 5.643 (5.652 before the haste-cast fix; 5.671 before draw-out; v5 5.643; v4 5.621; starting list 5.821) |
-| Monte Carlo, `-n 2000 --seed 11` | 5.335 (5.342 before the haste-cast fix; 5.356 before draw-out; 256 mulligan rollouts; 5.361 with 64; v5 5.378; v4 5.378; starting list 5.524) |
+| rule, `-n 10000 --seed 1 --no-mc --no-plan` | 6.101 (v6; 6.138 before end-of-turn spare mana; 6.165 before the haste-cast fix; 6.185 before draw-out; v5 6.168; v4 6.153; the starting list 6.413) |
+| rule, same, `--protect` | 8.993 (9.068 before end-of-turn spare mana) |
+| planner, `-n 2000 --seed 1 --no-mc` | 5.619 (5.643 before end-of-turn spare mana; 5.652 before the haste-cast fix; 5.671 before draw-out; v5 5.643; v4 5.621; starting list 5.821) |
+| Monte Carlo, `-n 2000 --seed 11` | 5.322 (5.335 before end-of-turn spare mana; 5.342 before the haste-cast fix; 5.356 before draw-out; 256 mulligan rollouts; 5.361 with 64; v5 5.378; v4 5.378; starting list 5.524) |
 
 Options added here: `--black-permanents N` (Reap returns up to N cards; default 0, Reap is blank) and `--protect`
 (a combo only counts with Dosan the Falling Leaf on the battlefield or Veil of Summer in hand; before going off the
