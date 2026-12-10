@@ -194,7 +194,7 @@ details summary { cursor: pointer; color: var(--ink-2); font-size: 12px; }
 .st h3 { font-size: 15px; margin: 0 0 4px; }
 .st .lede { color: var(--ink-2); margin: 0 0 14px; max-width: 60rem; }
 .st .lede b { color: var(--ink); }
-.st .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
+.st .stcard { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
 .st .sub { color: var(--ink-2); font-size: 13px; margin: 0 0 10px; max-width: 60rem; }
 .st .key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
 .st .legend { display: flex; gap: 16px; font-size: 13px; color: var(--ink-2); margin: 0 0 8px; flex-wrap: wrap; }
@@ -874,7 +874,7 @@ function renderStats() {
     const d = m[1](a) - m[1](b);
     if (m[0] === "Middle 80% of games" || m[0] === "Median turn") return "";
     const better = m[3] ? d < 0 : d > 0, txt = m[2] === pct ? (d >= 0 ? "+" : "−") + (100 * Math.abs(d)).toFixed(1) + " pts" : (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(2);
-    return `<span class="${Math.abs(d) < 1e-9 ? "" : better ? "good" : "bad"}">${txt}</span>`;
+    return `<span class="${/^[+−]0(\.0+)?( pts)?$/.test(txt) ? "" : better ? "good" : "bad"}">${txt}</span>`;
   };
   const rows = M.map((m) => `<tr><td>${m[0]}</td><td>${m[2](m[1](a), a)}</td><td>${m[2](m[1](b), b)}</td><td>${diff(m)}</td></tr>`).join("");
   $("#view").innerHTML = `<div class="st">
@@ -882,31 +882,31 @@ function renderStats() {
     ${(D.stale || []).length ? `<div class="err" style="margin:0 0 10px">These numbers were made before the latest change to ${D.stale.map(esc).join(" and ")} or to the engine, so they may be off. Rebuild them with <code>tools/board_runs.sh</code> and <code>tools/board_data.py</code>.</div>` : ""}
     <p class="lede">${faster} goes infinite <b>${Math.abs(gap).toFixed(2)} turns</b> sooner on average (${f2(a.mean_turn)} vs ${f2(b.mean_turn)}),
       and is infinite by turn 5 in <b>${pct(a.by_turn_5)}</b> of games against ${pct(b.by_turn_5)}. Goldfish games: no opponents, same engine and seeds for both lists.</p>
-    <div class="card"><h3>At a glance</h3>
+    <div class="stcard"><h3>At a glance</h3>
       <p class="sub">${a.games.toLocaleString()} games of each list with the Monte Carlo pilot (the viewer's default; mean ± ${a.ci.toFixed(3)} turns, 95%). The planner row is a separate ${a.plan_games.toLocaleString()}-game run with the faster lookahead pilot. Difference = ${L[0]} minus ${L[1]}; green is better.</p>
       <table class="cmp"><thead><tr><th></th><th><span class="key c0"></span>${L[0]}</th><th><span class="key c1"></span>${L[1]}</th><th>Difference</th></tr></thead><tbody>${rows}</tbody></table>
     </div>
-    <div class="card"><h3>When it goes infinite</h3>
+    <div class="stcard"><h3>When it goes infinite</h3>
       <p class="sub">Share of games by the turn the loop starts. Point at a bar for the share and how many games are done by then.</p>
       <div class="legend"><span><span class="key c0"></span>${L[0]}</span><span><span class="key c1"></span>${L[1]}</span></div>
       <div class="chart" id="stTurns"></div>
     </div>
-    <div class="card"><h3>How it wins</h3>
+    <div class="stcard"><h3>How it wins</h3>
       <p class="sub">The loop each game ends with, share of all games. A game counts once in every panel.</p>
       <div class="legend"><span><span class="key c0"></span>${L[0]}</span><span><span class="key c1"></span>${L[1]}</span></div>
       <div class="grid2" id="stWays"></div>
     </div>
-    <div class="card"><h3>Which cards pull their weight</h3>
+    <div class="stcard"><h3>Which cards pull their weight</h3>
       <p class="sub">Turns the deck loses when one copy of the card is replaced by a blank card, on the same shuffled games (+ = the card speeds the deck up). The bar's whisker is the 95% interval. Cards near 0 do nothing in a goldfish: interaction and protection only pay off against opponents.</p>
       <div class="ctl"><span class="seg" id="stDeck">${decks.map((d) => `<button data-v="${d.key}">${esc(d.list)}</button>`).join("")}</span>
         <span class="seg" id="stPilot"><button data-v="rule">rule pilot, 40,000 games</button><button data-v="planner">planner, 6,000 games</button></span></div>
       <div class="grid2" id="stVals"></div>
     </div>
-    <div class="card"><h3>Lands in the first seven</h3>
+    <div class="stcard"><h3>Lands in the first seven</h3>
       <p class="sub">Lands among the first seven cards drawn (Bala Ged Recovery, Traverse and Analyze the Pollen count as lands), before any mulligan, and the mean turn those games go infinite.</p>
       <div id="stLands"></div>
     </div>
-    <details class="card"><summary>How these numbers are made</summary><ul>
+    <details class="stcard"><summary>How these numbers are made</summary><ul>
       <li>Both lists are played by the same engine on the same seeds, so differences come from the lists, not luck. Goldwyn's list is <code>decklist.txt</code>, the one in auxermen/shigeki-solver; yours is <code>decklist_gex.txt</code>.</li>
       <li>Everything except card value comes from the Monte Carlo pilot, the viewer's default: it decides mulligans and close plays by playing each option out many times. The planner (one turn of lookahead) is faster, so it runs more games, and it is the cross-check row and one of the card-value pilots. A game not infinite by turn 12 counts as turn 13.</li>
       <li>A win is an infinite mana loop, or a loop that breaks even while Peerless Recycling's gift draws the opponents out.</li>
@@ -975,10 +975,10 @@ function drawVals() {
   if (!rows.length) { $("#stVals").innerHTML = `<div class="sub">No card values for this list and pilot.</div>`; return; }
   const n = 12, top = rows.slice(0, n), bottom = rows.slice(-n).reverse();
   const lo = Math.min(0, ...rows.map((r) => r.delta - r.ci)), hi = Math.max(...rows.map((r) => r.delta + r.ci));
-  const X = (v) => 100 * (v - lo) / (hi - lo || 1);
+  const X = (v) => 78 * (v - lo) / (hi - lo || 1);  // leave room for the label
   const list = (rs) => `<div class="vals">${rs.map((r) => {
     const x0 = X(0), x1 = X(r.delta), l = Math.min(x0, x1), w = Math.abs(x1 - x0);
-    const tx = r.delta >= 0 ? `left:${Math.min(x1 + 1, 70)}%` : `left:${Math.min(x0 + 1, 70)}%`;
+    const tx = r.delta >= 0 ? `left:${x1 + 1}%` : `left:${x0 + 1}%`;
     return `<div class="lab" data-card="${esc(r.card)}">${esc(r.card)}</div><div class="div"><div class="zero" style="left:${x0}%"></div>
       <div class="b ${STATS.deck === D.decks[0].key ? "c0" : "c1"}" style="left:${l}%;width:${Math.max(w, 0.3)}%"></div>
       <div class="w" style="left:${X(r.delta - r.ci)}%;width:${X(r.delta + r.ci) - X(r.delta - r.ci)}%"></div>
