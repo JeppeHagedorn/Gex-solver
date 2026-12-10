@@ -811,9 +811,12 @@ function decoratePuzzle() {
         ${li(p.frankenstein ? "Frankenstein: extra regrowths re-buy the untapper" : "Extra regrowths", (r.extra_regrowths || []).join(", "))}
         ${li("Keeper of Progenitus", r.keeper)}${li("Haste", r.equipment)}${li("Setup first", r.setup)}${li("Tutor", r.tutored)}
         ${li("Channel to the command zone", r.czc)}</ul>`;
+      if ((r.story || []).length) {
+        html += `<div class="pz-note">How it goes infinite from this board (pool after each step):</div><table class="pz-ledger">${r.story.map(([t, g, o], i) => `<tr><td class="n">${i + 1}.</td><td class="n">${g}G${o ? " " + o : ""}</td><td>${esc(t)}</td></tr>`).join("")}</table>`;
+      }
       if (r.loop_steps && r.loop_steps.length) {
         let run = 0;
-        html += `<div class="pz-note">Mana per loop, as the solver counts it:</div><table class="pz-ledger">${r.loop_steps.map(([t, v]) => { run += v; return `<tr><td class="n">${v > 0 ? "+" : ""}${v}</td><td>${esc(t)}</td></tr>`; }).join("")}<tr class="tot"><td class="n">${run > 0 ? "+" : ""}${run}</td><td>net per loop: positive means each round leaves mana over, so it repeats forever</td></tr></table>`;
+        html += `${(r.story || []).length ? "<details><summary class=\"pz-note\">Mana per round, steady state</summary>" : ""}<div class="pz-note">Mana per loop, as the solver counts it:</div><table class="pz-ledger">${r.loop_steps.map(([t, v]) => { run += v; return `<tr><td class="n">${v > 0 ? "+" : ""}${v}</td><td>${esc(t)}</td></tr>`; }).join("")}<tr class="tot"><td class="n">${run > 0 ? "+" : ""}${run}</td><td>net per loop: positive means each round leaves mana over, so it repeats forever (0 with Peerless Recycling: its gift draws them out)</td></tr></table>${(r.story || []).length ? "</details>" : ""}`;
       }
       if (p.frankenstein) html += `<div class="pz-note">Each loop: Channel Shigeki for the untapper and the regrowths, cast them, and let the extra regrowths bring the untapper back so it untaps the lands more than once per Shigeki.</div>`;
     } else {
@@ -876,6 +879,7 @@ function renderStats() {
   const rows = M.map((m) => `<tr><td>${m[0]}</td><td>${m[2](m[1](a), a)}</td><td>${m[2](m[1](b), b)}</td><td>${diff(m)}</td></tr>`).join("");
   $("#view").innerHTML = `<div class="st">
     <h2>${L[0]} vs ${L[1]}</h2>
+    ${(D.stale || []).length ? `<div class="err" style="margin:0 0 10px">These numbers were made before the latest change to ${D.stale.map(esc).join(" and ")} or to the engine, so they may be off. Rebuild them with <code>tools/board_runs.sh</code> and <code>tools/board_data.py</code>.</div>` : ""}
     <p class="lede">${faster} goes infinite <b>${Math.abs(gap).toFixed(2)} turns</b> sooner on average (${f2(a.mean_turn)} vs ${f2(b.mean_turn)}),
       and is infinite by turn 5 in <b>${pct(a.by_turn_5)}</b> of games against ${pct(b.by_turn_5)}. Goldfish games: no opponents, same engine and seeds for both lists.</p>
     <div class="card"><h3>At a glance</h3>

@@ -109,3 +109,14 @@ def story_lines(result, indent="    "):
     for i, (text, g, o) in enumerate((result or {}).get("story") or []):
         out.append(f"{indent}{i + 1:>2}. [{g}g {o}c] {text}")
     return out
+
+
+def source_hash(path):
+    """Fingerprint of a decklist and everything that plays it (card data, engine source): data made from a deck
+    (puzzles, the Stats tab) records it, so a build can tell when that data is out of date."""
+    import hashlib
+    h = hashlib.sha256(Path(path).read_bytes())
+    h.update((ROOT / "shigeki_sim" / "cards.py").read_bytes())
+    for f in sorted((ROOT / "engine" / "src").rglob("*.rs")):
+        h.update(f.read_bytes())
+    return h.hexdigest()[:16]

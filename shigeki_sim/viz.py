@@ -179,7 +179,9 @@ class Handler(BaseHTTPRequestHandler):
                 f = ROOT / "data" / "board" / "stats.json"
                 if not f.exists():
                     return self.send(404, json.dumps({"error": "no stats yet: run tools/board_runs.sh, then python3 tools/board_data.py"}))
-                return self.send(200, f.read_bytes())
+                stats = json.loads(f.read_text())
+                stats["stale"] = [d["list"] for d in stats["decks"] if d.get("source") != engine.source_hash(ROOT / d["file"])]
+                return self.send(200, json.dumps(stats))
             if u.path == "/api/meta":
                 return self.send(200, json.dumps({"decks": [d[0] for d in State.decks], "cards": card_meta()}))
             deck_i = int(q.get("deck", 0))

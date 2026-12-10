@@ -45,14 +45,24 @@ def turn_span(steps, turn):
     return head, tap, end
 
 
-def main():
+def out_path(decklist):
+    return ROOT / "data" / "puzzles" / (Path(decklist).stem + ".json")
+
+
+def current(decklist):
+    """True when the deck's puzzle file was made from this decklist and this engine."""
+    f = out_path(decklist)
+    return f.exists() and json.loads(f.read_text()).get("source") == engine.source_hash(decklist)
+
+
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("decklist")
     ap.add_argument("-n", type=int, default=4000)
     ap.add_argument("--yes", type=int, default=240)
     ap.add_argument("--no", type=int, default=120)
     ap.add_argument("--seed", type=int, default=91)
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
     o = Opts(mc=False, plan=True)
     deck, cmd = load_decklist(a.decklist, quiet=True)
     seeds = [a.seed * 1_000_003 + i for i in range(a.n)]
@@ -91,10 +101,10 @@ def main():
     rng.shuffle(puzzles)
     for i, p in enumerate(puzzles):
         p["id"] = i + 1
-    out = ROOT / "data" / "puzzles" / (Path(a.decklist).stem + ".json")
+    out = out_path(a.decklist)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"deck": a.decklist, "pilot": "planner", "commander_uid": cmd.uid,
-                               "puzzles": puzzles}, separators=(",", ":")))
+                               "source": engine.source_hash(a.decklist), "puzzles": puzzles}, separators=(",", ":")))
     fr = sum(p.get("frankenstein", False) for p in puzzles)
     print(f"wrote {out}: {len(puzzles)} puzzles ({sum(p['answer'] for p in puzzles)} yes, {fr} frankenstein), "
           f"{out.stat().st_size / 1024:.0f} KB")

@@ -15,11 +15,14 @@ from __future__ import annotations
 import json
 import math
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from shigeki_sim import engine  # noqa: E402
 B = ROOT / "data" / "board"
-DECKS = (("gex", "v6 (your list)"), ("goldwyn", "Goldwyn's list"))
+DECKS = (("gex", "v6 (your list)", "decklist_gex.txt"), ("goldwyn", "Goldwyn's list", "decklist.txt"))
 MAX_TURNS = 12
 
 
@@ -46,7 +49,7 @@ def values(deck, pilot):
 
 def main():
     summary, kill, ways, lands, cards = [], [], [], [], []
-    for deck, label in DECKS:
+    for deck, label, _ in DECKS:
         h = json.loads((B / f"handmc_{deck}.json").read_text())
         hp = json.loads((B / f"hand_{deck}.json").read_text())
         ts = sorted(turns_list(h))
@@ -84,7 +87,7 @@ def main():
                               "games": games, **r})
     import datetime
     out = {"made": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"),
-           "decks": [{"key": d, "list": label} for d, label in DECKS],
+           "decks": [{"key": d, "list": label, "file": f, "source": engine.source_hash(ROOT / f)} for d, label, f in DECKS],
            "summary": summary, "kill_turns": kill, "win_ways": ways, "first7_lands": lands, "card_value": cards}
     (B / "stats.json").write_text(json.dumps(out, separators=(",", ":")))
     print({k["deck"]: (k["mean_turn"], k["plan_mean_turn"]) for k in summary}, len(cards), "card rows")

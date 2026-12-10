@@ -93,6 +93,13 @@ fork". In this cloud container cargo *is* on the PATH (the PowerShell note below
   and land auras were never left; Druid 2.3% of turns, equipment ~1%). Paired: rule −0.036 ± 0.001 (1473 faster /
   151 slower, 40k; Druid alone −0.031, equipment + Shriekhorn −0.006), planner −0.018 ± 0.003 (153 / 51, 6k),
   MC −0.0075 ± 0.008 (109 / 97).
+- Freshness: `engine.source_hash(deck)` fingerprints a decklist + cards.py + engine/src. Puzzle files store it
+  (`source`); `tools/build_site.py` remakes a deck's puzzles (`puzzles.current` / `puzzles.main([path])`, ~2 min a
+  deck) whenever it no longer matches, so the Pages build never serves puzzles from an old list or engine. Puzzles
+  exist for all four site decks. The Stats tab (`data/board/stats.json`, `tools/board_runs.sh` resumable +
+  `tools/board_data.py`, hours of runs) is never remade by the build: its decks carry their fingerprint and the tab
+  warns when one is out of date (`stale`, set by viz.py's /api/stats and build_site). Puzzle answers and the
+  viewer show `ComboRes::story`; the story names haste equipment already on the battlefield.
 - `tools/categories.py`: deck-composition local search over Goldwyn's categories (−1 of A, +1 of B; screen on one
   seed block, confirm the best 3 on another).
 - `extra_recursion(r, used)`: the other slots of a multi-target regrowth (slots, `land_slots`, `fetch_modes`) after

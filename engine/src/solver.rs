@@ -871,6 +871,14 @@ fn simulate_inner(
     } else {
         None
     };
+    // the haste equipment's name, also when it is already on the battlefield (the setup keeps only its cost then)
+    let eq_name: &'static str = if narr.is_some() {
+        eq_card.map(nm).or_else(|| g.artifacts.iter().filter_map(|p| p.card)
+            .filter(|&c| cd(c).kind == Kind::HasteEquip).min_by_key(|&c| cd(c).p.equip).map(nm))
+            .unwrap_or("the equipment")
+    } else {
+        ""
+    };
     say!("Start: {} green + {} colorless{}, Shigeki in {}", pool[0], pool[1],
          if pool[2] > 0 { format!(" + {} for creature abilities only (Shang-Chi's mana; Channel is one)", pool[2]) } else { String::new() },
          match g.sz { Zone::Bf => "play", Zone::Cz => "the command zone", Zone::Gy => "the graveyard", Zone::Hand => "hand" });
@@ -923,7 +931,7 @@ fn simulate_inner(
                     match cd(u).p.what { What::Basics => "basic lands", What::Forests => "Forests", What::All => "lands" } };
                 let dbl = if st_k > 0 { format!(", Keeper x{st_k} doubles them") } else { String::new() };
                 if cd(u).kind == Kind::Druid {
-                    let haste = if st_eq { format!("equip {} for haste", eq_card.map_or("equipment", nm)) }
+                    let haste = if st_eq { format!("equip {eq_name} for haste") }
                         else { format!("haste from {}", haste_src.unwrap_or("your haste source")) };
                     let c = if eqc > 0 { format!("{} + equip {eqc}", gc + gr - eqc) } else { format!("{}", gc + gr) };
                     say!("Cast {} ({c}), {haste}; sacrifice it: untap your {w}, +{n}{dbl}", nm(u));
@@ -990,7 +998,7 @@ fn simulate_inner(
             zone[i] = Z::Gy;
         }
         say!("Equip {} to the Llanowar Druid in play ({eqc}) for haste; sacrifice it: untap your Forests, +{}",
-             eq_card.map_or("the equipment in play", nm), prods[(st_k - k0) as usize].forests);
+             eq_name, prods[(st_k - k0) as usize].forests);
     }
     // get Shigeki into hand
     let sz = g.sz;
@@ -1001,7 +1009,7 @@ fn simulate_inner(
                     return Ok(false);
                 }
                 pay!(eqc, 0);
-                say!("Equip {} to Shigeki ({eqc}) for haste", eq_card.map_or("the equipment", nm));
+                say!("Equip {eq_name} to Shigeki ({eqc}) for haste");
             }
             ability!(1, 1);
             say!("Activate Shigeki (1G): it returns to your hand (whatever it reveals is a bonus)");
@@ -1015,7 +1023,7 @@ fn simulate_inner(
             pay!(eqc, 0);
             ability!(1, 1);
             say!("Cast Shigeki from the command zone ({c}), equip {} ({eqc}), activate it (1G): back to your hand",
-                 eq_card.map_or("the equipment", nm));
+                 eq_name);
         }
         Zone::Gy => {
             let mut r: Option<C> = None;
@@ -1124,7 +1132,7 @@ fn simulate_inner(
         pay!(eqc, 0);
         ability!(1, 1);
         say!("Cast Shigeki from the command zone ({}), equip {} ({eqc}), activate it (1G): back to your hand",
-             c + 1, eq_card.map_or("the equipment", nm));
+             c + 1, eq_name);
     }
     // two loop iterations
     stage = 3;

@@ -61,8 +61,14 @@ def main():
                 tables[f"{turns}|0|{int(kco)}"] = {str(k): v for k, v in t.items()}
         d = {"name": path, "deck": [engine.card_json(c, o) for c in cards],
              "commander": engine.card_json(cmd), "tables": tables}
-        pz = ROOT / "data" / "puzzles" / (Path(path).stem + ".json")
-        if pz.exists():  # tools/puzzles.py
+        # puzzles (tools/puzzles.py) are remade whenever the decklist or the engine changed since they were made
+        sys.path.insert(0, str(ROOT / "tools"))
+        import puzzles
+        if not puzzles.current(path):
+            print(f"puzzles for {path} are missing or out of date: making them (a few minutes)")
+            puzzles.main([path])
+        pz = puzzles.out_path(path)
+        if pz.exists():
             d["puzzles"] = json.loads(pz.read_text())
         decks.append(d)
     cards = card_meta(loaded)
@@ -73,8 +79,10 @@ def main():
     site = {"decks": decks, "cards": cards, "opts": engine.opts_json(Opts()), "table_turns": list(TABLE_TURNS),
             "pods": PRESETS}
     stats = ROOT / "data" / "board" / "stats.json"
-    if stats.exists():  # the Stats tab (tools/board_data.py)
+    if stats.exists():  # the Stats tab (tools/board_data.py; hours of runs, so never remade here)
         site["stats"] = json.loads(stats.read_text())
+        site["stats"]["stale"] = [d["list"] for d in site["stats"]["decks"]
+                                  if d.get("source") != engine.source_hash(d["file"])]
 
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)

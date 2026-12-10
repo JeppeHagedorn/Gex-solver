@@ -258,6 +258,14 @@ mostly keeps hands with an untapper in them. Caveats:
 
 ## Changes in this fork
 
+Viewer:
+
+* **Stats tab**: your list against Goldwyn's (`decklist.txt`): mean turn, spread, turn distribution, how each wins,
+  each card's value (blank swap, rule and planner pilots) and lands in the first seven. Data: `tools/board_runs.sh`
+  (resumable; hours), then `python3 tools/board_data.py`. The tab warns when a list or the engine changed since.
+* **Puzzles stay current**: they record the decklist and engine they were made from, and the site build remakes
+  them when either changes. Answers show the solver's step-by-step line.
+
 Card support (oracle text checked on Scryfall):
 
 * **Peerless Recycling draws the opponents out**: cast every round with the gift promised, an opponent draws a card
