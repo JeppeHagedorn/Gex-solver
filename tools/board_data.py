@@ -3,10 +3,10 @@
     python3 tools/board_data.py
 
 Inputs, per deck (gex = decklist_gex.txt, goldwyn = decklist.txt), all made by tools/board_runs.sh:
-  data/board/hand_<deck>.json        tools/hand_stats.py, planner pilot, 40,000 games, seed 17
+  data/board/handmc_<deck>.json      tools/hand_stats.py, Monte Carlo pilot (the viewer's), 5,000 games, seed 17
+  data/board/hand_<deck>.json        tools/hand_stats.py, planner pilot, 40,000 games, seed 17 (cross-check)
   data/board/value_rule_<deck>.txt   tools/card_value.py, rule pilot, 40,000 paired games per card
   data/board/value_plan_<deck>.txt   tools/card_value.py, planner pilot, 6,000 paired games per card
-  data/board/mc_<deck>.txt           python3 -m shigeki_sim <deck> -n 2000 --seed 11 (Monte Carlo pilot)
 
 viz.py serves the file at /api/stats; tools/build_site.py puts it in site.json for the static site.
 """
@@ -34,12 +34,6 @@ def quantile(xs, q):
     return xs[min(len(xs) - 1, int(q * len(xs)))]
 
 
-def mc(deck):
-    text = (B / f"mc_{deck}.txt").read_text()
-    m = re.search(r"mean turn to infinite: ([\d.]+) ± ([\d.]+)", text)
-    return float(m.group(1)), float(m.group(2))
-
-
 def values(deck, pilot):
     rows = []
     for line in (B / f"value_{pilot}_{deck}.txt").read_text().splitlines():
@@ -53,15 +47,15 @@ def values(deck, pilot):
 def main():
     summary, kill, ways, lands, cards = [], [], [], [], []
     for deck, label in DECKS:
-        h = json.loads((B / f"hand_{deck}.json").read_text())
+        h = json.loads((B / f"handmc_{deck}.json").read_text())
+        hp = json.loads((B / f"hand_{deck}.json").read_text())
         ts = sorted(turns_list(h))
         n = len(ts)
         mean = sum(ts) / n
         sd = math.sqrt(sum((t - mean) ** 2 for t in ts) / (n - 1))
         mulls = dict((int(k), c) for k, c in h["mulligans"])
-        mc_mean, mc_ci = mc(deck)
         summary.append({
-            "deck": deck, "list": label, "games": n, "pilot": "planner",
+            "deck": deck, "list": label, "games": n, "pilot": "Monte Carlo",
             "mean_turn": round(mean, 4), "ci": round(1.96 * sd / math.sqrt(n), 4), "sd": round(sd, 3),
             "median": quantile(ts, 0.5), "p10": quantile(ts, 0.1), "p90": quantile(ts, 0.9),
             "by_turn_4": round(sum(t <= 4 for t in ts) / n, 4), "by_turn_5": round(sum(t <= 5 for t in ts) / n, 4),
@@ -69,7 +63,7 @@ def main():
             "not_by_12": round(sum(t > MAX_TURNS for t in ts) / n, 4),
             "keep_7": round(mulls.get(0, 0) / n, 4),
             "mean_mulligans": round(sum(k * c for k, c in mulls.items()) / n, 3),
-            "mc_mean_turn": mc_mean, "mc_ci": mc_ci,
+            "plan_mean_turn": round(hp["mean"], 4), "plan_ci": round(hp["ci"], 4), "plan_games": hp["games"],
         })
         cum = 0
         for t, c in h["turns"]:
@@ -93,7 +87,7 @@ def main():
            "decks": [{"key": d, "list": label} for d, label in DECKS],
            "summary": summary, "kill_turns": kill, "win_ways": ways, "first7_lands": lands, "card_value": cards}
     (B / "stats.json").write_text(json.dumps(out, separators=(",", ":")))
-    print({k["deck"]: (k["mean_turn"], k["mc_mean_turn"]) for k in summary}, len(cards), "card rows")
+    print({k["deck"]: (k["mean_turn"], k["plan_mean_turn"]) for k in summary}, len(cards), "card rows")
 
 if __name__ == "__main__":
     main()

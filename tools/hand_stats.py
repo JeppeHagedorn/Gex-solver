@@ -1,7 +1,7 @@
 """Opening-hand statistics for a deck: kill-turn distribution, mulligans, combo lines, lands in the opening hand vs
 speed, and each card's effect when it is in the first seven / the kept hand. Writes JSON for the dashboard.
 
-    python3 tools/hand_stats.py decklist_gex.txt -n 40000 [--pilot plan|rule] [--out data/hand_stats.json]
+    python3 tools/hand_stats.py decklist_gex.txt -n 40000 [--pilot plan|rule|mc] [--out data/hand_stats.json]
 
 "First seven" = the first seven cards drawn (random: a clean natural experiment, before any mulligan); "kept" = the
 hand kept after mulligans and bottoming (selected by the mulligan rule, so it mixes card and keep effects)."""
@@ -33,11 +33,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("decklist")
     ap.add_argument("-n", type=int, default=40000)
-    ap.add_argument("--pilot", choices=("rule", "plan"), default="plan")
+    ap.add_argument("--pilot", choices=("rule", "plan", "mc"), default="plan")
     ap.add_argument("--seed", type=int, default=17)
     ap.add_argument("--out", default="data/hand_stats.json")
     a = ap.parse_args()
-    o = Opts(mc=False, plan=a.pilot == "plan")
+    o = Opts(mc=a.pilot == "mc", plan=a.pilot != "rule")
+    if a.pilot == "mc":  # the viewer's pilot, with its cached mulligan table
+        import dataclasses
+        from shigeki_sim.mulligan import calibrate_cached
+        o = dataclasses.replace(o, mull_table=calibrate_cached(a.decklist, o, log=lambda *x: None))
     deck, cmd = load_decklist(a.decklist, quiet=True)
     by_uid = {c.uid: c for c in deck}
     seeds = [a.seed * 1_000_003 + i for i in range(a.n)]

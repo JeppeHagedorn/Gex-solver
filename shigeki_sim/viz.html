@@ -855,8 +855,8 @@ function renderStats() {
   $("#steps").innerHTML = "";
   // metric, value fn, format, lower is better?, note
   const M = [
-    ["Mean turn to infinite (planner)", (r) => r.mean_turn, f2, true, (r) => `± ${r.ci.toFixed(3)}`],
-    ["Mean turn (Monte Carlo pilot)", (r) => r.mc_mean_turn, f2, true, (r) => `± ${r.mc_ci.toFixed(3)}, 2,000 games`],
+    ["Mean turn to infinite", (r) => r.mean_turn, f2, true],
+    ["Mean turn, planner pilot (cross-check)", (r) => r.plan_mean_turn, f2, true],
     ["Median turn", (r) => r.median, (x) => x, true, () => ""],
     ["Middle 80% of games", (r) => r.p90 - r.p10, (x, r) => `turn ${r.p10}–${r.p90}`, true, () => ""],
     ["Spread (standard deviation)", (r) => r.sd, f2, true, () => "turns"],
@@ -879,7 +879,7 @@ function renderStats() {
     <p class="lede">${faster} goes infinite <b>${Math.abs(gap).toFixed(2)} turns</b> sooner on average (${f2(a.mean_turn)} vs ${f2(b.mean_turn)}),
       and is infinite by turn 5 in <b>${pct(a.by_turn_5)}</b> of games against ${pct(b.by_turn_5)}. Goldfish games: no opponents, same engine and seeds for both lists.</p>
     <div class="card"><h3>At a glance</h3>
-      <p class="sub">${a.games.toLocaleString()} games of each list with the planner pilot (the Monte Carlo row is its own run). Difference = ${L[0]} minus ${L[1]}; green is better.</p>
+      <p class="sub">${a.games.toLocaleString()} games of each list with the Monte Carlo pilot (the viewer's default; mean ± ${a.ci.toFixed(3)} turns, 95%). The planner row is a separate ${a.plan_games.toLocaleString()}-game run with the faster lookahead pilot. Difference = ${L[0]} minus ${L[1]}; green is better.</p>
       <table class="cmp"><thead><tr><th></th><th><span class="key c0"></span>${L[0]}</th><th><span class="key c1"></span>${L[1]}</th><th>Difference</th></tr></thead><tbody>${rows}</tbody></table>
     </div>
     <div class="card"><h3>When it goes infinite</h3>
@@ -904,7 +904,7 @@ function renderStats() {
     </div>
     <details class="card"><summary>How these numbers are made</summary><ul>
       <li>Both lists are played by the same engine on the same seeds, so differences come from the lists, not luck. Goldwyn's list is <code>decklist.txt</code>, the one in auxermen/shigeki-solver; yours is <code>decklist_gex.txt</code>.</li>
-      <li>The planner pilot looks one turn ahead; the Monte Carlo pilot (the viewer's default) is stronger and slower, so it runs fewer games. A game not infinite by turn 12 counts as turn 13.</li>
+      <li>Everything except card value comes from the Monte Carlo pilot, the viewer's default: it decides mulligans and close plays by playing each option out many times. The planner (one turn of lookahead) is faster, so it runs more games, and it is the cross-check row and one of the card-value pilots. A game not infinite by turn 12 counts as turn 13.</li>
       <li>A win is an infinite mana loop, or a loop that breaks even while Peerless Recycling's gift draws the opponents out.</li>
       <li>Card value: each card's copy is swapped for a blank at the same deck position, so the shuffles stay identical and only that card's effect differs. Made ${esc(D.made)} by <code>tools/board_runs.sh</code> and <code>tools/board_data.py</code>.</li>
     </ul></details>
