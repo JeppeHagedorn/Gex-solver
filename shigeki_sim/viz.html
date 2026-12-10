@@ -187,6 +187,51 @@ details summary { cursor: pointer; color: var(--ink-2); font-size: 12px; }
   .stephead .kbd { display: none; }
   section.view { padding-bottom: 120px; }
 }
+
+/* Stats tab (data/board/stats.json, tools/board_data.py) */
+.st { max-width: 1100px; }
+.st h2 { font-size: 20px; margin: 4px 0 4px; }
+.st h3 { font-size: 15px; margin: 0 0 4px; }
+.st .lede { color: var(--ink-2); margin: 0 0 14px; max-width: 60rem; }
+.st .lede b { color: var(--ink); }
+.st .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
+.st .sub { color: var(--ink-2); font-size: 13px; margin: 0 0 10px; max-width: 60rem; }
+.st .key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
+.st .legend { display: flex; gap: 16px; font-size: 13px; color: var(--ink-2); margin: 0 0 8px; flex-wrap: wrap; }
+.st .c0 { background: var(--accent); } .st .c1 { background: var(--k-regrowth); }
+.st table.cmp { border-collapse: collapse; width: 100%; font-size: 14px; }
+.st table.cmp th, .st table.cmp td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+.st table.cmp th:first-child, .st table.cmp td:first-child { text-align: left; }
+.st table.cmp th { color: var(--ink-2); font-weight: 600; font-size: 12px; }
+.st table.cmp td.note { color: var(--ink-3); font-size: 12px; text-align: left; }
+.st .good { color: var(--ok); } .st .bad { color: var(--warn); }
+.st .chart { position: relative; }
+.st .chart svg { display: block; width: 100%; overflow: visible; }
+.st .chart text { fill: var(--ink-2); font-size: 11px; }
+.st .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 14px 22px; }
+.st .bars { display: grid; grid-template-columns: minmax(90px, 38%) 1fr; gap: 3px 8px; align-items: center; font-size: 12px; }
+.st .bars .lab { color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st .bars .pair { display: grid; gap: 2px; }
+.st .bar { height: 9px; border-radius: 3px; min-width: 1px; }
+.st .barrow { display: flex; align-items: center; gap: 6px; }
+.st .barrow span { color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 11px; }
+.st .ctl { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0 0 10px; font-size: 13px; color: var(--ink-2); }
+.st .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.st .seg button { border: 0; background: transparent; color: var(--ink-2); padding: 5px 10px; font: inherit; cursor: pointer; }
+.st .seg button.on { background: var(--accent); color: var(--accent-ink); }
+.st .vals { display: grid; grid-template-columns: minmax(110px, 44%) 1fr; gap: 3px 8px; align-items: center; font-size: 12px; }
+.st .vals .lab { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: help; }
+.st .div { position: relative; height: 14px; }
+.st .div .zero { position: absolute; top: -2px; bottom: -2px; width: 1px; background: var(--ink-3); }
+.st .div .b { position: absolute; top: 3px; height: 8px; border-radius: 2px; }
+.st .div .w { position: absolute; top: 6px; height: 2px; background: var(--ink-3); }
+.st .div .t { position: absolute; top: -1px; font-size: 11px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.st details { margin-top: 8px; font-size: 13px; color: var(--ink-2); }
+.st details summary { cursor: pointer; color: var(--ink); }
+.st details li { margin: 4px 0; }
+.st .tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.18); display: none; z-index: 3; white-space: nowrap; }
+body.stats-on .main aside { display: none; }
+body.stats-on .main { grid-template-columns: 1fr !important; }
 </style>
 </head>
 <body>
@@ -199,6 +244,7 @@ details summary { cursor: pointer; color: var(--ink-2); font-size: 12px; }
       <button class="btn" id="loadSeed">Load</button>
       <button class="btn primary" id="newGame" title="n">New game</button>
       <button class="btn" id="puzzleBtn" title="Is there an infinite line this turn? Positions from simulated games">Puzzles</button>
+      <button class="btn" id="statsBtn" title="Your list against Goldwyn's: speed, spread, how each wins, which cards carry it">Stats</button>
     </div>
     <div class="sep"></div>
     <div class="ctl">
@@ -234,7 +280,7 @@ details summary { cursor: pointer; color: var(--ink-2); font-size: 12px; }
 <div id="tip"></div>
 <script>
 const $ = (s) => document.querySelector(s);
-let META = null, GAME = null, idx = 0, IMG = true;
+let META = null, GAME = null, idx = 0, IMG = true, STATS = null;
 try { IMG = localStorage.getItem("images") !== "0"; } catch (_) {}
 // Static site (GitHub Pages, built by tools/build_site.py): no Python server; the engine runs in the browser as
 // WebAssembly (viz_worker.js) and images come straight from Scryfall.
@@ -338,6 +384,10 @@ async function staticApi(url) {
   const u = new URL(url, location.href), q = Object.fromEntries(u.searchParams);
   const path = u.pathname.slice(u.pathname.lastIndexOf("/api/"));
   if (path === "/api/meta") return { decks: SITE.decks.map((d) => d.name), cards: SITE.cards };
+  if (path === "/api/stats") {
+    if (!SITE.stats) throw new Error("no stats on this site");
+    return SITE.stats;
+  }
   const d = SITE.decks[+(q.deck || 0)];
   if (path === "/api/puzzles") {
     if (!d.puzzles) throw new Error(`no puzzles for ${d.name} on this site`);
@@ -388,7 +438,7 @@ function optsQuery() {
   return `pod=${$("#pod").value}&deck=${$("#deck").value}&mulligan=${$("#mull").checked ? 1 : 0}&max_turns=${$("#maxT").value}&mc=${$("#mc").checked ? 1 : 0}&plan=${$("#plan").checked ? 1 : 0}&keeper_combo_only=${$("#kco").checked ? 1 : 0}`;
 }
 async function load(url) {
-  PZ = null;
+  PZ = null; stopStats();
   $("#view").classList.remove("mt-active");
   document.body.classList.add("loading");
   try {
@@ -607,6 +657,7 @@ function pzList() {
   return all;
 }
 async function startPuzzles() {
+  stopStats();
   document.body.classList.add("loading");
   try {
     const data = await getJSON(`/api/puzzles?deck=${$("#deck").value}`);
@@ -778,6 +829,174 @@ function decoratePuzzle() {
   on("pzNext", () => pzNext(1)); on("pzNext2", () => pzNext(1)); on("pzPrev", () => pzNext(-1)); on("pzGame", pzOpenGame);
 }
 $("#puzzleBtn").onclick = startPuzzles;
+// --- Stats tab: v6 against Goldwyn's list (data/board/stats.json; built by tools/board_runs.sh + tools/board_data.py)
+function stopStats() { if (STATS) { STATS = null; document.body.classList.remove("stats-on"); } }
+async function startStats() {
+  PZ = null;
+  document.body.classList.add("loading");
+  try {
+    STATS = { data: await getJSON("/api/stats"), pilot: "rule", deck: "gex" };
+    document.body.classList.add("stats-on");
+    renderStats();
+  } catch (e) {
+    $("#view").innerHTML = `<div class="err">${esc(e.message)}</div>`;
+  } finally {
+    document.body.classList.remove("loading");
+  }
+}
+const pct = (x) => (100 * x).toFixed(x < 0.1 ? 1 : 0) + "%";
+const f2 = (x) => (+x).toFixed(2);
+function renderStats() {
+  const D = STATS.data, decks = D.decks, S = (k) => D.summary.find((r) => r.deck === k);
+  const a = S(decks[0].key), b = S(decks[1].key), L = decks.map((d) => esc(d.list));
+  const gap = b.mean_turn - a.mean_turn;
+  const faster = gap >= 0 ? L[0] : L[1];
+  $("#summary").innerHTML = "";
+  $("#steps").innerHTML = "";
+  // metric, value fn, format, lower is better?, note
+  const M = [
+    ["Mean turn to infinite (planner)", (r) => r.mean_turn, f2, true, (r) => `± ${r.ci.toFixed(3)}`],
+    ["Mean turn (Monte Carlo pilot)", (r) => r.mc_mean_turn, f2, true, (r) => `± ${r.mc_ci.toFixed(3)}, 2,000 games`],
+    ["Median turn", (r) => r.median, (x) => x, true, () => ""],
+    ["Middle 80% of games", (r) => r.p90 - r.p10, (x, r) => `turn ${r.p10}–${r.p90}`, true, () => ""],
+    ["Spread (standard deviation)", (r) => r.sd, f2, true, () => "turns"],
+    ["Infinite by turn 4", (r) => r.by_turn_4, pct, false, () => ""],
+    ["Infinite by turn 5", (r) => r.by_turn_5, pct, false, () => ""],
+    ["Infinite by turn 6", (r) => r.by_turn_6, pct, false, () => ""],
+    ["Not infinite by turn 12", (r) => r.not_by_12, pct, true, () => ""],
+    ["Keeps its first seven", (r) => r.keep_7, pct, false, () => ""],
+    ["Mulligans per game", (r) => r.mean_mulligans, f2, true, () => ""],
+  ];
+  const diff = (m) => {
+    const d = m[1](a) - m[1](b);
+    if (m[0] === "Middle 80% of games" || m[0] === "Median turn") return "";
+    const better = m[3] ? d < 0 : d > 0, txt = m[2] === pct ? (d >= 0 ? "+" : "−") + (100 * Math.abs(d)).toFixed(1) + " pts" : (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(2);
+    return `<span class="${Math.abs(d) < 1e-9 ? "" : better ? "good" : "bad"}">${txt}</span>`;
+  };
+  const rows = M.map((m) => `<tr><td>${m[0]}</td><td>${m[2](m[1](a), a)}</td><td>${m[2](m[1](b), b)}</td><td>${diff(m)}</td></tr>`).join("");
+  $("#view").innerHTML = `<div class="st">
+    <h2>${L[0]} vs ${L[1]}</h2>
+    <p class="lede">${faster} goes infinite <b>${Math.abs(gap).toFixed(2)} turns</b> sooner on average (${f2(a.mean_turn)} vs ${f2(b.mean_turn)}),
+      and is infinite by turn 5 in <b>${pct(a.by_turn_5)}</b> of games against ${pct(b.by_turn_5)}. Goldfish games: no opponents, same engine and seeds for both lists.</p>
+    <div class="card"><h3>At a glance</h3>
+      <p class="sub">${a.games.toLocaleString()} games of each list with the planner pilot (the Monte Carlo row is its own run). Difference = ${L[0]} minus ${L[1]}; green is better.</p>
+      <table class="cmp"><thead><tr><th></th><th><span class="key c0"></span>${L[0]}</th><th><span class="key c1"></span>${L[1]}</th><th>Difference</th></tr></thead><tbody>${rows}</tbody></table>
+    </div>
+    <div class="card"><h3>When it goes infinite</h3>
+      <p class="sub">Share of games by the turn the loop starts. Point at a bar for the share and how many games are done by then.</p>
+      <div class="legend"><span><span class="key c0"></span>${L[0]}</span><span><span class="key c1"></span>${L[1]}</span></div>
+      <div class="chart" id="stTurns"></div>
+    </div>
+    <div class="card"><h3>How it wins</h3>
+      <p class="sub">The loop each game ends with, share of all games. A game counts once in every panel.</p>
+      <div class="legend"><span><span class="key c0"></span>${L[0]}</span><span><span class="key c1"></span>${L[1]}</span></div>
+      <div class="grid2" id="stWays"></div>
+    </div>
+    <div class="card"><h3>Which cards pull their weight</h3>
+      <p class="sub">Turns the deck loses when one copy of the card is replaced by a blank card, on the same shuffled games (+ = the card speeds the deck up). The bar's whisker is the 95% interval. Cards near 0 do nothing in a goldfish: interaction and protection only pay off against opponents.</p>
+      <div class="ctl"><span class="seg" id="stDeck">${decks.map((d) => `<button data-v="${d.key}">${esc(d.list)}</button>`).join("")}</span>
+        <span class="seg" id="stPilot"><button data-v="rule">rule pilot, 40,000 games</button><button data-v="planner">planner, 6,000 games</button></span></div>
+      <div class="grid2" id="stVals"></div>
+    </div>
+    <div class="card"><h3>Lands in the first seven</h3>
+      <p class="sub">Lands among the first seven cards drawn (Bala Ged Recovery, Traverse and Analyze the Pollen count as lands), before any mulligan, and the mean turn those games go infinite.</p>
+      <div id="stLands"></div>
+    </div>
+    <details class="card"><summary>How these numbers are made</summary><ul>
+      <li>Both lists are played by the same engine on the same seeds, so differences come from the lists, not luck. Goldwyn's list is <code>decklist.txt</code>, the one in auxermen/shigeki-solver; yours is <code>decklist_gex.txt</code>.</li>
+      <li>The planner pilot looks one turn ahead; the Monte Carlo pilot (the viewer's default) is stronger and slower, so it runs fewer games. A game not infinite by turn 12 counts as turn 13.</li>
+      <li>A win is an infinite mana loop, or a loop that breaks even while Peerless Recycling's gift draws the opponents out.</li>
+      <li>Card value: each card's copy is swapped for a blank at the same deck position, so the shuffles stay identical and only that card's effect differs. Made ${esc(D.made)} by <code>tools/board_runs.sh</code> and <code>tools/board_data.py</code>.</li>
+    </ul></details>
+  </div>`;
+  drawTurns(); drawWays(); drawVals(); drawLands();
+  for (const [id, key] of [["stDeck", "deck"], ["stPilot", "pilot"]]) {
+    const seg = document.getElementById(id);
+    seg.querySelectorAll("button").forEach((btn) => {
+      btn.classList.toggle("on", btn.dataset.v === STATS[key]);
+      btn.onclick = () => { STATS[key] = btn.dataset.v; seg.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === btn)); drawVals(); };
+    });
+  }
+}
+function drawTurns() {
+  const D = STATS.data, box = $("#stTurns"), W = Math.max(280, box.clientWidth), H = 210, m = { l: 34, r: 6, t: 16, b: 26 };
+  const keys = D.decks.map((d) => d.key);
+  const turns = [...new Set(D.kill_turns.map((r) => String(r.turn)))].sort((x, y) => (x === "never") - (y === "never") || +x - +y);
+  const get = (k, t) => D.kill_turns.find((r) => r.deck === k && String(r.turn) === t) || { share: 0, cumulative: null };
+  const max = Math.max(...D.kill_turns.map((r) => r.share)) * 1.1;
+  const bw = (W - m.l - m.r) / turns.length, y = (v) => H - m.b - (H - m.t - m.b) * v / max;
+  let g = "";
+  for (let i = 0; i <= 4; i++) {
+    const v = max * i / 4;
+    g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l - 4}" y="${y(v) + 4}" text-anchor="end">${Math.round(100 * v)}%</text>`;
+  }
+  turns.forEach((t, i) => {
+    const x0 = m.l + i * bw;
+    keys.forEach((k, j) => {
+      const r = get(k, t), w = bw * 0.36, x = x0 + bw * 0.12 + j * w;
+      g += `<rect x="${x}" y="${y(r.share)}" width="${w - 1}" height="${H - m.b - y(r.share)}" rx="2" fill="var(${j ? "--k-regrowth" : "--accent"})" data-tt="${esc(D.decks[j].list)} · turn ${t}: ${pct(r.share)} of games${r.cumulative != null ? `, ${pct(r.cumulative)} done by then` : ""}"/>`;
+    });
+    g += `<text x="${x0 + bw / 2}" y="${H - 8}" text-anchor="middle">${t === "never" ? "none" : t}</text>`;
+  });
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Share of games by the turn they go infinite, both lists">${g}</svg><div class="tip"></div>`;
+  const tipEl = box.querySelector(".tip");
+  box.querySelectorAll("rect[data-tt]").forEach((r) => {
+    r.addEventListener("mousemove", (e) => {
+      const bb = box.getBoundingClientRect();
+      tipEl.textContent = r.dataset.tt; tipEl.style.display = "block";
+      tipEl.style.left = Math.min(bb.width - tipEl.offsetWidth, Math.max(0, e.clientX - bb.left + 10)) + "px";
+      tipEl.style.top = (e.clientY - bb.top - 34) + "px";
+    });
+    r.addEventListener("mouseleave", () => { tipEl.style.display = "none"; });
+  });
+}
+function drawWays() {
+  const D = STATS.data, keys = D.decks.map((d) => d.key);
+  const dims = ["Untapper", "Loop pays", "Loop type", "Keeper of Progenitus", "Card that regrows Shigeki", "Haste equipment used",
+                "A tutor found a piece this turn", "Extra regrowths in the loop", "Shigeki channelled to the command zone"];
+  const titles = { "Loop pays": "Mana-positive or draw-out", "Untapper": "Untapper in the loop" };
+  $("#stWays").innerHTML = dims.filter((dim) => D.win_ways.some((r) => r.dimension === dim)).map((dim) => {
+    const rows = D.win_ways.filter((r) => r.dimension === dim);
+    const vals = [...new Set(rows.map((r) => r.value))]
+      .map((v) => ({ v, s: keys.map((k) => (rows.find((r) => r.deck === k && r.value === v) || { share: 0 }).share) }))
+      .sort((x, y) => Math.max(...y.s) - Math.max(...x.s)).slice(0, 7);
+    const max = Math.max(...vals.flatMap((x) => x.s), 0.01);
+    return `<div><h3 style="font-size:13px">${esc(titles[dim] || dim)}</h3><div class="bars">${vals.map((x) =>
+      `<div class="lab" title="${esc(x.v)}">${esc(x.v)}</div><div class="pair">${x.s.map((s, j) =>
+        `<div class="barrow"><div class="bar ${j ? "c1" : "c0"}" style="width:${(80 * s / max).toFixed(1)}%"></div><span>${pct(s)}</span></div>`).join("")}</div>`).join("")}</div></div>`;
+  }).join("");
+}
+function drawVals() {
+  const D = STATS.data, rows = D.card_value.filter((r) => r.deck === STATS.deck && r.pilot === STATS.pilot).sort((x, y) => y.delta - x.delta);
+  if (!rows.length) { $("#stVals").innerHTML = `<div class="sub">No card values for this list and pilot.</div>`; return; }
+  const n = 12, top = rows.slice(0, n), bottom = rows.slice(-n).reverse();
+  const lo = Math.min(0, ...rows.map((r) => r.delta - r.ci)), hi = Math.max(...rows.map((r) => r.delta + r.ci));
+  const X = (v) => 100 * (v - lo) / (hi - lo || 1);
+  const list = (rs) => `<div class="vals">${rs.map((r) => {
+    const x0 = X(0), x1 = X(r.delta), l = Math.min(x0, x1), w = Math.abs(x1 - x0);
+    const tx = r.delta >= 0 ? `left:${Math.min(x1 + 1, 70)}%` : `left:${Math.min(x0 + 1, 70)}%`;
+    return `<div class="lab" data-card="${esc(r.card)}">${esc(r.card)}</div><div class="div"><div class="zero" style="left:${x0}%"></div>
+      <div class="b ${STATS.deck === D.decks[0].key ? "c0" : "c1"}" style="left:${l}%;width:${Math.max(w, 0.3)}%"></div>
+      <div class="w" style="left:${X(r.delta - r.ci)}%;width:${X(r.delta + r.ci) - X(r.delta - r.ci)}%"></div>
+      <div class="t" style="${tx}">${r.delta >= 0 ? "+" : "−"}${Math.abs(r.delta).toFixed(3)}</div></div>`;
+  }).join("")}</div>`;
+  $("#stVals").innerHTML = `<div><h3 style="font-size:13px">Carry the deck most</h3>${list(top)}</div>
+    <div><h3 style="font-size:13px">Do the least</h3>${list(bottom)}</div>
+    <details style="grid-column:1/-1"><summary>All ${rows.length} cards</summary>
+      <table class="cmp"><thead><tr><th>Card</th><th>Turns lost without it</th><th>95% interval</th><th>Games slower / faster without it</th></tr></thead><tbody>${rows.map((r) =>
+        `<tr><td data-card="${esc(r.card)}">${esc(r.card)}</td><td>${r.delta >= 0 ? "+" : "−"}${Math.abs(r.delta).toFixed(4)}</td><td>± ${r.ci.toFixed(4)}</td><td>${r.slower.toLocaleString()} / ${r.faster.toLocaleString()}</td></tr>`).join("")}</tbody></table></details>`;
+}
+function drawLands() {
+  const D = STATS.data, keys = D.decks.map((d) => d.key);
+  const ks = [...new Set(D.first7_lands.map((r) => r.lands))].sort((x, y) => x - y);
+  const cell = (k, n) => { const r = D.first7_lands.find((x) => x.deck === k && x.lands === n); return r ? `<td>${pct(r.share)}</td><td>${f2(r.mean_turn)}</td>` : `<td>–</td><td>–</td>`; };
+  $("#stLands").innerHTML = `<table class="cmp"><thead><tr><th>Lands</th>${D.decks.map((d, j) => `<th><span class="key c${j}"></span>${esc(d.list)}: games</th><th>mean turn</th>`).join("")}</tr></thead>
+    <tbody>${ks.map((n) => `<tr><td>${n}</td>${keys.map((k) => cell(k, n)).join("")}</tr>`).join("")}</tbody></table>`;
+}
+let stResize = null;
+window.addEventListener("resize", () => { if (!STATS) return; clearTimeout(stResize); stResize = setTimeout(drawTurns, 120); });
+$("#statsBtn").onclick = startStats;
+
 
 // tooltip with oracle text
 const tip = $("#tip");
@@ -800,7 +1019,7 @@ document.addEventListener("mousemove", (e) => {
 });
 
 document.addEventListener("keydown", (e) => {
-  if (e.target.matches("input, select") || !GAME) return;
+  if (e.target.matches("input, select") || !GAME || STATS) return;
   const k = e.key;
   if (PZ) {
     if (k === "y" && PZ.choice === null) pzAnswer(true);

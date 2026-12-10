@@ -72,6 +72,9 @@ def main():
     from shigeki_sim.interaction import PRESETS
     site = {"decks": decks, "cards": cards, "opts": engine.opts_json(Opts()), "table_turns": list(TABLE_TURNS),
             "pods": PRESETS}
+    stats = ROOT / "data" / "board" / "stats.json"
+    if stats.exists():  # the Stats tab (tools/board_data.py)
+        site["stats"] = json.loads(stats.read_text())
 
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
