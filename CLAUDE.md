@@ -82,6 +82,11 @@ fork". In this cloud container cargo *is* on the PATH (the PowerShell note below
 - Thousand-Year Elixir also untaps Shang-Chi ({1} for 2 creature-ability mana, +1; loses ties to unrestricted mana).
   Paired after draw-out: rule −0.0008 ± 0.0003 (31 / 13), planner +0.0003 ± 0.0007 (3 / 4), MC −0.0025 ± 0.0019
   (9 / 3); "only when nothing else" measured the same.
+- `a_haste_spin` with activation haste (Shang-Chi / Elixir: `eq_on_bf` = Some(0)) cast Shigeki from hand and then
+  returned false when no spin + recast could follow, so `main_loop` ended the turn with Shigeki just cast and mana
+  floating (user's seed 467490697, T3: Medallion + Shang-Chi, 3G: cast {G}, then 2G unused instead of a second
+  spin). A cast now counts as a play. Paired: rule −0.024 ± 0.001 (1001 faster / 86 slower, 40k), planner
+  −0.005 ± 0.0015 (51 / 21, 6k), MC −0.0015 ± 0.007 (64 / 62). Seed 467490697: turn 6 -> 5.
 - `tools/categories.py`: deck-composition local search over Goldwyn's categories (−1 of A, +1 of B; screen on one
   seed block, confirm the best 3 on another).
 - `extra_recursion(r, used)`: the other slots of a multi-target regrowth (slots, `land_slots`, `fetch_modes`) after
@@ -212,9 +217,9 @@ Rust one was checked game-for-game against it, viewer snapshots included.)
   | `python3 -m shigeki_sim decklist.txt -n 10000 --seed 1 --no-mc --no-plan` (< 1 s) | 6.423 (fork; upstream 6.447; 6.440 before draw-out) |
   | `python3 -m shigeki_sim decklist.txt -n 10000 --seed 1 --no-mc` (~25 s) | 6.018 (fork; upstream 6.034; 6.032 before draw-out) |
   | `python3 -m shigeki_sim decklist.txt -n 2000 --seed 11` (Monte Carlo, ~10 s + calibration) | 5.767 (upstream; not re-run in the fork) |
-  | `python3 -m shigeki_sim decklist_gex.txt -n 10000 --seed 1 --no-mc --no-plan` | 6.165 (`--protect`: 9.101; 6.185 / 9.108 before draw-out) |
-  | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 1 --no-mc` | 5.652 (5.671 before draw-out) |
-  | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 11` | 5.342 (5.356 before draw-out) |
+  | `python3 -m shigeki_sim decklist_gex.txt -n 10000 --seed 1 --no-mc --no-plan` | 6.138 (`--protect`: 9.068; 6.165 / 9.101 before the haste-cast fix; 6.185 / 9.108 before draw-out) |
+  | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 1 --no-mc` | 5.643 (5.652 before the haste-cast fix; 5.671 before draw-out) |
+  | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 11` | 5.335 (5.342 before the haste-cast fix; 5.356 before draw-out) |
 
   (Fork moves on decklist.txt: Kenrith's Transformation held as blank, multi-target recursion -0.014.)
 

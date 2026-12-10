@@ -3022,8 +3022,12 @@ impl Game {
             Some(e) if !self.hold_shigeki => e,
             _ => return false,
         };
+        // casting is a play: report it even when the spin below can't follow (else main_loop ends the turn with
+        // Shigeki just cast and mana floating; seed 467490697: Shang-Chi, cast for {G} with Medallion, 2 left)
+        let mut cast = false;
         if self.sz == Zone::Hand && self.can_pay(eq + self.shigeki_gen() + 2, 1) {
             self.cast_shigeki();
+            cast = true;
         }
         if self.sz == Zone::Bf && !self.can_activate() && self.can_pay_equip_and_ability(eq, self.shigeki_gen() + 2, 1) {
             self.pay(eq, 0);
@@ -3040,7 +3044,7 @@ impl Game {
             }
             return true;
         }
-        self.haste_spin_no_recast(eq)
+        self.haste_spin_no_recast(eq) || cast
     }
 
     /// With mana to equip and activate but not to recast: equip and spin anyway (dig 4 cards; Shigeki ends in
@@ -5065,4 +5069,3 @@ pub fn run_position(db: &'static Db, opts: &'static Opts, pos: &serde_json::Valu
     }
     json!(out)
 }
-

@@ -650,6 +650,20 @@ def test_elixir_untaps_shang_chi_for_two_more_creature_ability_mana():
     assert g.after["pool"]["creature_abilities"] == 4 and g.after["pool"]["c"] == 1
 
 
+def test_shigeki_cast_with_creature_haste_keeps_the_turn_going():
+    # user's seed 467490697, turn 3: Shang-Chi + Medallion, Shigeki in hand, 3G left: cast {G}, spin {1}{G}
+    # (casting used to count as no play when no recast could follow, so the turn ended with 2G floating)
+    g = Pos()
+    g.lands = [{"name": "Forest", "tapped": True} for _ in range(4)]
+    g.creatures = [{"name": "Shang-Chi, Master of Kung Fu", "sick": False, "tapped": True},
+                   {"name": "Llanowar Elves", "sick": False, "tapped": True}]
+    g.artifacts, g.sz, g.pool_g, g.floated, g.turn, g.tax = ["Emerald Medallion"], "hand", 3, True, 3, 1
+    g.hand = ["Lightning Greaves"]
+    g.library = ["Forest", "Regrowth", "Fyndhorn Elves", "Forest"] * 5
+    g.run({"op": "main_loop"})
+    assert g.after["shigeki"]["zone"] == "hand" and g.after["pool"]["g"] == 0 and len(g.after["gy"]) == 3
+
+
 def test_shang_chi_mana_pays_channel_but_not_its_returned_spell():
     g = state(2, gy=["Regrowth"], creatures=["Shang-Chi, Master of Kung Fu"])
     g.floated = True
