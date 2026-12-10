@@ -1,0 +1,63 @@
+decklist.txt: rule pilot, 40000 games, mean turn 6.385 (2.6s per run)
+
+turns lost by replacing one copy with a blank (+ = the card helps); 95% interval; games slower / faster without it
+ +0.9413  ±0.0136   17521 / 42     Llanowar Druid
+ +0.3389  ±0.0077    8586 / 15     Early Harvest
+ +0.2107  ±0.0063    5469 / 45     Rude Awakening
+ +0.1609  ±0.0048    5954 / 445    Keeper of Progenitus
+ +0.1345  ±0.0050    3856 / 204    Celestial Reunion
+ +0.1310  ±0.0053    4110 / 544    Traverse the Ulvenwald
+ +0.1142  ±0.0049    3324 / 304    Skateboard
+ +0.0935  ±0.0046    2592 / 243    Ring of Valkas
+ +0.0807  ±0.0049    3111 / 820    Sol Ring
+ +0.0791  ±0.0043    2149 / 237    Haunted Cloak
+ +0.0761  ±0.0042    2104 / 251    Strider Harness
+ +0.0704  ±0.0031    2528 / 92     Peerless Recycling
+ +0.0632  ±0.0041    1912 / 443    Cloak of the Bat
+ +0.0618  ±0.0043    2441 / 614    Analyze the Pollen
+ +0.0578  ±0.0048    2981 / 1108   Utopia Sprawl
+ +0.0573  ±0.0033    2356 / 340    Overgrowth
+ +0.0572  ±0.0048    2959 / 1150   Wild Growth
+ +0.0551  ±0.0028    1961 / 90     Call Damage Control
+ +0.0507  ±0.0047    2480 / 1083   Joraga Treespeaker
+ +0.0490  ±0.0030    1940 / 247    Revive
+ +0.0488  ±0.0030    2004 / 274    Regrowth
+ +0.0479  ±0.0027    1736 / 97     Season of Renewal
+ +0.0472  ±0.0047    2418 / 1083   Arbor Elf
+ +0.0424  ±0.0032    1740 / 417    Malevolent Rumble
+ +0.0403  ±0.0028    1589 / 258    Say Its Name
+ +0.0401  ±0.0028    1588 / 275    Grapple with the Past
+ +0.0383  ±0.0028    1486 / 197    Recollect
+ +0.0353  ±0.0026    1430 / 210    Dryad's Revival
+ +0.0338  ±0.0030    1535 / 405    Forest
+ +0.0333  ±0.0024    1284 / 129    True Ancestry
+ +0.0325  ±0.0046    2165 / 1187   Fyndhorn Elves
+ +0.0319  ±0.0042    1931 / 1044   Flare of Cultivation
+ +0.0315  ±0.0044    2118 / 1158   Elvish Mystic
+ +0.0292  ±0.0042    1889 / 1040   Primal Growth
+ +0.0291  ±0.0029    1386 / 459    Midnight Tilling
+ +0.0291  ±0.0042    1879 / 1016   Harrow
+ +0.0288  ±0.0051    2421 / 1667   Search for Tomorrow
+ +0.0279  ±0.0045    2030 / 1219   Llanowar Elves
+ +0.0267  ±0.0028    1301 / 465    Cache Grab
+ +0.0255  ±0.0028    1310 / 494    Something Worth Saving
+ +0.0241  ±0.0029    1287 / 490    Demolition Field
+ +0.0232  ±0.0039    1779 / 971    Far Wanderings
+ +0.0212  ±0.0028    1205 / 550    Town Greeter
+ +0.0211  ±0.0029    1228 / 587    Satyr Wayfinder
+ +0.0198  ±0.0046    2059 / 1479   Molt Tender
+ +0.0196  ±0.0029     968 / 391    The Huntsman's Redemption
+ +0.0191  ±0.0032    1442 / 872    Shriekhorn
+ +0.0182  ±0.0027    1143 / 567    Mulch
+ +0.0170  ±0.0045    1843 / 1391   Honored Hierarch
+ +0.0126  ±0.0042    1756 / 1366   Rift Sower
+ +0.0012  ±0.0006      58 / 25     Spore Frog
+ +0.0006  ±0.0002      22 / 0      Lignify
+ +0.0005  ±0.0002      22 / 1      Kenrith's Transformation
+ +0.0005  ±0.0002      17 / 0      Oblivion Stone
+ +0.0004  ±0.0002      17 / 0      Beast Within
+ +0.0004  ±0.0004      20 / 9      Voracious Varmint
+ +0.0004  ±0.0002      16 / 0      Trickster's Elk
+ +0.0003  ±0.0002      15 / 1      Lizard, Connors's Curse
+ +0.0002  ±0.0002       7 / 0      Wear Down
+ +0.0000  ±0.0004      20 / 20     Scavenging Ooze
