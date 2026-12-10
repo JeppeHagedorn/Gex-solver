@@ -1,0 +1,66 @@
+decklist_gex.txt: rule pilot, 40000 games, mean turn 6.102 (2.0s per run)
+
+turns lost by replacing one copy with a blank (+ = the card helps); 95% interval; games slower / faster without it
+ +1.1464  ±0.0136   22599 / 123    Llanowar Druid
+ +0.3388  ±0.0089    7679 / 211    Shang-Chi, Master of Kung Fu
+ +0.1914  ±0.0061    5169 / 48     Early Harvest
+ +0.1162  ±0.0049    3151 / 83     Rude Awakening
+ +0.1125  ±0.0051    2841 / 132    Lightning Greaves
+ +0.0928  ±0.0036    3092 / 34     Peerless Recycling
+ +0.0890  ±0.0069    7294 / 3891   Keeper of Progenitus
+ +0.0853  ±0.0048    2405 / 410    Skateboard
+ +0.0838  ±0.0048    2372 / 420    Lavaspur Boots
+ +0.0825  ±0.0049    3227 / 748    Sol Ring
+ +0.0719  ±0.0031    2451 / 38     Call Damage Control
+ +0.0629  ±0.0046    2978 / 956    Wild Growth
+ +0.0623  ±0.0046    2962 / 937    Utopia Sprawl
+ +0.0599  ±0.0032    2303 / 225    Overgrowth
+ +0.0595  ±0.0039    1992 / 412    Uncage the Menagerie
+ +0.0557  ±0.0030    2081 / 189    Celestial Reunion
+ +0.0554  ±0.0033    1882 / 213    Shared Summons
+ +0.0532  ±0.0044    2488 / 877    Joraga Treespeaker
+ +0.0517  ±0.0029    2006 / 148    Emerald Medallion
+ +0.0516  ±0.0041    2410 / 622    Traverse the Ulvenwald
+ +0.0498  ±0.0031    1729 / 193    Say Its Name
+ +0.0497  ±0.0031    1751 / 196    Grapple with the Past
+ +0.0476  ±0.0028    1786 / 135    Rofellos's Gift
+ +0.0476  ±0.0029    1765 / 190    Regrowth
+ +0.0473  ±0.0030    1819 / 234    Revive
+ +0.0458  ±0.0043    2367 / 930    Arbor Elf
+ +0.0452  ±0.0046    2593 / 1267   Summoner's Pact
+ +0.0442  ±0.0032    1839 / 359    Forest
+ +0.0431  ±0.0035    1593 / 526    Thousand-Year Elixir
+ +0.0401  ±0.0033    1773 / 440    Bala Ged Recovery // Bala Ged Sanctuary
+ +0.0396  ±0.0038    1966 / 612    Analyze the Pollen
+ +0.0374  ±0.0036    1666 / 587    Archdruid's Charm
+ +0.0374  ±0.0031    1482 / 317    Chord of Calling
+ +0.0368  ±0.0024    1324 / 61     True Ancestry
+ +0.0361  ±0.0030    1484 / 338    Malevolent Rumble
+ +0.0340  ±0.0029    1477 / 323    Evolution Charm
+ +0.0311  ±0.0042    2008 / 1020   Elvish Mystic
+ +0.0273  ±0.0042    1957 / 1124   Fyndhorn Elves
+ +0.0270  ±0.0042    1972 / 1138   Boreal Druid
+ +0.0269  ±0.0041    1918 / 1071   Llanowar Elves
+ +0.0267  ±0.0036    1482 / 674    Worldly Tutor
+ +0.0246  ±0.0032    1399 / 532    Ominous Cemetery
+ +0.0243  ±0.0028    1150 / 422    Something Worth Saving
+ +0.0242  ±0.0042    1881 / 1111   Birds of Paradise
+ +0.0229  ±0.0040    1846 / 1110   Delighted Halfling
+ +0.0228  ±0.0027    1174 / 431    Midnight Tilling
+ +0.0197  ±0.0030    1260 / 547    Strip Mine
+ +0.0173  ±0.0040    1734 / 1187   Rift Sower
+ +0.0173  ±0.0029    1074 / 512    Winding Way
+ +0.0119  ±0.0032    1235 / 889    Shriekhorn
+ +0.0010  ±0.0003      35 / 0      All Is Dust
+ +0.0008  ±0.0007      61 / 34     Lizard, Connors's Curse
+ +0.0005  ±0.0006      36 / 21     Voracious Varmint
+ +0.0005  ±0.0002      17 / 0      Wear Down
+ +0.0004  ±0.0002      15 / 1      Dosan the Falling Leaf
+ +0.0003  ±0.0002      14 / 1      Reap
+ +0.0003  ±0.0002      13 / 0      Crop Rotation
+ +0.0003  ±0.0002      11 / 1      Beast Within
+ +0.0002  ±0.0001       8 / 0      Veil of Summer
+ +0.0001  ±0.0001       3 / 0      Glacial Chasm
+ +0.0001  ±0.0004      32 / 25     Scavenging Ooze
+ +0.0000  ±0.0003      16 / 15     Spore Frog
+ -0.0012  ±0.0006      31 / 73     Elephant Grass
