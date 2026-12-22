@@ -1,0 +1,2052 @@
+{
+ "deck": "decklist_gex.txt",
+ "pilot": "plan",
+ "games": 40000,
+ "mean": 5.658675,
+ "ci": 0.008221433947261192,
+ "turns": [
+  [
+   4,
+   1419
+  ],
+  [
+   5,
+   17207
+  ],
+  [
+   6,
+   16262
+  ],
+  [
+   7,
+   4145
+  ],
+  [
+   8,
+   764
+  ],
+  [
+   9,
+   135
+  ],
+  [
+   10,
+   43
+  ],
+  [
+   11,
+   14
+  ],
+  [
+   12,
+   5
+  ],
+  [
+   13,
+   6
+  ]
+ ],
+ "mulligans": [
+  [
+   0,
+   21995
+  ],
+  [
+   1,
+   9849
+  ],
+  [
+   2,
+   6972
+  ],
+  [
+   3,
+   1184
+  ]
+ ],
+ "lines": [
+  [
+   "Llanowar Druid",
+   24266
+  ],
+  [
+   "Early Harvest",
+   4763
+  ],
+  [
+   "Rude Awakening",
+   3497
+  ],
+  [
+   "Early Harvest+Llanowar Druid",
+   2944
+  ],
+  [
+   "Llanowar Druid+Rude Awakening",
+   2623
+  ],
+  [
+   "Early Harvest+Rude Awakening",
+   1369
+  ],
+  [
+   "Early Harvest+Llanowar Druid+Rude Awakening",
+   532
+  ],
+  [
+   "none",
+   6
+  ]
+ ],
+ "lines_full": [
+  [
+   "Llanowar Druid (frankenstein)",
+   18124
+  ],
+  [
+   "Llanowar Druid",
+   4879
+  ],
+  [
+   "Early Harvest+Llanowar Druid (frankenstein)",
+   2937
+  ],
+  [
+   "Llanowar Druid+Rude Awakening (frankenstein)",
+   2623
+  ],
+  [
+   "Early Harvest",
+   2347
+  ],
+  [
+   "Early Harvest (frankenstein)",
+   2261
+  ],
+  [
+   "Rude Awakening (frankenstein)",
+   1782
+  ],
+  [
+   "Rude Awakening",
+   1621
+  ],
+  [
+   "Early Harvest+Rude Awakening (frankenstein)",
+   1330
+  ],
+  [
+   "Llanowar Druid (frankenstein) (draw-out)",
+   1263
+  ],
+  [
+   "Early Harvest+Llanowar Druid+Rude Awakening (frankenstein)",
+   532
+  ],
+  [
+   "Early Harvest (draw-out)",
+   84
+  ],
+  [
+   "Early Harvest (frankenstein) (draw-out)",
+   71
+  ],
+  [
+   "Rude Awakening (draw-out)",
+   58
+  ],
+  [
+   "Early Harvest+Rude Awakening (frankenstein) (draw-out)",
+   39
+  ]
+ ],
+ "win_ways": [
+  {
+   "dimension": "Shigeki channelled to the command zone",
+   "value": "No",
+   "games": 39471,
+   "share": 0.986775,
+   "mean_turn": 5.651161612322971
+  },
+  {
+   "dimension": "Loop pays",
+   "value": "Mana-positive",
+   "games": 38436,
+   "share": 0.9609,
+   "mean_turn": 5.673197002809866
+  },
+  {
+   "dimension": "Haste equipment used",
+   "value": "None needed",
+   "games": 34233,
+   "share": 0.855825,
+   "mean_turn": 5.662255718166681
+  },
+  {
+   "dimension": "Loop type",
+   "value": "Frankenstein (regrowths re-buy untappers)",
+   "games": 31005,
+   "share": 0.775125,
+   "mean_turn": 5.684276729559748
+  },
+  {
+   "dimension": "Untapper",
+   "value": "Llanowar Druid",
+   "games": 24266,
+   "share": 0.60665,
+   "mean_turn": 5.618643369323333
+  },
+  {
+   "dimension": "A tutor found a piece this turn",
+   "value": "No",
+   "games": 20983,
+   "share": 0.524575,
+   "mean_turn": 5.705666491922032
+  },
+  {
+   "dimension": "Line",
+   "value": "Llanowar Druid (frankenstein)",
+   "games": 19387,
+   "share": 0.484675,
+   "mean_turn": 5.646103058750709
+  },
+  {
+   "dimension": "A tutor found a piece this turn",
+   "value": "Yes",
+   "games": 19011,
+   "share": 0.475275,
+   "mean_turn": 5.6044921361317135
+  },
+  {
+   "dimension": "Keeper of Progenitus",
+   "value": "Already on the battlefield",
+   "games": 16057,
+   "share": 0.401425,
+   "mean_turn": 5.5958149093853145
+  },
+  {
+   "dimension": "Extra regrowths in the loop",
+   "value": "1",
+   "games": 14963,
+   "share": 0.374075,
+   "mean_turn": 5.564258504310633
+  },
+  {
+   "dimension": "Keeper of Progenitus",
+   "value": "Not used",
+   "games": 13023,
+   "share": 0.325575,
+   "mean_turn": 5.7484450587422256
+  },
+  {
+   "dimension": "Extra regrowths in the loop",
+   "value": "0",
+   "games": 11870,
+   "share": 0.29675,
+   "mean_turn": 5.5848357203032855
+  },
+  {
+   "dimension": "Keeper of Progenitus",
+   "value": "Cast or tutored in the combo turn",
+   "games": 10914,
+   "share": 0.27285,
+   "mean_turn": 5.640003665017409
+  },
+  {
+   "dimension": "Loop type",
+   "value": "Single loop",
+   "games": 8989,
+   "share": 0.224725,
+   "mean_turn": 5.565468906441206
+  },
+  {
+   "dimension": "Card that regrows Shigeki",
+   "value": "Peerless Recycling",
+   "games": 8154,
+   "share": 0.20385,
+   "mean_turn": 5.610497915133677
+  },
+  {
+   "dimension": "Extra regrowths in the loop",
+   "value": "2",
+   "games": 7759,
+   "share": 0.193975,
+   "mean_turn": 5.701894574043047
+  },
+  {
+   "dimension": "Card that regrows Shigeki",
+   "value": "Call Damage Control",
+   "games": 7550,
+   "share": 0.18875,
+   "mean_turn": 5.683443708609271
+  },
+  {
+   "dimension": "Card that regrows Shigeki",
+   "value": "Rofellos's Gift",
+   "games": 6633,
+   "share": 0.165825,
+   "mean_turn": 5.7418965777174735
+  },
+  {
+   "dimension": "Extra regrowths in the loop",
+   "value": "3+",
+   "games": 5402,
+   "share": 0.13505,
+   "mean_turn": 6.012217697149204
+  },
+  {
+   "dimension": "Line",
+   "value": "Llanowar Druid",
+   "games": 4879,
+   "share": 0.121975,
+   "mean_turn": 5.509530641524902
+  },
+  {
+   "dimension": "Untapper",
+   "value": "Early Harvest",
+   "games": 4763,
+   "share": 0.119075,
+   "mean_turn": 5.604870879697669
+  },
+  {
+   "dimension": "Untapper",
+   "value": "Rude Awakening",
+   "games": 3497,
+   "share": 0.087425,
+   "mean_turn": 5.849871318272805
+  },
+  {
+   "dimension": "Card that regrows Shigeki",
+   "value": "True Ancestry",
+   "games": 3219,
+   "share": 0.080475,
+   "mean_turn": 5.6685305995650825
+  },
+  {
+   "dimension": "Card that regrows Shigeki",
+   "value": "Evolution Charm",
+   "games": 3105,
+   "share": 0.077625,
+   "mean_turn": 5.6927536231884055
+  },
+  {
+   "dimension": "Line",
+   "value": "Early Harvest+Llanowar Druid (frankenstein)",
+   "games": 2944,
+   "share": 0.0736,
+   "mean_turn": 5.631793478260869
+  },
+  {
+   "dimension": "Untapper",
+   "value": "Early Harvest+Llanowar Druid",
+   "games": 2944,
+   "share": 0.0736,
+   "mean_turn": 5.631793478260869
+  },
+  {
+   "dimension": "Card that regrows Shigeki",
+   "value": "Say Its Name",
+   "games": 2690,
+   "share": 0.06725,
+   "mean_turn": 5.621561338289963
+  },
+  {
+   "dimension": "Line",
+   "value": "Llanowar Druid+Rude Awakening (frankenstein)",
+   "games": 2623,
+   "share": 0.065575,
+   "mean_turn": 5.770873046130385
+  },
+  {
+   "dimension": "Untapper",
+   "value": "Llanowar Druid+Rude Awakening",
+   "games": 2623,
+   "share": 0.065575,
+   "mean_turn": 5.770873046130385
+  },
+  {
+   "dimension": "Card that regrows Shigeki",
+   "value": "Grapple with the Past",
+   "games": 2574,
+   "share": 0.06435,
+   "mean_turn": 5.6313131313131315
+  },
+  {
+   "dimension": "Line",
+   "value": "Early Harvest",
+   "games": 2431,
+   "share": 0.060775,
+   "mean_turn": 5.546688605512135
+  },
+  {
+   "dimension": "Haste equipment used",
+   "value": "Lightning Greaves",
+   "games": 2379,
+   "share": 0.059475,
+   "mean_turn": 5.559899117276166
+  },
+  {
+   "dimension": "Line",
+   "value": "Early Harvest (frankenstein)",
+   "games": 2332,
+   "share": 0.0583,
+   "mean_turn": 5.665523156089193
+  },
+  {
+   "dimension": "Card that regrows Shigeki",
+   "value": "Revive",
+   "games": 2194,
+   "share": 0.05485,
+   "mean_turn": 5.609845031905196
+  },
+  {
+   "dimension": "Card that regrows Shigeki",
+   "value": "Regrowth",
+   "games": 2177,
+   "share": 0.054425,
+   "mean_turn": 5.578318787322003
+  },
+  {
+   "dimension": "Line",
+   "value": "Rude Awakening (frankenstein)",
+   "games": 1818,
+   "share": 0.04545,
+   "mean_turn": 5.9372937293729375
+  },
+  {
+   "dimension": "Haste equipment used",
+   "value": "Skateboard",
+   "games": 1752,
+   "share": 0.0438,
+   "mean_turn": 5.654680365296803
+  },
+  {
+   "dimension": "Card that regrows Shigeki",
+   "value": "Bala Ged Recovery // Bala Ged Sanctuary",
+   "games": 1698,
+   "share": 0.04245,
+   "mean_turn": 5.614252061248528
+  },
+  {
+   "dimension": "Line",
+   "value": "Rude Awakening",
+   "games": 1679,
+   "share": 0.041975,
+   "mean_turn": 5.755211435378201
+  },
+  {
+   "dimension": "Haste equipment used",
+   "value": "Lavaspur Boots",
+   "games": 1630,
+   "share": 0.04075,
+   "mean_turn": 5.704907975460123
+  },
+  {
+   "dimension": "Loop pays",
+   "value": "Breaks even: Peerless Recycling's gift draws them out",
+   "games": 1558,
+   "share": 0.03895,
+   "mean_turn": 5.2721437740693196
+  },
+  {
+   "dimension": "Line",
+   "value": "Early Harvest+Rude Awakening (frankenstein)",
+   "games": 1369,
+   "share": 0.034225,
+   "mean_turn": 5.72826880934989
+  },
+  {
+   "dimension": "Untapper",
+   "value": "Early Harvest+Rude Awakening",
+   "games": 1369,
+   "share": 0.034225,
+   "mean_turn": 5.72826880934989
+  },
+  {
+   "dimension": "Line",
+   "value": "Early Harvest+Llanowar Druid+Rude Awakening (frankenstein)",
+   "games": 532,
+   "share": 0.0133,
+   "mean_turn": 6.043233082706767
+  },
+  {
+   "dimension": "Untapper",
+   "value": "Early Harvest+Llanowar Druid+Rude Awakening",
+   "games": 532,
+   "share": 0.0133,
+   "mean_turn": 6.043233082706767
+  },
+  {
+   "dimension": "Shigeki channelled to the command zone",
+   "value": "Yes",
+   "games": 523,
+   "share": 0.013075,
+   "mean_turn": 6.141491395793499
+  },
+  {
+   "dimension": "Line",
+   "value": "Not infinite by turn 12",
+   "games": 6,
+   "share": 0.00015,
+   "mean_turn": 13.0
+  }
+ ],
+ "first7_lands": [
+  {
+   "k": 0,
+   "n": 748,
+   "share": 0.0187,
+   "mean": 5.731283422459893,
+   "ci": 0.0618825039640996,
+   "mull": 1.0,
+   "le5": 0.4318181818181818
+  },
+  {
+   "k": 1,
+   "n": 4111,
+   "share": 0.102775,
+   "mean": 5.828995378253467,
+   "ci": 0.029342470354421023,
+   "mull": 0.6268547798589151,
+   "le5": 0.39674045244466066
+  },
+  {
+   "k": 2,
+   "n": 9702,
+   "share": 0.24255,
+   "mean": 5.646773861059575,
+   "ci": 0.016303875591443116,
+   "mull": 0.2884972170686456,
+   "le5": 0.46516182230467945
+  },
+  {
+   "k": 3,
+   "n": 12076,
+   "share": 0.3019,
+   "mean": 5.577260682345147,
+   "ci": 0.014387223773076739,
+   "mull": 0.37363365352765815,
+   "le5": 0.5110963895329579
+  },
+  {
+   "k": 4,
+   "n": 8748,
+   "share": 0.2187,
+   "mean": 5.6544352994970275,
+   "ci": 0.01696736955018201,
+   "mull": 0.47599451303155005,
+   "le5": 0.4610196616369456
+  },
+  {
+   "k": 5,
+   "n": 3728,
+   "share": 0.0932,
+   "mean": 5.726663090128755,
+   "ci": 0.02728436398354287,
+   "mull": 0.6217811158798283,
+   "le5": 0.42972103004291845
+  },
+  {
+   "k": 6,
+   "n": 822,
+   "share": 0.02055,
+   "mean": 5.805352798053528,
+   "ci": 0.06458892266030565,
+   "mull": 1.0,
+   "le5": 0.4002433090024331
+  },
+  {
+   "k": 7,
+   "n": 65,
+   "share": 0.001625,
+   "mean": 5.769230769230769,
+   "ci": 0.18618626545421385,
+   "mull": 1.0,
+   "le5": 0.35384615384615387
+  }
+ ],
+ "first7_real_lands": [
+  {
+   "k": 0,
+   "n": 1078,
+   "share": 0.02695,
+   "mean": 5.8562152133580705,
+   "ci": 0.061436590067888014,
+   "mull": 0.87847866419295,
+   "le5": 0.4025974025974026
+  },
+  {
+   "k": 1,
+   "n": 5232,
+   "share": 0.1308,
+   "mean": 5.812691131498471,
+   "ci": 0.024869877239272697,
+   "mull": 0.5361238532110092,
+   "le5": 0.39621559633027525
+  },
+  {
+   "k": 2,
+   "n": 10998,
+   "share": 0.27495,
+   "mean": 5.5964720858337875,
+   "ci": 0.014971887792158306,
+   "mull": 0.31196581196581197,
+   "le5": 0.49308965266412075
+  },
+  {
+   "k": 3,
+   "n": 11763,
+   "share": 0.294075,
+   "mean": 5.586415030179376,
+   "ci": 0.014508318483024248,
+   "mull": 0.3947972456006121,
+   "le5": 0.5050582334438494
+  },
+  {
+   "k": 4,
+   "n": 7537,
+   "share": 0.188425,
+   "mean": 5.671089292822078,
+   "ci": 0.01842929574083216,
+   "mull": 0.4986068727610455,
+   "le5": 0.44978108000530714
+  },
+  {
+   "k": 5,
+   "n": 2840,
+   "share": 0.071,
+   "mean": 5.772183098591549,
+   "ci": 0.03191373803899036,
+   "mull": 0.6577464788732394,
+   "le5": 0.4070422535211268
+  },
+  {
+   "k": 6,
+   "n": 520,
+   "share": 0.013,
+   "mean": 5.838461538461538,
+   "ci": 0.08130761329289435,
+   "mull": 1.0,
+   "le5": 0.38269230769230766
+  },
+  {
+   "k": 7,
+   "n": 32,
+   "share": 0.0008,
+   "mean": 5.84375,
+   "ci": 0.2506160755791808,
+   "mull": 1.0,
+   "le5": 0.3125
+  }
+ ],
+ "kept_lands": [
+  {
+   "k": 0,
+   "n": 26,
+   "share": 0.00065,
+   "mean": 7.576923076923077,
+   "ci": 0.7060444359685375,
+   "mull": 1.0,
+   "le5": 0.15384615384615385
+  },
+  {
+   "k": 1,
+   "n": 2349,
+   "share": 0.058725,
+   "mean": 6.038739889314602,
+   "ci": 0.04393604633185766,
+   "mull": 0.3469561515538527,
+   "le5": 0.32907620263942106
+  },
+  {
+   "k": 2,
+   "n": 12283,
+   "share": 0.307075,
+   "mean": 5.644712203858992,
+   "ci": 0.01476883602045457,
+   "mull": 0.4380037450134332,
+   "le5": 0.4681266791500448
+  },
+  {
+   "k": 3,
+   "n": 14172,
+   "share": 0.3543,
+   "mean": 5.566680779000847,
+   "ci": 0.012935830212260843,
+   "mull": 0.4662715213096246,
+   "le5": 0.5105842506350551
+  },
+  {
+   "k": 4,
+   "n": 9166,
+   "share": 0.22915,
+   "mean": 5.694959633427886,
+   "ci": 0.016546586921445054,
+   "mull": 0.49989090115644774,
+   "le5": 0.4386864499236308
+  },
+  {
+   "k": 5,
+   "n": 2004,
+   "share": 0.0501,
+   "mean": 5.758483033932135,
+   "ci": 0.03667087304236016,
+   "mull": 0.2964071856287425,
+   "le5": 0.42015968063872255
+  }
+ ],
+ "kept_size": [
+  {
+   "k": 5,
+   "n": 1184,
+   "share": 0.0296,
+   "mean": 6.112331081081081,
+   "ci": 0.054174125060777574,
+   "mull": 1.0,
+   "le5": 0.24662162162162163
+  },
+  {
+   "k": 6,
+   "n": 6972,
+   "share": 0.1743,
+   "mean": 5.83491107286288,
+   "ci": 0.019439649236123086,
+   "mull": 1.0,
+   "le5": 0.3657487091222031
+  },
+  {
+   "k": 7,
+   "n": 31844,
+   "share": 0.7961,
+   "mean": 5.603221957040573,
+   "ci": 0.00907574152768871,
+   "mull": 0.30928903404094965,
+   "le5": 0.4956663735711594
+  }
+ ],
+ "cards": [
+  {
+   "name": "All Is Dust",
+   "copies": 1,
+   "kind": "blank",
+   "first7": {
+    "n": 2847,
+    "share": 0.071175,
+    "mean_with": 5.747102212855638,
+    "mean_without": 5.651898904529917,
+    "delta": 0.0952033083257211,
+    "ci": 0.03260886492890067
+   },
+   "kept": {
+    "n": 2077,
+    "share": 0.051925,
+    "mean_with": 5.818006740491093,
+    "mean_without": 5.649948580017404,
+    "delta": 0.16805816047368882,
+    "ci": 0.03724521487781139
+   }
+  },
+  {
+   "name": "Analyze the Pollen",
+   "copies": 1,
+   "kind": "tutor",
+   "first7": {
+    "n": 2829,
+    "share": 0.070725,
+    "mean_with": 5.652527394839166,
+    "mean_without": 5.6591428802023085,
+    "delta": -0.006615485363142604,
+    "ci": 0.03367490469143229
+   },
+   "kept": {
+    "n": 2748,
+    "share": 0.0687,
+    "mean_with": 5.610625909752548,
+    "mean_without": 5.662219478148824,
+    "delta": -0.05159356839627627,
+    "ci": 0.03484791616433823
+   }
+  },
+  {
+   "name": "Arbor Elf",
+   "copies": 1,
+   "kind": "arbor",
+   "first7": {
+    "n": 2858,
+    "share": 0.07145,
+    "mean_with": 5.572428271518544,
+    "mean_without": 5.665311507188627,
+    "delta": -0.09288323567008305,
+    "ci": 0.03257594550744027
+   },
+   "kept": {
+    "n": 4386,
+    "share": 0.10965,
+    "mean_with": 5.579115367077064,
+    "mean_without": 5.668473072387264,
+    "delta": -0.08935770531020015,
+    "ci": 0.026744333633144386
+   }
+  },
+  {
+   "name": "Archdruid's Charm",
+   "copies": 1,
+   "kind": "tutor",
+   "first7": {
+    "n": 2881,
+    "share": 0.072025,
+    "mean_with": 5.641791044776119,
+    "mean_without": 5.659985452194294,
+    "delta": -0.018194407418175018,
+    "ci": 0.03254045007159567
+   },
+   "kept": {
+    "n": 2485,
+    "share": 0.062125,
+    "mean_with": 5.554527162977867,
+    "mean_without": 5.665573770491803,
+    "delta": -0.11104660751393602,
+    "ci": 0.03337547262079013
+   }
+  },
+  {
+   "name": "Bala Ged Recovery // Bala Ged Sanctuary",
+   "copies": 1,
+   "kind": "regrowth",
+   "first7": {
+    "n": 2870,
+    "share": 0.07175,
+    "mean_with": 5.675609756097561,
+    "mean_without": 5.657366011311608,
+    "delta": 0.01824374478595292,
+    "ci": 0.031884728568948396
+   },
+   "kept": {
+    "n": 2761,
+    "share": 0.069025,
+    "mean_with": 5.685983339369794,
+    "mean_without": 5.6566502859904935,
+    "delta": 0.029333053379300367,
+    "ci": 0.032279334604247534
+   }
+  },
+  {
+   "name": "Beast Within",
+   "copies": 1,
+   "kind": "blank",
+   "first7": {
+    "n": 2824,
+    "share": 0.0706,
+    "mean_with": 5.763101983002833,
+    "mean_without": 5.650742414460942,
+    "delta": 0.11235956854189055,
+    "ci": 0.03238916230144236
+   },
+   "kept": {
+    "n": 2056,
+    "share": 0.0514,
+    "mean_with": 5.8292801556420235,
+    "mean_without": 5.649430740037951,
+    "delta": 0.17984941560407286,
+    "ci": 0.037069266348001395
+   }
+  },
+  {
+   "name": "Birds of Paradise",
+   "copies": 1,
+   "kind": "dork",
+   "first7": {
+    "n": 2816,
+    "share": 0.0704,
+    "mean_with": 5.668323863636363,
+    "mean_without": 5.657944277108434,
+    "delta": 0.010379586527929696,
+    "ci": 0.033567939088929126
+   },
+   "kept": {
+    "n": 4348,
+    "share": 0.1087,
+    "mean_with": 5.694802207911684,
+    "mean_without": 5.654269045214854,
+    "delta": 0.04053316269682927,
+    "ci": 0.027419463394254773
+   }
+  },
+  {
+   "name": "Boreal Druid",
+   "copies": 1,
+   "kind": "dork",
+   "first7": {
+    "n": 2804,
+    "share": 0.0701,
+    "mean_with": 5.654065620542083,
+    "mean_without": 5.659022475535004,
+    "delta": -0.004956854992920867,
+    "ci": 0.031834691500614486
+   },
+   "kept": {
+    "n": 4210,
+    "share": 0.10525,
+    "mean_with": 5.66437054631829,
+    "mean_without": 5.6580050293378035,
+    "delta": 0.006365516980486596,
+    "ci": 0.026896376438883252
+   }
+  },
+  {
+   "name": "Call Damage Control",
+   "copies": 1,
+   "kind": "regrowth",
+   "first7": {
+    "n": 2760,
+    "share": 0.069,
+    "mean_with": 5.623550724637681,
+    "mean_without": 5.6612781954887215,
+    "delta": -0.03772747085104022,
+    "ci": 0.03240736015498398
+   },
+   "kept": {
+    "n": 2234,
+    "share": 0.05585,
+    "mean_with": 5.570277529095792,
+    "mean_without": 5.663904040671503,
+    "delta": -0.09362651157571111,
+    "ci": 0.03558597908424719
+   }
+  },
+  {
+   "name": "Celestial Reunion",
+   "copies": 1,
+   "kind": "tutor",
+   "first7": {
+    "n": 2830,
+    "share": 0.07075,
+    "mean_with": 5.501413427561838,
+    "mean_without": 5.670648372343288,
+    "delta": -0.16923494478144985,
+    "ci": 0.031840356275124666
+   },
+   "kept": {
+    "n": 2440,
+    "share": 0.061,
+    "mean_with": 5.348360655737705,
+    "mean_without": 5.678833865814696,
+    "delta": -0.3304732100769918,
+    "ci": 0.03215087050781815
+   }
+  },
+  {
+   "name": "Chord of Calling",
+   "copies": 1,
+   "kind": "tutor",
+   "first7": {
+    "n": 2912,
+    "share": 0.0728,
+    "mean_with": 5.639079670329671,
+    "mean_without": 5.660213546160483,
+    "delta": -0.021133875830812165,
+    "ci": 0.0312787768630884
+   },
+   "kept": {
+    "n": 2512,
+    "share": 0.0628,
+    "mean_with": 5.57484076433121,
+    "mean_without": 5.66429257362356,
+    "delta": -0.08945180929234997,
+    "ci": 0.03239406455237328
+   }
+  },
+  {
+   "name": "Crop Rotation",
+   "copies": 1,
+   "kind": "blank",
+   "first7": {
+    "n": 2764,
+    "share": 0.0691,
+    "mean_with": 5.768089725036179,
+    "mean_without": 5.650553228058868,
+    "delta": 0.11753649697731117,
+    "ci": 0.03331075630001447
+   },
+   "kept": {
+    "n": 2016,
+    "share": 0.0504,
+    "mean_with": 5.857142857142857,
+    "mean_without": 5.648141322662173,
+    "delta": 0.20900153448068348,
+    "ci": 0.04020499559120955
+   }
+  },
+  {
+   "name": "Delighted Halfling",
+   "copies": 1,
+   "kind": "dork",
+   "first7": {
+    "n": 2880,
+    "share": 0.072,
+    "mean_with": 5.685069444444444,
+    "mean_without": 5.656627155172414,
+    "delta": 0.028442289272030408,
+    "ci": 0.03177065681542662
+   },
+   "kept": {
+    "n": 4272,
+    "share": 0.1068,
+    "mean_with": 5.684222846441948,
+    "mean_without": 5.655620241827139,
+    "delta": 0.028602604614809124,
+    "ci": 0.026638601070433265
+   }
+  },
+  {
+   "name": "Dosan the Falling Leaf",
+   "copies": 1,
+   "kind": "dosan",
+   "first7": {
+    "n": 2815,
+    "share": 0.070375,
+    "mean_with": 5.770159857904085,
+    "mean_without": 5.650235309936803,
+    "delta": 0.11992454796728236,
+    "ci": 0.03321712220441295
+   },
+   "kept": {
+    "n": 2035,
+    "share": 0.050875,
+    "mean_with": 5.8260442260442264,
+    "mean_without": 5.6497036744369815,
+    "delta": 0.17634055160724493,
+    "ci": 0.03856786865424903
+   }
+  },
+  {
+   "name": "Early Harvest",
+   "copies": 1,
+   "kind": "untapper",
+   "first7": {
+    "n": 2843,
+    "share": 0.071075,
+    "mean_with": 5.5385156524797745,
+    "mean_without": 5.66786877304411,
+    "delta": -0.12935312056433546,
+    "ci": 0.03232037190013794
+   },
+   "kept": {
+    "n": 2359,
+    "share": 0.058975,
+    "mean_with": 5.387876218736753,
+    "mean_without": 5.675646236816237,
+    "delta": -0.28777001807948466,
+    "ci": 0.0328880008985412
+   }
+  },
+  {
+   "name": "Elephant Grass",
+   "copies": 1,
+   "kind": "blank",
+   "first7": {
+    "n": 2689,
+    "share": 0.067225,
+    "mean_with": 5.7407958348828565,
+    "mean_without": 5.6527565597276945,
+    "delta": 0.08803927515516197,
+    "ci": 0.03260913564599187
+   },
+   "kept": {
+    "n": 2044,
+    "share": 0.0511,
+    "mean_with": 5.831213307240705,
+    "mean_without": 5.649383496680366,
+    "delta": 0.18182981056033842,
+    "ci": 0.03841057285435613
+   }
+  },
+  {
+   "name": "Elvish Mystic",
+   "copies": 1,
+   "kind": "dork",
+   "first7": {
+    "n": 2827,
+    "share": 0.070675,
+    "mean_with": 5.666430845419172,
+    "mean_without": 5.658085169343341,
+    "delta": 0.008345676075831143,
+    "ci": 0.032623091293958975
+   },
+   "kept": {
+    "n": 4334,
+    "share": 0.10835,
+    "mean_with": 5.6788186432856484,
+    "mean_without": 5.656227219200359,
+    "delta": 0.022591424085289802,
+    "ci": 0.02669853172222996
+   }
+  },
+  {
+   "name": "Emerald Medallion",
+   "copies": 1,
+   "kind": "medallion",
+   "first7": {
+    "n": 2847,
+    "share": 0.071175,
+    "mean_with": 5.619248331577099,
+    "mean_without": 5.661696229106667,
+    "delta": -0.042447897529568124,
+    "ci": 0.032431061900467795
+   },
+   "kept": {
+    "n": 2401,
+    "share": 0.060025,
+    "mean_with": 5.5522698875468555,
+    "mean_without": 5.665469826325168,
+    "delta": -0.11319993877831269,
+    "ci": 0.03524359100041861
+   }
+  },
+  {
+   "name": "Evolution Charm",
+   "copies": 1,
+   "kind": "regrowth",
+   "first7": {
+    "n": 2864,
+    "share": 0.0716,
+    "mean_with": 5.710195530726257,
+    "mean_without": 5.654701637225334,
+    "delta": 0.055493893500923264,
+    "ci": 0.031597713197023196
+   },
+   "kept": {
+    "n": 2332,
+    "share": 0.0583,
+    "mean_with": 5.73156089193825,
+    "mean_without": 5.654162684506743,
+    "delta": 0.07739820743150716,
+    "ci": 0.03579674439378698
+   }
+  },
+  {
+   "name": "Forest",
+   "copies": 37,
+   "kind": "land",
+   "first7": {
+    "n": 38638,
+    "share": 0.96595,
+    "mean_with": 5.648558413996584,
+    "mean_without": 5.945668135095448,
+    "delta": -0.297109721098864,
+    "ci": 0.05992355321665028
+   },
+   "kept": {
+    "n": 39554,
+    "share": 0.98885,
+    "mean_with": 5.644814683723517,
+    "mean_without": 6.887892376681615,
+    "delta": -1.2430776929580976,
+    "ci": 0.14682508387249316
+   }
+  },
+  {
+   "name": "Fyndhorn Elves",
+   "copies": 1,
+   "kind": "dork",
+   "first7": {
+    "n": 2803,
+    "share": 0.070075,
+    "mean_with": 5.666072065643953,
+    "mean_without": 5.658117590128236,
+    "delta": 0.007954475515717263,
+    "ci": 0.03303701371812999
+   },
+   "kept": {
+    "n": 4240,
+    "share": 0.106,
+    "mean_with": 5.7018867924528305,
+    "mean_without": 5.653551454138703,
+    "delta": 0.04833533831412762,
+    "ci": 0.027864389921647605
+   }
+  },
+  {
+   "name": "Glacial Chasm",
+   "copies": 1,
+   "kind": "blank",
+   "first7": {
+    "n": 2826,
+    "share": 0.07065,
+    "mean_with": 5.743807501769285,
+    "mean_without": 5.652203152741163,
+    "delta": 0.0916043490281222,
+    "ci": 0.032545309403584986
+   },
+   "kept": {
+    "n": 1993,
+    "share": 0.049825,
+    "mean_with": 5.83291520321124,
+    "mean_without": 5.649538242955245,
+    "delta": 0.1833769602559947,
+    "ci": 0.03932742691942308
+   }
+  },
+  {
+   "name": "Grapple with the Past",
+   "copies": 1,
+   "kind": "regrowth",
+   "first7": {
+    "n": 2865,
+    "share": 0.071625,
+    "mean_with": 5.67260034904014,
+    "mean_without": 5.657600646290561,
+    "delta": 0.014999702749578958,
+    "ci": 0.030610960404135416
+   },
+   "kept": {
+    "n": 2260,
+    "share": 0.0565,
+    "mean_with": 5.660619469026549,
+    "mean_without": 5.658558558558559,
+    "delta": 0.0020609104679900625,
+    "ci": 0.0346136752339334
+   }
+  },
+  {
+   "name": "Joraga Treespeaker",
+   "copies": 1,
+   "kind": "joraga",
+   "first7": {
+    "n": 2855,
+    "share": 0.071375,
+    "mean_with": 5.523292469352014,
+    "mean_without": 5.669080629963656,
+    "delta": -0.1457881606116418,
+    "ci": 0.029943955833404517
+   },
+   "kept": {
+    "n": 4367,
+    "share": 0.109175,
+    "mean_with": 5.512479963361575,
+    "mean_without": 5.676591923217242,
+    "delta": -0.16411195985566707,
+    "ci": 0.025124361190894104
+   }
+  },
+  {
+   "name": "Keeper of Progenitus",
+   "copies": 1,
+   "kind": "keeper",
+   "first7": {
+    "n": 2849,
+    "share": 0.071225,
+    "mean_with": 5.472095472095472,
+    "mean_without": 5.672983230599446,
+    "delta": -0.20088775850397322,
+    "ci": 0.03334173438955209
+   },
+   "kept": {
+    "n": 2348,
+    "share": 0.0587,
+    "mean_with": 5.185689948892675,
+    "mean_without": 5.688170615106767,
+    "delta": -0.5024806662140922,
+    "ci": 0.03418302820403611
+   }
+  },
+  {
+   "name": "Lavaspur Boots",
+   "copies": 1,
+   "kind": "haste_equip",
+   "first7": {
+    "n": 2813,
+    "share": 0.070325,
+    "mean_with": 5.684322787060078,
+    "mean_without": 5.656734880468981,
+    "delta": 0.02758790659109689,
+    "ci": 0.0323824806910285
+   },
+   "kept": {
+    "n": 2298,
+    "share": 0.05745,
+    "mean_with": 5.671453437771976,
+    "mean_without": 5.65789613283115,
+    "delta": 0.013557304940825965,
+    "ci": 0.0340167081540026
+   }
+  },
+  {
+   "name": "Lightning Greaves",
+   "copies": 1,
+   "kind": "haste_equip",
+   "first7": {
+    "n": 2870,
+    "share": 0.07175,
+    "mean_with": 5.619512195121951,
+    "mean_without": 5.6617021276595745,
+    "delta": -0.0421899325376236,
+    "ci": 0.031264097864138564
+   },
+   "kept": {
+    "n": 2394,
+    "share": 0.05985,
+    "mean_with": 5.605680868838763,
+    "mean_without": 5.662048609264479,
+    "delta": -0.05636774042571613,
+    "ci": 0.03337875261085068
+   }
+  },
+  {
+   "name": "Lizard, Connors's Curse",
+   "copies": 1,
+   "kind": "blank",
+   "first7": {
+    "n": 2808,
+    "share": 0.0702,
+    "mean_with": 5.760683760683761,
+    "mean_without": 5.650973327597333,
+    "delta": 0.1097104330864278,
+    "ci": 0.03250549956457054
+   },
+   "kept": {
+    "n": 2096,
+    "share": 0.0524,
+    "mean_with": 5.818225190839694,
+    "mean_without": 5.649852258336851,
+    "delta": 0.16837293250284358,
+    "ci": 0.03765715421977809
+   }
+  },
+  {
+   "name": "Llanowar Druid",
+   "copies": 1,
+   "kind": "druid",
+   "first7": {
+    "n": 2729,
+    "share": 0.068225,
+    "mean_with": 5.572370831806523,
+    "mean_without": 5.6649942314399935,
+    "delta": -0.09262339963347088,
+    "ci": 0.03230650009438262
+   },
+   "kept": {
+    "n": 2372,
+    "share": 0.0593,
+    "mean_with": 5.450252951096122,
+    "mean_without": 5.671813543106198,
+    "delta": -0.22156059201007583,
+    "ci": 0.034672261049365806
+   }
+  },
+  {
+   "name": "Llanowar Elves",
+   "copies": 1,
+   "kind": "dork",
+   "first7": {
+    "n": 2886,
+    "share": 0.07215,
+    "mean_with": 5.6503811503811505,
+    "mean_without": 5.659319933178854,
+    "delta": -0.00893878279770366,
+    "ci": 0.03148395815252779
+   },
+   "kept": {
+    "n": 4390,
+    "share": 0.10975,
+    "mean_with": 5.664920273348519,
+    "mean_without": 5.657905082841898,
+    "delta": 0.007015190506621138,
+    "ci": 0.025991029308355073
+   }
+  },
+  {
+   "name": "Malevolent Rumble",
+   "copies": 1,
+   "kind": "mill",
+   "first7": {
+    "n": 2867,
+    "share": 0.071675,
+    "mean_with": 5.660272061388211,
+    "mean_without": 5.658551692564565,
+    "delta": 0.0017203688236460124,
+    "ci": 0.030985445636137893
+   },
+   "kept": {
+    "n": 2383,
+    "share": 0.059575,
+    "mean_with": 5.683592110784725,
+    "mean_without": 5.657096525507084,
+    "delta": 0.026495585277641176,
+    "ci": 0.03411708803433205
+   }
+  },
+  {
+   "name": "Midnight Tilling",
+   "copies": 1,
+   "kind": "mill",
+   "first7": {
+    "n": 2782,
+    "share": 0.06955,
+    "mean_with": 5.709202012940331,
+    "mean_without": 5.654898167553334,
+    "delta": 0.05430384538699684,
+    "ci": 0.03224568275558301
+   },
+   "kept": {
+    "n": 2474,
+    "share": 0.06185,
+    "mean_with": 5.784155214227971,
+    "mean_without": 5.650402387677877,
+    "delta": 0.13375282655009357,
+    "ci": 0.03492786072586912
+   }
+  },
+  {
+   "name": "Ominous Cemetery",
+   "copies": 1,
+   "kind": "land",
+   "first7": {
+    "n": 2803,
+    "share": 0.070075,
+    "mean_with": 5.719586157688191,
+    "mean_without": 5.654085006855391,
+    "delta": 0.06550115083279984,
+    "ci": 0.03341822004394039
+   },
+   "kept": {
+    "n": 2735,
+    "share": 0.068375,
+    "mean_with": 5.749177330895796,
+    "mean_without": 5.652032738494566,
+    "delta": 0.09714459240122952,
+    "ci": 0.03381865049515344
+   }
+  },
+  {
+   "name": "Overgrowth",
+   "copies": 1,
+   "kind": "land_aura",
+   "first7": {
+    "n": 2831,
+    "share": 0.070775,
+    "mean_with": 5.665489226421759,
+    "mean_without": 5.658155990206893,
+    "delta": 0.0073332362148654795,
+    "ci": 0.03347365929483457
+   },
+   "kept": {
+    "n": 2005,
+    "share": 0.050125,
+    "mean_with": 5.5591022443890274,
+    "mean_without": 5.6639294644032105,
+    "delta": -0.1048272200141831,
+    "ci": 0.03933435703880752
+   }
+  },
+  {
+   "name": "Peerless Recycling",
+   "copies": 1,
+   "kind": "regrowth",
+   "first7": {
+    "n": 2840,
+    "share": 0.071,
+    "mean_with": 5.579929577464789,
+    "mean_without": 5.664693218514532,
+    "delta": -0.08476364104974277,
+    "ci": 0.03190578020373052
+   },
+   "kept": {
+    "n": 2315,
+    "share": 0.057875,
+    "mean_with": 5.498920086393088,
+    "mean_without": 5.668488788642696,
+    "delta": -0.16956870224960774,
+    "ci": 0.0354506055004974
+   }
+  },
+  {
+   "name": "Reap",
+   "copies": 1,
+   "kind": "blank",
+   "first7": {
+    "n": 2899,
+    "share": 0.072475,
+    "mean_with": 5.755432907899276,
+    "mean_without": 5.651114525214954,
+    "delta": 0.1043183826843217,
+    "ci": 0.03286275162415767
+   },
+   "kept": {
+    "n": 2084,
+    "share": 0.0521,
+    "mean_with": 5.84404990403071,
+    "mean_without": 5.648486127228611,
+    "delta": 0.19556377680209902,
+    "ci": 0.03828568831652572
+   }
+  },
+  {
+   "name": "Regrowth",
+   "copies": 1,
+   "kind": "regrowth",
+   "first7": {
+    "n": 2852,
+    "share": 0.0713,
+    "mean_with": 5.623071528751753,
+    "mean_without": 5.661408420372564,
+    "delta": -0.03833689162081111,
+    "ci": 0.030684371504691905
+   },
+   "kept": {
+    "n": 2360,
+    "share": 0.059,
+    "mean_with": 5.554661016949153,
+    "mean_without": 5.66519659936238,
+    "delta": -0.11053558241322747,
+    "ci": 0.03347046148343468
+   }
+  },
+  {
+   "name": "Revive",
+   "copies": 1,
+   "kind": "regrowth",
+   "first7": {
+    "n": 2774,
+    "share": 0.06935,
+    "mean_with": 5.639870223503966,
+    "mean_without": 5.660076290764519,
+    "delta": -0.020206067260553517,
+    "ci": 0.031988296246713684
+   },
+   "kept": {
+    "n": 2324,
+    "share": 0.0581,
+    "mean_with": 5.574010327022375,
+    "mean_without": 5.663897441341969,
+    "delta": -0.08988711431959384,
+    "ci": 0.034485809718045796
+   }
+  },
+  {
+   "name": "Rift Sower",
+   "copies": 1,
+   "kind": "dork",
+   "first7": {
+    "n": 2859,
+    "share": 0.071475,
+    "mean_with": 5.726827562084645,
+    "mean_without": 5.653428825287418,
+    "delta": 0.07339873679722686,
+    "ci": 0.032379695740330595
+   },
+   "kept": {
+    "n": 4362,
+    "share": 0.10905,
+    "mean_with": 5.742549289316827,
+    "mean_without": 5.648409001627476,
+    "delta": 0.0941402876893509,
+    "ci": 0.026466830025540927
+   }
+  },
+  {
+   "name": "Rofellos's Gift",
+   "copies": 1,
+   "kind": "regrowth",
+   "first7": {
+    "n": 2818,
+    "share": 0.07045,
+    "mean_with": 5.668204400283889,
+    "mean_without": 5.657952772847077,
+    "delta": 0.010251627436812072,
+    "ci": 0.032500759239860844
+   },
+   "kept": {
+    "n": 2267,
+    "share": 0.056675,
+    "mean_with": 5.676224084693428,
+    "mean_without": 5.657620650359102,
+    "delta": 0.01860343433432554,
+    "ci": 0.036949791321195365
+   }
+  },
+  {
+   "name": "Rude Awakening",
+   "copies": 1,
+   "kind": "untapper",
+   "first7": {
+    "n": 2771,
+    "share": 0.069275,
+    "mean_with": 5.653554673403104,
+    "mean_without": 5.65905611217062,
+    "delta": -0.005501438767516298,
+    "ci": 0.03166223665649017
+   },
+   "kept": {
+    "n": 2334,
+    "share": 0.05835,
+    "mean_with": 5.599400171379606,
+    "mean_without": 5.662348006159401,
+    "delta": -0.06294783477979493,
+    "ci": 0.034000015205549676
+   }
+  },
+  {
+   "name": "Say Its Name",
+   "copies": 1,
+   "kind": "regrowth",
+   "first7": {
+    "n": 2830,
+    "share": 0.07075,
+    "mean_with": 5.6886925795053,
+    "mean_without": 5.656389561474307,
+    "delta": 0.032303018030993336,
+    "ci": 0.031927637076003886
+   },
+   "kept": {
+    "n": 2354,
+    "share": 0.05885,
+    "mean_with": 5.668224299065421,
+    "mean_without": 5.6580778834404715,
+    "delta": 0.010146415624949334,
+    "ci": 0.03407140653393909
+   }
+  },
+  {
+   "name": "Scavenging Ooze",
+   "copies": 1,
+   "kind": "body",
+   "first7": {
+    "n": 2843,
+    "share": 0.071075,
+    "mean_with": 5.749560323601829,
+    "mean_without": 5.651721075436661,
+    "delta": 0.09783924816516798,
+    "ci": 0.03318102312956826
+   },
+   "kept": {
+    "n": 2197,
+    "share": 0.054925,
+    "mean_with": 5.855257168866636,
+    "mean_without": 5.647250218236648,
+    "delta": 0.2080069506299882,
+    "ci": 0.03824342927860927
+   }
+  },
+  {
+   "name": "Search for Tomorrow",
+   "copies": 1,
+   "kind": "fetch",
+   "first7": {
+    "n": 2835,
+    "share": 0.070875,
+    "mean_with": 5.612345679012345,
+    "mean_without": 5.662209067671196,
+    "delta": -0.049863388658850205,
+    "ci": 0.03171273627409529
+   },
+   "kept": {
+    "n": 4204,
+    "share": 0.1051,
+    "mean_with": 5.621788772597526,
+    "mean_without": 5.663007039892725,
+    "delta": -0.04121826729519906,
+    "ci": 0.0269454245266052
+   }
+  },
+  {
+   "name": "Shang-Chi, Master of Kung Fu",
+   "copies": 1,
+   "kind": "shang_chi",
+   "first7": {
+    "n": 2727,
+    "share": 0.068175,
+    "mean_with": 5.556655665566557,
+    "mean_without": 5.6661390282510125,
+    "delta": -0.1094833626844558,
+    "ci": 0.031629182904879594
+   },
+   "kept": {
+    "n": 2335,
+    "share": 0.058375,
+    "mean_with": 5.4205567451820125,
+    "mean_without": 5.673436877737953,
+    "delta": -0.25288013255594066,
+    "ci": 0.031387786462576055
+   }
+  },
+  {
+   "name": "Shared Summons",
+   "copies": 1,
+   "kind": "tutor",
+   "first7": {
+    "n": 2737,
+    "share": 0.068425,
+    "mean_with": 5.599926927292656,
+    "mean_without": 5.662990097415667,
+    "delta": -0.06306317012301133,
+    "ci": 0.032020758434910514
+   },
+   "kept": {
+    "n": 2437,
+    "share": 0.060925,
+    "mean_with": 5.504718916700861,
+    "mean_without": 5.668663312301999,
+    "delta": -0.1639443956011375,
+    "ci": 0.03202796919540356
+   }
+  },
+  {
+   "name": "Shriekhorn",
+   "copies": 1,
+   "kind": "shriekhorn",
+   "first7": {
+    "n": 2880,
+    "share": 0.072,
+    "mean_with": 5.680902777777778,
+    "mean_without": 5.656950431034483,
+    "delta": 0.02395234674329494,
+    "ci": 0.030319847419872484
+   },
+   "kept": {
+    "n": 2492,
+    "share": 0.0623,
+    "mean_with": 5.768860353130016,
+    "mean_without": 5.65135437773275,
+    "delta": 0.1175059753972656,
+    "ci": 0.033920614643944254
+   }
+  },
+  {
+   "name": "Skateboard",
+   "copies": 1,
+   "kind": "haste_equip",
+   "first7": {
+    "n": 2955,
+    "share": 0.073875,
+    "mean_with": 5.684263959390863,
+    "mean_without": 5.656633823727899,
+    "delta": 0.027630135662964683,
+    "ci": 0.03092237013901319
+   },
+   "kept": {
+    "n": 2435,
+    "share": 0.060875,
+    "mean_with": 5.698151950718686,
+    "mean_without": 5.65611606548649,
+    "delta": 0.04203588523219626,
+    "ci": 0.03461027694787828
+   }
+  },
+  {
+   "name": "Something Worth Saving",
+   "copies": 1,
+   "kind": "mill",
+   "first7": {
+    "n": 2789,
+    "share": 0.069725,
+    "mean_with": 5.718537110075296,
+    "mean_without": 5.654188277659832,
+    "delta": 0.06434883241546441,
+    "ci": 0.031773540091995706
+   },
+   "kept": {
+    "n": 2454,
+    "share": 0.06135,
+    "mean_with": 5.768133659331704,
+    "mean_without": 5.651520801150588,
+    "delta": 0.11661285818111544,
+    "ci": 0.03372299922952567
+   }
+  },
+  {
+   "name": "Spore Frog",
+   "copies": 1,
+   "kind": "body",
+   "first7": {
+    "n": 2814,
+    "share": 0.07035,
+    "mean_with": 5.770433546552949,
+    "mean_without": 5.650217823912225,
+    "delta": 0.12021572264072411,
+    "ci": 0.032385354425510174
+   },
+   "kept": {
+    "n": 2218,
+    "share": 0.05545,
+    "mean_with": 5.872858431018936,
+    "mean_without": 5.646101318087978,
+    "delta": 0.22675711293095802,
+    "ci": 0.03702824975384811
+   }
+  },
+  {
+   "name": "Strip Mine",
+   "copies": 1,
+   "kind": "land",
+   "first7": {
+    "n": 2815,
+    "share": 0.070375,
+    "mean_with": 5.72753108348135,
+    "mean_without": 5.6534624176415225,
+    "delta": 0.0740686658398273,
+    "ci": 0.03363443257906506
+   },
+   "kept": {
+    "n": 2736,
+    "share": 0.0684,
+    "mean_with": 5.775584795321637,
+    "mean_without": 5.650091240875913,
+    "delta": 0.12549355444572452,
+    "ci": 0.034702885578017865
+   }
+  },
+  {
+   "name": "Summoner's Pact",
+   "copies": 1,
+   "kind": "tutor",
+   "first7": {
+    "n": 2874,
+    "share": 0.07185,
+    "mean_with": 5.693110647181628,
+    "mean_without": 5.656009265743684,
+    "delta": 0.03710138143794417,
+    "ci": 0.03152495045017457
+   },
+   "kept": {
+    "n": 2371,
+    "share": 0.059275,
+    "mean_with": 5.675242513707296,
+    "mean_without": 5.657631082409844,
+    "delta": 0.017611431297452462,
+    "ci": 0.032151626880807326
+   }
+  },
+  {
+   "name": "Thousand-Year Elixir",
+   "copies": 1,
+   "kind": "elixir",
+   "first7": {
+    "n": 2880,
+    "share": 0.072,
+    "mean_with": 5.698611111111111,
+    "mean_without": 5.6555765086206895,
+    "delta": 0.04303460249042157,
+    "ci": 0.03257949338024989
+   },
+   "kept": {
+    "n": 2379,
+    "share": 0.059475,
+    "mean_with": 5.702395964691046,
+    "mean_without": 5.655910262885091,
+    "delta": 0.04648570180595524,
+    "ci": 0.034484502108253726
+   }
+  },
+  {
+   "name": "Traverse the Ulvenwald",
+   "copies": 1,
+   "kind": "tutor",
+   "first7": {
+    "n": 2854,
+    "share": 0.07135,
+    "mean_with": 5.625437981779958,
+    "mean_without": 5.661228665266785,
+    "delta": -0.03579068348682757,
+    "ci": 0.03287035969464954
+   },
+   "kept": {
+    "n": 2819,
+    "share": 0.070475,
+    "mean_with": 5.5824760553387724,
+    "mean_without": 5.6644522740109196,
+    "delta": -0.0819762186721471,
+    "ci": 0.03351502206716319
+   }
+  },
+  {
+   "name": "True Ancestry",
+   "copies": 1,
+   "kind": "regrowth",
+   "first7": {
+    "n": 2831,
+    "share": 0.070775,
+    "mean_with": 5.699752737548569,
+    "mean_without": 5.655546288573811,
+    "delta": 0.044206448974757784,
+    "ci": 0.03367628951106976
+   },
+   "kept": {
+    "n": 2277,
+    "share": 0.056925,
+    "mean_with": 5.705753184014053,
+    "mean_without": 5.655833311242478,
+    "delta": 0.04991987277157506,
+    "ci": 0.03647887919743315
+   }
+  },
+  {
+   "name": "Uncage the Menagerie",
+   "copies": 1,
+   "kind": "tutor",
+   "first7": {
+    "n": 2914,
+    "share": 0.07285,
+    "mean_with": 5.572409059711736,
+    "mean_without": 5.665453270776034,
+    "delta": -0.0930442110642975,
+    "ci": 0.03199435595175466
+   },
+   "kept": {
+    "n": 2477,
+    "share": 0.061925,
+    "mean_with": 5.457004440855874,
+    "mean_without": 5.671987847453562,
+    "delta": -0.2149834065976881,
+    "ci": 0.033218377566248014
+   }
+  },
+  {
+   "name": "Utopia Sprawl",
+   "copies": 1,
+   "kind": "land_aura",
+   "first7": {
+    "n": 2870,
+    "share": 0.07175,
+    "mean_with": 5.557142857142857,
+    "mean_without": 5.666523027201723,
+    "delta": -0.10938017005886636,
+    "ci": 0.03268165398139877
+   },
+   "kept": {
+    "n": 4343,
+    "share": 0.108575,
+    "mean_with": 5.561363113055491,
+    "mean_without": 5.670527526151948,
+    "delta": -0.10916441309645641,
+    "ci": 0.0267543248540521
+   }
+  },
+  {
+   "name": "Veil of Summer",
+   "copies": 1,
+   "kind": "veil",
+   "first7": {
+    "n": 2836,
+    "share": 0.0709,
+    "mean_with": 5.742242595204513,
+    "mean_without": 5.652297922720913,
+    "delta": 0.08994467248360039,
+    "ci": 0.03245413208519863
+   },
+   "kept": {
+    "n": 2101,
+    "share": 0.052525,
+    "mean_with": 5.813898143741076,
+    "mean_without": 5.650069922689253,
+    "delta": 0.1638282210518227,
+    "ci": 0.03801437622152272
+   }
+  },
+  {
+   "name": "Voracious Varmint",
+   "copies": 1,
+   "kind": "body",
+   "first7": {
+    "n": 2785,
+    "share": 0.069625,
+    "mean_with": 5.75834829443447,
+    "mean_without": 5.651215907564154,
+    "delta": 0.10713238687031623,
+    "ci": 0.032612562915764254
+   },
+   "kept": {
+    "n": 2141,
+    "share": 0.053525,
+    "mean_with": 5.870621205044372,
+    "mean_without": 5.646689030349455,
+    "delta": 0.22393217469491677,
+    "ci": 0.03770617096392307
+   }
+  },
+  {
+   "name": "Wear Down",
+   "copies": 1,
+   "kind": "blank",
+   "first7": {
+    "n": 2731,
+    "share": 0.068275,
+    "mean_with": 5.758696448187477,
+    "mean_without": 5.651345622367114,
+    "delta": 0.1073508258203626,
+    "ci": 0.03252171794361648
+   },
+   "kept": {
+    "n": 1979,
+    "share": 0.049475,
+    "mean_with": 5.851945426983325,
+    "mean_without": 5.648615238946898,
+    "delta": 0.20333018803642666,
+    "ci": 0.038593717202467355
+   }
+  },
+  {
+   "name": "Wild Growth",
+   "copies": 1,
+   "kind": "land_aura",
+   "first7": {
+    "n": 2788,
+    "share": 0.0697,
+    "mean_with": 5.582855093256815,
+    "mean_without": 5.664355584220144,
+    "delta": -0.08150049096332879,
+    "ci": 0.03280232663152238
+   },
+   "kept": {
+    "n": 4306,
+    "share": 0.10765,
+    "mean_with": 5.586391082210868,
+    "mean_without": 5.6673950804056705,
+    "delta": -0.0810039981948023,
+    "ci": 0.02691655330044877
+   }
+  },
+  {
+   "name": "Winding Way",
+   "copies": 1,
+   "kind": "mill",
+   "first7": {
+    "n": 2757,
+    "share": 0.068925,
+    "mean_with": 5.7018498367791075,
+    "mean_without": 5.655478881937546,
+    "delta": 0.04637095484156184,
+    "ci": 0.03191686592598804
+   },
+   "kept": {
+    "n": 2400,
+    "share": 0.06,
+    "mean_with": 5.756666666666667,
+    "mean_without": 5.652420212765957,
+    "delta": 0.10424645390070975,
+    "ci": 0.03463195555643374
+   }
+  },
+  {
+   "name": "Worldly Tutor",
+   "copies": 1,
+   "kind": "top_tutor",
+   "first7": {
+    "n": 2904,
+    "share": 0.0726,
+    "mean_with": 5.579545454545454,
+    "mean_without": 5.664869527711883,
+    "delta": -0.08532407316642843,
+    "ci": 0.03140016731059604
+   },
+   "kept": {
+    "n": 2438,
+    "share": 0.06095,
+    "mean_with": 5.497949138638228,
+    "mean_without": 5.6691070763005165,
+    "delta": -0.17115793766228826,
+    "ci": 0.033473538572628636
+   }
+  }
+ ]
+}
