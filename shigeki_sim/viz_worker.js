@@ -2,10 +2,13 @@
 // (engine/src/lib.rs, `mod wasm`). Messages: {id, req} -> {id, ok, out | err}; req/out are the native binary's
 // JSON request and answer.
 const enc = new TextEncoder(), dec = new TextDecoder();
-const module = fetch("engine.wasm").then((r) => {
+const url = "engine.wasm" + self.location.search;  // ?v=<build>, as the page
+// compile while downloading; servers without the wasm content type get the plain way
+const module = WebAssembly.compileStreaming(fetch(url)).catch(() => fetch(url).then((r) => {
   if (!r.ok) throw new Error(`engine.wasm: ${r.status} ${r.statusText}`);
   return r.arrayBuffer();
-}).then((b) => WebAssembly.compile(b));
+}).then((b) => WebAssembly.compile(b)));
+module.catch(() => {});  // reported by the first call that needs it
 let ex = null;
 
 async function engine() {

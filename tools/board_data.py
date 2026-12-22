@@ -8,7 +8,7 @@ Inputs, per deck (gex = decklist_gex.txt, goldwyn = decklist.txt), all made by t
   data/board/value_rule_<deck>.txt   tools/card_value.py, rule pilot, 40,000 paired games per card
   data/board/value_plan_<deck>.txt   tools/card_value.py, planner pilot, 6,000 paired games per card
 
-viz.py serves the file at /api/stats; tools/build_site.py puts it in site.json for the static site.
+viz.py serves the file at /api/stats; tools/build_site.py copies it to the static site.
 """
 from __future__ import annotations
 

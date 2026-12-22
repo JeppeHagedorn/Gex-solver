@@ -3,300 +3,397 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shigeki Game Viewer</title>
+<title>Shigeki solver</title>
+<meta name="description" content="Watch a Shigeki, Jukai Visionary deck go infinite, solve puzzles from its games, and compare decklists.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='2' y='1' width='8' height='12' rx='1.5' fill='%232f6b3a'/><rect x='6' y='3' width='8' height='12' rx='1.5' fill='%23c9a227'/></svg>">
+<link rel="preconnect" href="https://cards.scryfall.io">
+<script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (_) {}</script>
 <style>
 :root {
-  --bg: #f6f5f1; --panel: #ffffff; --panel-2: #f0eee8; --ink: #1d1d1b; --ink-2: #5d5b55; --ink-3: #8f8c84;
-  --line: #e2dfd7; --accent: #2f6b3a; --accent-ink: #ffffff; --hl: #fff3c4; --hl-line: #e0b93a;
-  --ok: #1f7a3d; --ok-bg: #e3f3e7; --warn: #8a5a00; --warn-bg: #fbf0d9;
+  color-scheme: light;
+  --bg: #f4f4ef; --panel: #ffffff; --panel-2: #ecece5; --ink: #1b1e1a; --ink-2: #565c53; --ink-3: #6f756b;
+  --line: #dcded4; --accent: #2f6b3a; --accent-ink: #ffffff; --hl: #fff0bd; --hl-line: #d39b1c;
+  --felt: #dbe6d7; --felt-ink: #45553f;
+  --ok: #1f7a3d; --ok-bg: #dff1e3; --warn: #7d5200; --warn-bg: #fbefd6;
   --k-land: #8b7a55; --k-ramp: #3f8f4a; --k-combo: #d0661e; --k-keeper: #c23b3b; --k-regrowth: #2f6fb5;
   --k-mill: #7d4fb3; --k-tutor: #1f8a8a; --k-equip: #b8860b; --k-blank: #a09d95; --k-shigeki: #c9a227;
-  --shadow: 0 1px 2px rgba(0,0,0,.06), 0 2px 8px rgba(0,0,0,.04);
-  --pop-line: #d97706; --pop-glow: 0 0 0 4px rgba(217,119,6,.28), 0 6px 18px rgba(217,119,6,.45); --pop-lift: -3px;
+  --new: #d97706; --r: 10px;
 }
+/* dark: the same block twice, for the system setting and for the Options choice */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #161614; --panel: #1f1f1c; --panel-2: #272724; --ink: #ecebe6; --ink-2: #b4b1a8; --ink-3: #85827a;
-    --line: #34332f; --accent: #6fbf7b; --accent-ink: #10130f; --hl: #3d3519; --hl-line: #c9a227;
-    --ok: #7fd394; --ok-bg: #1c3123; --warn: #e3b35a; --warn-bg: #352a14;
-    --k-land: #b29f78; --k-ramp: #6fbf7b; --k-combo: #f08a43; --k-keeper: #e86a6a; --k-regrowth: #6aa6e8;
+    color-scheme: dark;
+    --bg: #131613; --panel: #1c201c; --panel-2: #282d28; --ink: #ebeee8; --ink-2: #b0b8ac; --ink-3: #8f988b;
+    --line: #333a33; --accent: #78c485; --accent-ink: #0e150f; --hl: #40371a; --hl-line: #d9ae3a;
+    --felt: #1b2c21; --felt-ink: #a9bfa9;
+    --ok: #86d99a; --ok-bg: #1a3322; --warn: #e8bd6b; --warn-bg: #342a15;
+    --k-land: #b29f78; --k-ramp: #6fbf7b; --k-combo: #f08a43; --k-keeper: #ee7b7b; --k-regrowth: #6aa6e8;
     --k-mill: #b08ae0; --k-tutor: #4cc2c2; --k-equip: #e0b340; --k-blank: #77746d; --k-shigeki: #e6c24a;
-    --shadow: none;
-    --pop-line: var(--hl-line); --pop-glow: none; --pop-lift: 0;
+    --new: #f2b138;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #161614; --panel: #1f1f1c; --panel-2: #272724; --ink: #ecebe6; --ink-2: #b4b1a8; --ink-3: #85827a;
-  --line: #34332f; --accent: #6fbf7b; --accent-ink: #10130f; --hl: #3d3519; --hl-line: #c9a227;
-  --pop-line: var(--hl-line); --pop-glow: none; --pop-lift: 0;
-  --ok: #7fd394; --ok-bg: #1c3123; --warn: #e3b35a; --warn-bg: #352a14;
-  --k-land: #b29f78; --k-ramp: #6fbf7b; --k-combo: #f08a43; --k-keeper: #e86a6a; --k-regrowth: #6aa6e8;
+  color-scheme: dark;
+  --bg: #131613; --panel: #1c201c; --panel-2: #282d28; --ink: #ebeee8; --ink-2: #b0b8ac; --ink-3: #8f988b;
+  --line: #333a33; --accent: #78c485; --accent-ink: #0e150f; --hl: #40371a; --hl-line: #d9ae3a;
+  --felt: #1b2c21; --felt-ink: #a9bfa9;
+  --ok: #86d99a; --ok-bg: #1a3322; --warn: #e8bd6b; --warn-bg: #342a15;
+  --k-land: #b29f78; --k-ramp: #6fbf7b; --k-combo: #f08a43; --k-keeper: #ee7b7b; --k-regrowth: #6aa6e8;
   --k-mill: #b08ae0; --k-tutor: #4cc2c2; --k-equip: #e0b340; --k-blank: #77746d; --k-shigeki: #e6c24a;
-  --shadow: none;
+  --new: #f2b138;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { margin: 0; height: 100%; }
-body { background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 button, input, select { font: inherit; color: inherit; }
-.app { display: grid; grid-template-rows: auto 1fr; height: 100vh; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.app { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100vh; height: 100dvh; }
 
-/* top bar */
-header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
-header h1 { font-size: 15px; margin: 0 8px 0 0; font-weight: 650; letter-spacing: .01em; }
-.ctl { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-.ctl label { color: var(--ink-2); font-size: 12px; }
-input[type=number], input[type=text], select { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
-input.seed { width: 120px; } input.turnin { width: 52px; } input.searchin { width: 84px; }
-.btn { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; white-space: nowrap; }
+/* Page skeleton shared with the sibling simulators (edh-pod-sim, 60-card-mtg-games): name and tabs on top, board on
+   the left, log on the right, player bar at the bottom; on phones board, then log, with the bar pinned. */
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; padding: 0 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+header h1 { font-size: 19px; margin: 0; font-weight: 750; letter-spacing: -.015em; }
+nav { display: flex; }
+nav button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 14px 14px 11px; cursor: pointer; color: var(--ink-2); font-weight: 550; }
+nav button:hover { color: var(--ink); }
+nav button[aria-current] { color: var(--ink); border-color: var(--accent); }
+.tools { display: flex; gap: 8px; align-items: center; margin-left: auto; padding: 7px 0; }
+.tools label { color: var(--ink-2); font-size: 13px; }
+input[type=number], select { background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 0 9px; min-height: 36px; }
+input.seed { width: 118px; } input.turnin { width: 60px; } input.searchin { width: 90px; }
+.btn { background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 0 12px; min-height: 36px; cursor: pointer; white-space: nowrap; }
 .btn:hover { border-color: var(--ink-3); }
-.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; font-weight: 600; }
-.btn:disabled { opacity: .45; cursor: default; }
-.sep { width: 1px; height: 22px; background: var(--line); }
-.spacer { flex: 1; }
-/* options panel under the gear button */
-.ctl.end { margin-left: auto; }  /* gear + theme: always at the right end of their row, so the panel opens on screen */
-.opts-wrap { position: relative; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; font-weight: 650; }
+.btn:disabled { opacity: .4; cursor: default; }
+.row2 { display: flex; gap: 8px; align-items: center; }
+.pop-wrap { position: relative; }
 #optsBtn { position: relative; }
-#optsBtn .dot { position: absolute; top: 3px; right: 3px; width: 7px; height: 7px; border-radius: 50%; background: var(--k-combo); }
-.opts { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; min-width: 240px; max-width: calc(100vw - 32px); display: flex; flex-direction: column; gap: 8px;
-        padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
-.opts[hidden] { display: none; }
-.opts label { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--ink); cursor: pointer; }
-.opts .hint { font-size: 11.5px; color: var(--ink-3); }
+#optsBtn .dot { position: absolute; top: 4px; right: 4px; width: 7px; height: 7px; border-radius: 50%; background: var(--k-combo); }
+.pop { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; width: 290px; display: grid; gap: 9px;
+       padding: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 28px rgba(0,0,0,.2); }
+.pop label { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--ink); cursor: pointer; }
+.pop label select, .pop label input[type=number] { margin-left: auto; }
+.pop input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--accent); margin: 0; }
+.pop .hint { font-size: 12.5px; color: var(--ink-2); }
+.pop .line { display: flex; gap: 8px; align-items: center; } .pop .line .btn { margin-left: auto; }
+#busy { position: fixed; z-index: 30; top: 62px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); border-radius: 99px; padding: 7px 16px; font-size: 14px; box-shadow: 0 4px 16px rgba(0,0,0,.25); max-width: calc(100vw - 32px); }
 
-/* layout */
-.main { display: grid; grid-template-columns: 330px 1fr; min-height: 0; }
-aside { border-right: 1px solid var(--line); overflow-y: auto; background: var(--panel); }
-.summary { padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 13px; }
-.summary .big { font-size: 18px; font-weight: 650; }
-.summary .muted { color: var(--ink-2); }
-.steps { list-style: none; margin: 0; padding: 4px 0 40px; }
-.steps li { padding: 3px 14px 3px 22px; cursor: pointer; font-size: 12.5px; color: var(--ink-2); border-left: 3px solid transparent; }
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; min-height: 0; }
+section.view { overflow-y: auto; padding: 14px 16px 20px; min-width: 0; overscroll-behavior: contain; }
+aside { border-left: 1px solid var(--line); overflow-y: auto; background: var(--panel); overscroll-behavior: contain; }
+.summary { padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.summary .big { font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
+.muted { color: var(--ink-2); }
+.steps { list-style: none; margin: 0; padding: 4px 8px 24px; }
+.steps li { padding: 3px 8px; border-radius: 5px; cursor: pointer; font-size: 13.5px; line-height: 1.38; color: var(--ink-2); overflow-wrap: anywhere; }
 .steps li:hover { background: var(--panel-2); }
-.steps li.turn { color: var(--ink); font-weight: 650; padding-left: 14px; margin-top: 6px; }
+.steps li.turn { color: var(--ink); margin-top: 10px; } .steps li.turn b { display: block; font-size: 15px; }
 .steps li.mull { color: var(--ink); }
-.steps li.win { color: var(--ok); font-weight: 650; }
-.steps li.mc { color: var(--k-tutor); font-style: italic; }
-.steps li.cur { background: var(--hl); border-left-color: var(--hl-line); color: var(--ink); }
+.steps li.win { color: var(--ok); font-weight: 700; }
+.steps li.mc { font-size: 12.5px; color: var(--ink-3); padding-left: 20px; }
+.steps li.cur { background: var(--hl); color: var(--ink); }
+.steps li.pz-right::after { content: " ✓"; color: var(--ok); font-weight: 700; } .steps li.pz-wrong::after { content: " ✗"; color: var(--k-keeper); font-weight: 700; }
 
-section.view { overflow-y: auto; padding: 16px 20px 60px; min-width: 0; }
-.stephead { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 10px; }
-.stephead .where { color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.action { font-size: 18px; font-weight: 600; margin: 0 0 14px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); overflow-wrap: anywhere; }
-.action.win { background: var(--ok-bg); color: var(--ok); border-color: transparent; }
-.kbd { font-size: 11px; color: var(--ink-3); }
+/* player bar */
+#bar { display: flex; align-items: center; gap: 8px 14px; padding: 8px 16px; background: var(--panel); border-top: 1px solid var(--line); }
+.keys { display: flex; gap: 5px; } .keys .btn { min-width: 42px; min-height: 40px; font-size: 17px; line-height: 1; } .keys .btn.word { font-size: 15px; min-width: 78px; }
+.track { position: relative; flex: 1; min-width: 120px; padding-bottom: 13px; }
+.track input { width: 100%; margin: 0; display: block; height: 22px; accent-color: var(--accent); cursor: pointer; }
+.track span { position: absolute; bottom: -2px; transform: translateX(-50%); font-size: 11px; line-height: 1.2; color: var(--ink-3); pointer-events: none; }
+#where { color: var(--ink-2); font-size: 13.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-.stats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; box-shadow: var(--shadow); }
-.stat .l { font-size: 11px; color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; }
-.stat .v { font-size: 16px; font-weight: 650; font-variant-numeric: tabular-nums; }
-
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
-.zone { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; box-shadow: var(--shadow); min-width: 0; }
-.zone.wide { grid-column: 1 / -1; }
-/* zones in two columns, so a whole step fits on one screen: hand | other zones, battlefield | graveyard */
-.zones2 { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; align-items: start; }
-.zone h3 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-2); display: flex; gap: 6px; align-items: baseline; }
-.zone h3 .n { color: var(--ink-3); font-weight: 500; }
-.sub { font-size: 11px; color: var(--ink-3); margin: 6px 0 4px; }
-.bfrow { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 20px; }
+/* board */
+.action { font-size: 18px; font-weight: 650; letter-spacing: -.01em; line-height: 1.3; margin: 0 0 10px; overflow-wrap: anywhere; min-height: 1.3em; }
+.action.win { color: var(--ok); }
+.action::first-letter, .status::first-letter, .steps li::first-letter { text-transform: uppercase; }
+.stats { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-bottom: 12px; font-size: 13.5px; color: var(--ink-2); }
+.stats b { color: var(--ink); font-variant-numeric: tabular-nums; font-size: 15px; }
+.zones { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; align-items: start; }
+.col { display: grid; gap: 12px; min-width: 0; }
+.zone { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 12px 12px; min-width: 0; }
+.zone.felt { background: var(--felt); border-color: transparent; } .zone.felt .zl { color: var(--felt-ink); }
+.zone h3 { margin: 0 0 8px; font-size: 14px; font-weight: 650; }
+.zone h3 .n { color: var(--ink-3); font-weight: 500; margin-left: 3px; }
+.zl { font-size: 12.5px; color: var(--ink-2); margin: 0 0 5px; }
+.bfrow { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 22px; }
 .bfgroup { min-width: 0; }
-.bfgroup + .bfgroup { padding-left: 20px; border-left: 1px solid var(--line); }
 .cards { display: flex; flex-wrap: wrap; gap: 5px; }
-.empty { color: var(--ink-3); font-size: 12px; font-style: italic; }
-.card { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px 3px 6px; border-radius: 6px; background: var(--panel-2); border: 1px solid var(--line); border-left: 4px solid var(--k-blank); font-size: 12.5px; cursor: default; max-width: 100%; }
+.cards.img { gap: 7px; }
+.empty { color: var(--ink-3); font-size: 13px; }
+.card { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 6px; background: var(--panel-2); border: 1px solid transparent; font-size: 13px; cursor: default; max-width: 100%; }
+.card::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--k, var(--k-blank)); flex: none; }
 .card.new { background: var(--hl); border-color: var(--hl-line); }
-.card .b { font-size: 10.5px; color: var(--ink-2); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
-.card.k-land { border-left-color: var(--k-land); } .card.k-ramp { border-left-color: var(--k-ramp); }
-.card.k-combo { border-left-color: var(--k-combo); } .card.k-keeper { border-left-color: var(--k-keeper); }
-.card.k-regrowth { border-left-color: var(--k-regrowth); } .card.k-mill { border-left-color: var(--k-mill); }
-.card.k-tutor { border-left-color: var(--k-tutor); } .card.k-equip { border-left-color: var(--k-equip); }
-.card.k-shigeki { border-left-color: var(--k-shigeki); font-weight: 650; }
+.card .b { font-size: 11px; color: var(--ink-2); background: var(--panel); border-radius: 4px; padding: 0 4px; }
+.k-land { --k: var(--k-land); } .k-ramp { --k: var(--k-ramp); } .k-combo { --k: var(--k-combo); } .k-keeper { --k: var(--k-keeper); }
+.k-regrowth { --k: var(--k-regrowth); } .k-mill { --k: var(--k-mill); } .k-tutor { --k: var(--k-tutor); } .k-equip { --k: var(--k-equip); }
+.k-shigeki { --k: var(--k-shigeki); }
 
-.diag { margin-bottom: 14px; }
-.diag .status { padding: 10px 12px; border-radius: 8px; background: var(--warn-bg); color: var(--warn); font-weight: 600; margin-bottom: 8px; overflow-wrap: anywhere; }
-.diag .status.ok { background: var(--ok-bg); color: var(--ok); }
-.checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 16px; font-size: 13px; }
+/* a card picture: the name sits behind the image, so it shows while the image loads or if it fails */
+.tile { position: relative; width: 104px; flex: none; cursor: pointer; -webkit-touch-callout: none; user-select: none; }
+.tile.sm { width: 72px; }
+.tile .pic { position: relative; aspect-ratio: 146 / 204; border-radius: 4.7% / 3.4%; overflow: hidden; background: var(--panel-2); }
+.tile .nm { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 6px; font-size: 12px; line-height: 1.25; color: var(--ink-2); }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tile::after { content: ""; display: block; height: 4px; margin: 3px 4px 0; border-radius: 2px; background: var(--k, var(--k-blank)); }
+.tile.new .pic { outline: 3px solid var(--new); outline-offset: 1px; }
+.tile.dim .pic { filter: brightness(.72) saturate(.7); }
+.tile .badges { position: absolute; left: 4px; right: 4px; bottom: 11px; display: flex; flex-wrap: wrap; gap: 3px; line-height: 1.4; }
+.tile .b { font-size: 11px; font-weight: 600; background: rgba(0, 0, 0, .8); color: #fff; border-radius: 4px; padding: 0 5px; }
+@media (hover: hover) { .tile:hover .pic { outline: 2px solid var(--ink-2); outline-offset: 1px; } .tile.new:hover .pic { outline: 3px solid var(--new); } }
+
+.diag { margin-bottom: 12px; }
+.diag .status { font-weight: 650; color: var(--warn); overflow-wrap: anywhere; margin-bottom: 5px; }
+.diag .status.ok { color: var(--ok); }
+.diag.won { background: var(--ok-bg); border-color: transparent; }
+.checks { display: flex; flex-wrap: wrap; gap: 3px 20px; font-size: 13.5px; color: var(--ink-2); }
 .checks div { overflow-wrap: anywhere; }
 .yes { color: var(--ok); font-weight: 700; } .no { color: var(--k-keeper); font-weight: 700; }
-.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11.5px; color: var(--ink-2); margin-top: 14px; }
-.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; background: var(--c); }
-details summary { cursor: pointer; color: var(--ink-2); font-size: 12px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--ink-2); margin-top: 14px; }
+.legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; background: var(--c); }
+details summary { cursor: pointer; color: var(--ink-2); font-size: 13px; } details[open] summary { margin-bottom: 6px; }
 
-.cards.img { gap: 8px; }
-.tile { position: relative; width: 104px; border-radius: 7px; border-bottom: 4px solid var(--k-blank); line-height: 0; cursor: default; flex: none; }
-.tile.sm { width: 74px; }
-.tile img { width: 100%; aspect-ratio: 146 / 204; border-radius: 6px; display: block; background: var(--panel-2); object-fit: cover; }
-.tile .nm { display: none; }
-.tile.noimg img { display: none; }
-/* while the picture loads, its name shows on the placeholder instead of a blank tile */
-.tile:not(.loaded):not(.noimg) .nm { display: flex; position: absolute; inset: 0 0 auto 0; aspect-ratio: 146 / 204; align-items: center;
-  justify-content: center; text-align: center; padding: 6px; font-size: 11px; line-height: 1.25; color: var(--ink-2); pointer-events: none; }
-.tile.noimg .nm { display: flex; align-items: center; justify-content: center; text-align: center; aspect-ratio: 146 / 204;
-  padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel-2); font-size: 12px; line-height: 1.3; }
-#tip.noimg img { display: none; }
-.tile.new { outline: 3px solid var(--pop-line); outline-offset: 2px; border-radius: 6px; box-shadow: var(--pop-glow);
-  transform: translateY(var(--pop-lift)); position: relative; z-index: 1; }
-.tile.dim img { filter: brightness(.72) saturate(.7); }
-.tile .badges { position: absolute; left: 4px; right: 4px; bottom: 6px; display: flex; flex-wrap: wrap; gap: 3px; line-height: 1.35; }
-.tile .b { font-size: 10.5px; background: rgba(0, 0, 0, .75); color: #fff; border-radius: 4px; padding: 0 5px; }
-.tile.k-land { border-bottom-color: var(--k-land); } .tile.k-ramp { border-bottom-color: var(--k-ramp); }
-.tile.k-combo { border-bottom-color: var(--k-combo); } .tile.k-keeper { border-bottom-color: var(--k-keeper); }
-.tile.k-regrowth { border-bottom-color: var(--k-regrowth); } .tile.k-mill { border-bottom-color: var(--k-mill); }
-.tile.k-tutor { border-bottom-color: var(--k-tutor); } .tile.k-equip { border-bottom-color: var(--k-equip); }
-.tile.k-shigeki { border-bottom-color: var(--k-shigeki); }
-#tip img { width: 244px; max-width: 100%; aspect-ratio: 488 / 680; border-radius: 10px; display: block; margin-bottom: 8px; background: var(--panel-2); }
-#tip { position: fixed; z-index: 10; max-width: 270px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; box-shadow: 0 6px 24px rgba(0,0,0,.18); font-size: 12.5px; pointer-events: none; display: none; white-space: pre-wrap; }
-#tip .t { font-weight: 650; font-size: 13.5px; } #tip .m { color: var(--ink-2); margin: 2px 0 6px; }
-.err { color: var(--k-keeper); padding: 16px; }
-.pz-q { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.pz-q .btn { font-size: 15px; padding: 8px 14px; }
-.pz-verdict { font-weight: 700; font-size: 16px; margin-bottom: 8px; }
+/* hover card, and the dialog a tap or click opens */
+#tip { position: fixed; z-index: 10; left: 0; top: 0; width: 270px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.28); font-size: 13px; pointer-events: none; display: none; white-space: pre-wrap; will-change: transform; }
+.cardimg { width: 100%; aspect-ratio: 488 / 680; border-radius: 4.7% / 3.4%; display: block; margin-bottom: 8px; background: var(--panel-2); }
+.ct { font-weight: 700; font-size: 14.5px; } .ct span { font-weight: 400; color: var(--ink-2); } .cm { color: var(--ink-2); margin: 2px 0 6px; }
+dialog { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--ink); width: min(360px, calc(100% - 32px)); max-height: calc(100dvh - 32px); overflow: auto; padding: 16px; white-space: pre-wrap; }
+dialog::backdrop { background: rgba(0, 0, 0, .55); }
+dialog .btn { width: 100%; min-height: 44px; margin-top: 14px; }
+
+.err { color: var(--k-keeper); padding: 16px 0; }
+.pz-q { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+.pz-q .btn { min-height: 44px; padding: 0 16px; }
+.pz-ask { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px 24px; } .pz-ask .pz-q { margin: 0; }
+.pz-verdict { font-weight: 700; font-size: 17px; margin-bottom: 8px; }
 .pz-verdict.right { color: var(--ok); } .pz-verdict.wrong { color: var(--k-keeper); }
 .pz-list { margin: 6px 0 0 18px; padding: 0; } .pz-list li { margin: 3px 0; }
-.pz-plays { margin: 6px 0 0 18px; padding: 0; color: var(--ink-2); font-size: 13px; } .pz-plays li { margin: 2px 0; }
-.pz-note { color: var(--ink-2); font-size: 13px; margin-top: 8px; }
-.pz-side select { margin-top: 6px; }
-.mt { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; background: var(--panel-2); }
-.mt-pool { font-size: 20px; font-weight: 700; margin-right: 10px; }
+.pz-plays { margin: 6px 0 0 18px; padding: 0; color: var(--ink-2); font-size: 13.5px; } .pz-plays li { margin: 2px 0; }
+.pz-note { color: var(--ink-2); font-size: 13.5px; margin-top: 8px; max-width: 75ch; }
+.pz-side { display: grid; gap: 8px; margin-top: 8px; } .pz-side select { width: 100%; }
+.mt-pool { font-size: 22px; font-weight: 750; margin-right: 10px; font-variant-numeric: tabular-nums; }
 .mt-pool.neg { color: var(--k-keeper); }
 .mt-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
-.mt-row .btn { padding: 4px 9px; font-size: 13px; }
-.mt-row input { width: 46px; }
-.mt-log { margin: 8px 0 0 18px; padding: 0; font-size: 12px; color: var(--ink-2); max-height: 160px; overflow: auto; }
-.mt-hint { font-size: 12px; color: var(--ink-3); margin-top: 6px; }
-.mt-active [data-card] { cursor: copy; }
-.pz-ledger { border-collapse: collapse; margin-top: 6px; font-size: 13px; }
-.pz-ledger td { padding: 2px 8px 2px 0; vertical-align: top; } .pz-ledger td.n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.mt-row input { width: 58px; }
+.mt-log { margin: 8px 0 0 18px; padding: 0; font-size: 13px; color: var(--ink-2); max-height: 160px; overflow: auto; }
+.mt-hint { font-size: 13px; color: var(--ink-2); margin-top: 8px; max-width: 80ch; }
+.mt-active .zones [data-card] { cursor: copy; }
+.pz-ledger { border-collapse: collapse; margin: 6px 0; font-size: 14px; }
+.pz-ledger td { padding: 3px 10px 3px 0; vertical-align: top; } .pz-ledger td.n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 650; white-space: nowrap; }
 .pz-ledger tr.tot td { border-top: 1px solid var(--line); }
-.steps li.pz-right::before { content: "✓ "; color: var(--ok); } .steps li.pz-wrong::before { content: "✗ "; color: var(--k-keeper); }
-.loading { opacity: .5; }
-
-@media (max-width: 800px) {
-  .app { height: auto; }
-  .main { grid-template-columns: 1fr; }
-  aside { max-height: 38vh; border-right: 0; border-bottom: 1px solid var(--line); }
-  header, section.view { padding-left: 16px; padding-right: 16px; }
-  .grid, .zones2 { grid-template-columns: 1fr; }
-  /* step controls: a bar pinned to the bottom of the screen, reachable wherever you've scrolled */
-  .stephead { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; margin: 0; gap: 6px;
-              padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: var(--panel);
-              border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(0,0,0,.12); justify-content: center; }
-  .stephead .btn { padding: 8px 12px; min-width: 44px; }
-  .stephead .where { flex-basis: 100%; text-align: center; font-size: 12px; order: -1; }
-  .stephead .kbd { display: none; }
-  section.view { padding-bottom: 120px; }
-}
 
 /* Stats tab (data/board/stats.json, tools/board_data.py) */
-.st { max-width: 1100px; }
-.st h2 { font-size: 20px; margin: 4px 0 4px; }
-.st h3 { font-size: 15px; margin: 0 0 4px; }
-.st .lede { color: var(--ink-2); margin: 0 0 14px; max-width: 60rem; }
+.st { max-width: 1100px; margin: 0 auto; }
+.st h2 { font-size: 24px; letter-spacing: -.02em; margin: 8px 0 6px; text-wrap: balance; }
+.st h3 { font-size: 17px; letter-spacing: -.01em; margin: 0 0 4px; } .st h4 { font-size: 14px; margin: 0 0 6px; }
+.st .lede { color: var(--ink-2); margin: 0 0 16px; max-width: 65ch; font-size: 16px; }
 .st .lede b { color: var(--ink); }
-.st .stcard { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
-.st .sub { color: var(--ink-2); font-size: 13px; margin: 0 0 10px; max-width: 60rem; }
-.st .key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
-.st .legend { display: flex; gap: 16px; font-size: 13px; color: var(--ink-2); margin: 0 0 8px; flex-wrap: wrap; }
+.st .stcard { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; margin-bottom: 14px; }
+.st .sub { color: var(--ink-2); font-size: 14px; margin: 0 0 12px; max-width: 75ch; }
+.st .key { display: inline-block; width: 11px; height: 11px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
+.st .legend { gap: 16px; font-size: 13.5px; margin: 0 0 8px; } .st .legend > span::before { display: none; }
 .st .c0 { background: var(--accent); } .st .c1 { background: var(--k-regrowth); }
-.st table.cmp { border-collapse: collapse; width: 100%; font-size: 14px; }
-.st table.cmp th, .st table.cmp td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
-.st table.cmp th:first-child, .st table.cmp td:first-child { text-align: left; }
-.st table.cmp th { color: var(--ink-2); font-weight: 600; font-size: 12px; }
-.st table.cmp td.note { color: var(--ink-3); font-size: 12px; text-align: left; }
+.st .tw { overflow-x: auto; }
+.st table.cmp { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+.st table.cmp th, .st table.cmp td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.st table.cmp tr:last-child td { border-bottom: 0; }
+.st table.cmp th:first-child, .st table.cmp td:first-child { text-align: left; white-space: normal; padding-left: 0; }
+.st table.cmp th { color: var(--ink-2); font-weight: 600; font-size: 13px; }
 .st .good { color: var(--ok); } .st .bad { color: var(--warn); }
 .st .chart { position: relative; }
 .st .chart svg { display: block; width: 100%; overflow: visible; }
-.st .chart text { fill: var(--ink-2); font-size: 11px; }
-.st .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 14px 22px; }
-.st .bars { display: grid; grid-template-columns: minmax(90px, 38%) 1fr; gap: 3px 8px; align-items: center; font-size: 12px; }
-.st .bars .lab { color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st .chart text { fill: var(--ink-2); font-size: 12px; }
+.st .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 18px 26px; }
+.st .bars { display: grid; grid-template-columns: minmax(100px, 40%) 1fr; gap: 6px 10px; align-items: center; font-size: 13px; line-height: 1.25; }
 .st .bars .pair { display: grid; gap: 2px; }
 .st .bar { height: 9px; border-radius: 3px; min-width: 1px; }
 .st .barrow { display: flex; align-items: center; gap: 6px; }
-.st .barrow span { color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 11px; }
-.st .ctl { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0 0 10px; font-size: 13px; color: var(--ink-2); }
+.st .barrow span { color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 12px; }
+.st .ctl { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 14px; }
 .st .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-.st .seg button { border: 0; background: transparent; color: var(--ink-2); padding: 5px 10px; font: inherit; cursor: pointer; }
+.st .seg button { border: 0; background: transparent; color: var(--ink-2); padding: 0 12px; min-height: 36px; cursor: pointer; font-size: 14px; }
 .st .seg button.on { background: var(--accent); color: var(--accent-ink); }
-.st .vals { display: grid; grid-template-columns: minmax(110px, 44%) 1fr; gap: 3px 8px; align-items: center; font-size: 12px; }
-.st .vals .lab { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: help; }
-.st .div { position: relative; height: 14px; }
+.st .vals { display: grid; grid-template-columns: minmax(120px, 44%) 1fr; gap: 4px 10px; align-items: center; font-size: 13px; }
+.st .vals .lab { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.st td[data-card] { cursor: pointer; }
+.st .div { position: relative; height: 17px; }
 .st .div .zero { position: absolute; top: -2px; bottom: -2px; width: 1px; background: var(--ink-3); }
-.st .div .b { position: absolute; top: 3px; height: 8px; border-radius: 2px; }
-.st .div .w { position: absolute; top: 6px; height: 2px; background: var(--ink-3); }
-.st .div .t { position: absolute; top: -1px; font-size: 11px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.st details { margin-top: 8px; font-size: 13px; color: var(--ink-2); }
-.st details summary { cursor: pointer; color: var(--ink); }
-.st details li { margin: 4px 0; }
-.st .tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.18); display: none; z-index: 3; white-space: nowrap; }
-body.stats-on .main aside { display: none; }
-body.stats-on .main { grid-template-columns: 1fr !important; }
+.st .div .b { position: absolute; top: 4px; height: 9px; border-radius: 2px; }
+.st .div .w { position: absolute; top: 7.5px; height: 2px; background: var(--ink-3); }
+.st .div .t { position: absolute; top: 0; font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.st details { font-size: 14px; color: var(--ink-2); }
+.st details summary { color: var(--ink); font-size: 14px; }
+.st details li { margin: 5px 0; max-width: 80ch; }
+.st .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); border-radius: 7px; padding: 6px 10px; font-size: 13px; display: none; z-index: 3; white-space: nowrap; }
+body[data-view=stats] .main { grid-template-columns: minmax(0, 1fr); }
+body[data-view=stats] aside, body[data-view=stats] #bar, body[data-view=stats] .row2 { display: none; }
+body[data-view=puzzles] .row2, body[data-view=stats] #deck { display: none; }
+body[data-view=stats] .pop-wrap { margin-left: auto; }
+
+@media (max-width: 1080px) and (min-width: 801px) { .main { grid-template-columns: minmax(0, 1fr) 260px; } .tools label[for=seed] { display: none; } }
+@media (max-width: 800px) {
+  .app { display: block; height: auto; padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
+  body[data-view=stats] .app { padding-bottom: 0; }
+  header { position: relative; gap: 0 10px; padding: 0 12px; }
+  header h1 { padding: 10px 0 2px; } header h1 span { display: none; }
+  nav { order: 3; flex: 1 0 100%; } nav button { flex: 1; padding: 11px 4px 9px; }
+  .tools { display: contents; } .tools label[for=seed] { display: none; }
+  .tools select#deck { order: 1; margin-left: auto; } .pop-wrap { order: 2; } nav { order: 3; } .row2 { order: 4; flex: 1 1 100%; min-width: 0; padding: 8px 0; border-top: 1px solid var(--line); }
+  .tools select#deck, #optsBtn { margin-top: 8px; }
+  .tools select#deck { max-width: 42vw; } input.seed { flex: 1; min-width: 0; width: auto; }
+  .btn, input[type=number], select { min-height: 42px; } input, select { font-size: 16px; }
+  .pop-wrap { position: static; } .pop { left: 12px; right: 12px; width: auto; top: 58px; }
+  .main { display: block; }
+  section.view { overflow: visible; padding: 14px 12px; }
+  .zones { grid-template-columns: minmax(0, 1fr); }
+  .tile { width: 82px; } .tile.sm { width: 60px; } .tile .b { font-size: 10.5px; } .bfrow { gap: 10px 16px; }
+  .action { font-size: 17px; } .stats { gap: 3px 16px; }
+  aside { border-left: 0; border-top: 1px solid var(--line); max-height: 60vh; }
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; flex-wrap: wrap; justify-content: center; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); }
+  .track { flex: 1 0 100%; } .keys { flex: 1; } .keys .btn { flex: 1; min-width: 0; min-height: 44px; padding: 0 6px; } #bar .wide, body[data-view=game] #where { display: none; }
+  .pz-ask { grid-template-columns: minmax(0, 1fr); } .pz-q { flex-wrap: nowrap; } .pz-q .btn { flex: 1; white-space: normal; } .kb { display: none; }
+  .mt-row .btn { min-height: 38px; padding: 0 9px; font-size: 14px; } .mt-row input { min-height: 38px; width: 50px; }
+  .st .stcard { padding: 14px; } .st table.cmp { font-size: 14px; } .st table.cmp th, .st table.cmp td { padding: 7px 5px; }
+  .st table.cmp th { white-space: normal; vertical-align: bottom; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tile.enter { animation: enter .22s ease-out; }
+  @keyframes enter { from { opacity: 0; transform: translateY(-8px); } }
+}
 </style>
 </head>
 <body>
 <div class="app">
   <header>
-    <h1>Shigeki game viewer</h1>
-    <div class="ctl"><label for="deck">Deck</label><select id="deck"></select></div>
-    <div class="ctl">
-      <label for="seed">Seed</label><input id="seed" class="seed" type="number" min="1">
-      <button class="btn" id="loadSeed">Load</button>
-      <button class="btn primary" id="newGame" title="n">New game</button>
-      <button class="btn" id="puzzleBtn" title="Is there an infinite line this turn? Positions from simulated games">Puzzles</button>
-      <button class="btn" id="statsBtn" title="Your list against Goldwyn's: speed, spread, how each wins, which cards carry it">Stats</button>
-    </div>
-    <div class="sep"></div>
-    <div class="ctl">
-      <button class="btn" id="slowGame">Slow game</button><label for="slowT">turn ≥</label><input id="slowT" class="turnin" type="number" value="9" min="2">
-      <button class="btn" id="fastGame">Fast game</button><label for="fastT">turn ≤</label><input id="fastT" class="turnin" type="number" value="5" min="2">
-    </div>
-    <div class="ctl end">
-    <div class="opts-wrap">
-      <button class="btn" id="optsBtn" title="Options" aria-haspopup="true" aria-expanded="false">⚙<span class="dot" hidden></span></button>
-      <div class="opts" id="opts" hidden>
-      <label title="Before each main phase, score setup plans (tutor Keeper/Druid, Regrowth a tutor, hold Shigeki) by sampling the next draws"><input type="checkbox" id="plan" checked> lookahead planner</label>
-      <label title="Keeper of Progenitus only enters the battlefield on the turn you go infinite"><input type="checkbox" id="kco"> Keeper only on combo turn</label>
-      <label title="Mulligans and card choices decided by rollouts. The first game for a new decklist or engine version takes ~10 s to calibrate; after that it is cached. Untick for the faster rule-based pilot."><input type="checkbox" id="mc" checked> Monte Carlo pilot</label>
-      <label><input type="checkbox" id="imgs" checked> card images</label>
-      <label><input type="checkbox" id="mull" checked> mulligans</label>
-      <label for="pod" title="Opponents who interact: removal, wipes, counters, graveyard hate, stax, combat damage (shigeki_sim/interaction.py). Monte Carlo mulligans use the rules with opponents on.">opponents <select id="pod"><option value="none">none (goldfish)</option><option value="casual">casual</option><option value="high">high power</option><option value="cedh">cEDH</option></select></label>
-      <label for="maxT">max turns <input id="maxT" class="turnin" type="number" value="12" min="2" max="30"></label>
-      <label for="searchN" title="How many games Slow game / Fast game play at most before giving up. Blank: 5,000 with the Monte Carlo pilot, 50,000 without.">search up to <input id="searchN" class="searchin" type="number" min="1" step="1000" placeholder="auto"> games</label>
-      <div class="hint">Changes apply to the next game.</div>
+    <h1>Shigeki<span> solver</span></h1>
+    <nav aria-label="Sections">
+      <button data-tab="game">Game</button>
+      <button data-tab="puzzles" title="Is there an infinite line this turn? Positions from simulated games">Puzzles</button>
+      <button data-tab="stats" title="Your list against Goldwyn's: speed, spread, how each wins, which cards carry it">Stats</button>
+    </nav>
+    <div class="tools">
+      <select id="deck" aria-label="Deck"></select>
+      <div class="row2">
+        <label for="seed">Game number</label><input id="seed" class="seed" type="number" min="1" aria-label="Game number (seed)">
+        <button class="btn" id="loadSeed">Load</button>
+        <button class="btn primary" id="newGame" title="n">New game</button>
       </div>
-    </div>
-    <button class="btn" id="theme" title="Toggle theme">◐</button>
+      <div class="pop-wrap">
+        <button class="btn" id="optsBtn" aria-haspopup="true" aria-expanded="false">Options<span class="dot" hidden></span></button>
+        <div class="pop" id="opts" hidden>
+          <div class="line"><label for="fastT">Fast game: turn ≤</label><input id="fastT" class="turnin" type="number" value="5" min="2"><button class="btn" id="fastGame">Find</button></div>
+          <div class="line"><label for="slowT">Slow game: turn ≥</label><input id="slowT" class="turnin" type="number" value="9" min="2"><button class="btn" id="slowGame">Find</button></div>
+          <label for="searchN" title="How many games a search plays at most before giving up. Blank: 5,000 with the Monte Carlo pilot, 50,000 without.">Search up to <input id="searchN" class="searchin" type="number" min="1" step="1000" placeholder="auto"></label>
+          <hr style="width:100%;border:0;border-top:1px solid var(--line);margin:2px 0">
+          <label title="Mulligans and card choices decided by rollouts. The first game for a new decklist or engine version takes ~10 s to calibrate; after that it is cached. Untick for the faster rule-based pilot."><input type="checkbox" id="mc" checked> Monte Carlo pilot</label>
+          <label title="Before each main phase, score setup plans (tutor Keeper/Druid, Regrowth a tutor, hold Shigeki) by sampling the next draws"><input type="checkbox" id="plan" checked> Lookahead planner</label>
+          <label><input type="checkbox" id="mull" checked> Mulligans</label>
+          <label title="Keeper of Progenitus only enters the battlefield on the turn you go infinite"><input type="checkbox" id="kco"> Keeper only on combo turn</label>
+          <label for="pod" title="Opponents who interact: removal, wipes, counters, graveyard hate, stax, combat damage (shigeki_sim/interaction.py). Monte Carlo mulligans use the rules with opponents on.">Opponents <select id="pod"><option value="none">none (goldfish)</option><option value="casual">casual</option><option value="high">high power</option><option value="cedh">cEDH</option></select></label>
+          <label for="maxT">Max turns <input id="maxT" class="turnin" type="number" value="12" min="2" max="30"></label>
+          <div class="hint">These apply to the next game.</div>
+          <hr style="width:100%;border:0;border-top:1px solid var(--line);margin:2px 0">
+          <label><input type="checkbox" id="imgs" checked> Card images</label>
+          <label for="theme">Theme <select id="theme"><option value="">system</option><option value="light">light</option><option value="dark">dark</option></select></label>
+        </div>
+      </div>
     </div>
   </header>
   <div class="main">
-    <aside>
-      <div class="summary" id="summary">Loading…</div>
+    <section class="view" id="view"></section>
+    <aside id="side">
+      <div class="summary" id="summary"></div>
       <ul class="steps" id="steps"></ul>
     </aside>
-    <section class="view" id="view"></section>
+  </div>
+  <div id="bar" hidden>
+    <div class="keys" id="gameKeys">
+      <button class="btn" id="prevT" aria-label="Previous turn" title="Previous turn (Shift+← or ↑)">«</button>
+      <button class="btn" id="prev" aria-label="Step back" title="Step back (←)">‹</button>
+      <button class="btn primary word" id="play" title="Play or pause (space)">Play</button>
+      <button class="btn" id="next" aria-label="Step forward" title="Step forward (→)">›</button>
+      <button class="btn" id="nextT" aria-label="Next turn" title="Next turn (Shift+→ or ↓)">»</button>
+    </div>
+    <div class="keys" id="pzKeys" hidden><button class="btn word" id="pzPrev" title="←">‹ Previous</button><button class="btn primary word" id="pzNext" title="→">Next puzzle ›</button></div>
+    <div class="track" id="track"><input type="range" id="pos" min="0" value="0" aria-label="Position in the game"><div id="ticks" aria-hidden="true"></div></div>
+    <span id="where"></span>
+    <select id="speed" class="wide" aria-label="Playback speed"><option value="1800">Slow</option><option value="1000" selected>Normal</option><option value="450">Fast</option></select>
+    <button class="btn wide" id="share">Copy link</button>
   </div>
 </div>
+<div id="busy" role="status" hidden></div>
 <div id="tip"></div>
+<dialog id="dlg"></dialog>
 <script>
 const $ = (s) => document.querySelector(s);
 let META = null, GAME = null, idx = 0, IMG = true, STATS = null;
+let KEPT = null;  // the game and step to return to from Puzzles or Stats
+let LOADS = 0;    // bumped by every load and tab switch: an answer that arrives after a newer one is dropped
 try { IMG = localStorage.getItem("images") !== "0"; } catch (_) {}
 // Static site (GitHub Pages, built by tools/build_site.py): no Python server; the engine runs in the browser as
 // WebAssembly (viz_worker.js) and images come straight from Scryfall.
-const STATIC = !!window.STATIC_SITE;
+const STATIC = !!window.STATIC_SITE, V = STATIC ? "?v=" + window.STATIC_SITE : "";  // V: this build, so caches never mix two
 const imgURL = (size, name) => STATIC
   ? ((META && META.cards[name] && META.cards[name].img && META.cards[name].img[size]) ||
      `https://api.scryfall.com/cards/named?format=image&version=${size}&exact=${encodeURIComponent(name)}`)
   : `/img/${size}/${encodeURIComponent(name)}`;
-// A failed image retries once, then the tile falls back to showing the card name.
+// A failed image retries once, then stays hidden: the card's name is behind it.
+const BROKEN = new Set();
 function imgFail(img) {
   if (!img.dataset.retried) {
     img.dataset.retried = "1";
     setTimeout(() => { img.src = img.src.split("?")[0] + "?retry=" + Date.now(); }, 1500);
   } else {
-    img.closest(".tile, #tip")?.classList.add("noimg");
+    BROKEN.add(img.alt);
+    img.remove();
   }
+}
+// hand and battlefield tiles use the large picture on sharp screens, unless the visitor saves data
+const BIG = devicePixelRatio > 1.4 && !(navigator.connection && navigator.connection.saveData) ? "normal" : "small";
+// fetch the pictures of the whole game quietly in the background, so stepping never waits for one
+const FETCHED = new Set();
+let preloads = 0;
+function preload(g) {
+  const mine = ++preloads, urls = [];
+  if (!IMG) return;
+  const add = (n, size) => { if (META.cards[n]) { const u = imgURL(size, n); if (!FETCHED.has(u)) { FETCHED.add(u); urls.push(u); } } };
+  g.steps.forEach((s) => { s.hand.forEach((x) => add(x[1], BIG)); s.gy.forEach((x) => add(x[1], "small")); s.lands.concat(s.creatures, s.artifacts, s.enchantments).forEach((x) => add(x.name, BIG)); });
+  const next = () => {
+    if (mine !== preloads) { urls.forEach((u) => FETCHED.delete(u)); return; }
+    const u = urls.shift();
+    if (!u) return;
+    const im = new Image();
+    im.fetchPriority = "low"; im.onload = im.onerror = next; im.src = u;
+  };
+  for (let i = 0; i < 4; i++) next();
+}
+
+// Update the page in place: change `a`'s children into `b`'s, keeping every node that is still there (cards by
+// data-k, other elements by id or position). Rebuilding all of it each step reloaded ~25 pictures and flickered.
+const keyOf = (n) => n.nodeType === 1 ? n.dataset.k || n.id || "" : "";
+function morph(a, b) {
+  const old = new Map();
+  for (const c of a.childNodes) { const k = keyOf(c); if (k) old.set(k, c); }
+  let cur = a.firstChild;
+  for (const n of [...b.childNodes]) {
+    const k = keyOf(n);
+    let m = k ? old.get(k) : cur && !keyOf(cur) ? cur : null;
+    if (m && m.nodeName !== n.nodeName) m = null;
+    if (!m) { a.insertBefore(n, cur); continue; }
+    old.delete(k);
+    if (m === cur) cur = cur.nextSibling; else a.insertBefore(m, cur);
+    if (m.isEqualNode(n)) continue;
+    if (m.nodeType !== 1) { m.nodeValue = n.nodeValue; continue; }
+    for (const at of [...m.attributes]) if (at.name !== "open" && !n.hasAttribute(at.name)) m.removeAttribute(at.name);
+    for (const at of n.attributes) if (m.getAttribute(at.name) !== at.value) m.setAttribute(at.name, at.value);
+    morph(m, n);
+  }
+  while (cur) { const nx = cur.nextSibling; cur.remove(); cur = nx; }
+}
+function show(el, html) {
+  const t = document.createElement("template");
+  t.innerHTML = html;
+  morph(el, t.content);
 }
 
 const KIND_CLASS = {
@@ -314,14 +411,15 @@ function chip(name, uid, zone, badges = [], prevZones = null, extraCls = "") {
   const isNew = prevZones && uid != null && prevZones.get(String(uid)) !== zone;
   const cls = `card ${KIND_CLASS[kindOf(name)] || ""} ${isNew ? "new" : ""} ${extraCls}`;
   const b = badges.filter(Boolean).map((x) => `<span class="b">${esc(x)}</span>`).join("");
+  const k = uid != null ? ` data-k="${zone}-${uid}"` : "";
   if (IMG && META && META.cards[name]) {
     const small = ["gy", "exile", "lib"].includes(zone.replace(/^shigeki-/, "")) ? " sm" : "";
     const dim = badges.includes("tapped") || badges.includes("summoning sick") || badges.includes("sick") ? " dim" : "";
-    return `<div class="tile ${KIND_CLASS[kindOf(name)] || ""} ${isNew ? "new" : ""} ${extraCls}${small}${dim}" data-card="${esc(name)}">` +
-      `<img src="${imgURL("small", name)}" alt="${esc(name)}" onload="this.parentNode.classList.add('loaded')" onerror="imgFail(this)">` +
-      `<div class="nm">${esc(name)}</div>${b ? `<div class="badges">${b}</div>` : ""}</div>`;
+    return `<div class="tile ${KIND_CLASS[kindOf(name)] || ""} ${isNew ? "new enter" : ""} ${extraCls}${small}${dim}" data-card="${esc(name)}"${k}><div class="pic"><div class="nm">${esc(name)}</div>` +
+      (BROKEN.has(name) ? "" : `<img src="${imgURL(small ? "small" : BIG, name)}" alt="${esc(name)}" onerror="imgFail(this)">`) +
+      `</div>${b ? `<div class="badges">${b}</div>` : ""}</div>`;
   }
-  return `<span class="${cls}" data-card="${esc(name)}">${esc(name)}${b}</span>`;
+  return `<span class="${cls}" data-card="${esc(name)}"${k}>${esc(name)}${b}</span>`;
 }
 function list(items, empty = "empty") {
   return items.length ? `<div class="cards ${IMG ? "img" : ""}">${items.join("")}</div>` : `<div class="empty">${empty}</div>`;
@@ -354,7 +452,7 @@ let SITE = null;
 const POOL = { workers: [], pending: new Map(), seq: 0 };
 function worker(i) {
   while (POOL.workers.length <= i) {
-    const w = new Worker("viz_worker.js");
+    const w = new Worker("viz_worker.js" + V);
     w.onmessage = (e) => {
       const p = POOL.pending.get(e.data.id);
       POOL.pending.delete(e.data.id);
@@ -373,25 +471,29 @@ function engineCall(i, req) {
 }
 const randomSeed = () => 1 + Math.floor(Math.random() * (1e9 - 1));
 function progress(text) {
-  $("#summary").innerHTML = `<div class="big">${esc(text)}</div>`;
+  $("#busy").textContent = text || "";
+  $("#busy").hidden = !text;
+}
+async function fetchJSON(file) {
+  const r = await fetch(file + V);
+  if (!r.ok) throw new Error(`${file}: ${r.status} ${r.statusText}`);
+  return r.json();
 }
 async function staticApi(url) {
   if (!SITE) {
-    const r = await fetch("site.json");
-    if (!r.ok) throw new Error(`site.json: ${r.status} ${r.statusText}`);
-    SITE = await r.json();
+    SITE = await fetchJSON("site.json");
   }
   const u = new URL(url, location.href), q = Object.fromEntries(u.searchParams);
   const path = u.pathname.slice(u.pathname.lastIndexOf("/api/"));
   if (path === "/api/meta") return { decks: SITE.decks.map((d) => d.name), cards: SITE.cards };
   if (path === "/api/stats") {
-    if (!SITE.stats) throw new Error("no stats on this site");
-    return SITE.stats;
+    if (!SITE.has_stats) throw new Error("no stats on this site");
+    return SITE.stats || (SITE.stats = await fetchJSON("stats.json"));
   }
   const d = SITE.decks[+(q.deck || 0)];
   if (path === "/api/puzzles") {
-    if (!d.puzzles) throw new Error(`no puzzles for ${d.name} on this site`);
-    return d.puzzles;
+    if (!d.puzzles_file) throw new Error(`no puzzles for ${d.name} on this site`);
+    return d.puzzles || (d.puzzles = await fetchJSON(d.puzzles_file));
   }
   const opts = { ...SITE.opts, max_turns: +(q.max_turns || 12), mulligan: (q.mulligan || "1") === "1",
                  keeper_early: q.keeper_early === "1", mc: (q.mc || "1") === "1", plan: (q.plan || "1") === "1",
@@ -419,16 +521,18 @@ async function staticApi(url) {
     const n = Math.max(1, Math.min(8, navigator.hardwareConcurrency || 4));
     const batch = opts.mc ? 10 : opts.plan ? 50 : 500;
     const limit = Math.max(1, +q.limit || (opts.mc ? 5000 : 50000));  // viz.py: search_limit
+    const mine = LOADS;
     let tried = 0, found = null;
     await Promise.all(Array.from({ length: n }, async (_, w) => {
-      while (found === null && tried < limit) {
+      while (found === null && tried < limit && mine === LOADS) {
         const seeds = Array.from({ length: Math.min(batch, limit - tried) }, randomSeed);
         tried += seeds.length;
         const out = await engineCall(w, { ...base, task: "sim", seeds, jobs: 1 });
         out.games.forEach((g, i) => { if (found === null && pred(g[0])) found = seeds[i]; });
-        if (found === null) progress(`Searching… ${tried.toLocaleString()} / ${limit.toLocaleString()} games played`);
+        if (found === null && mine === LOADS) progress(`Searching… ${tried.toLocaleString()} / ${limit.toLocaleString()} games played`);
       }
     }));
+    if (mine !== LOADS) return null;
     if (found === null) throw new Error(`no matching game in ${limit.toLocaleString()} games; try a less extreme turn limit or search more games`);
     return game(found);
   }
@@ -437,24 +541,60 @@ async function staticApi(url) {
 function optsQuery() {
   return `pod=${$("#pod").value}&deck=${$("#deck").value}&mulligan=${$("#mull").checked ? 1 : 0}&max_turns=${$("#maxT").value}&mc=${$("#mc").checked ? 1 : 0}&plan=${$("#plan").checked ? 1 : 0}&keeper_combo_only=${$("#kco").checked ? 1 : 0}`;
 }
-async function load(url) {
-  PZ = null; stopStats();
+// ---------------------------------------------------------------- views: Game, Puzzles, Stats (tabs)
+function setView(v) {
+  if (GAME && document.body.dataset.view === "game") KEPT = { ...KEPT, game: GAME, idx };
+  pause();
+  PZ = null; STATS = null;
+  document.body.dataset.view = v;
+  document.querySelectorAll("nav [data-tab]").forEach((b) => b.dataset.tab === v ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
   $("#view").classList.remove("mt-active");
-  document.body.classList.add("loading");
+  $("#bar").hidden = v === "stats";
+  $("#gameKeys").hidden = $("#track").hidden = v !== "game";
+  $("#pzKeys").hidden = v !== "puzzles";
+  document.querySelectorAll("#bar .wide").forEach((e) => { e.hidden = v !== "game"; });
+  $("#view").scrollTop = 0;
+}
+const setHash = (h) => history.replaceState(null, "", "#" + h);
+const gameHash = () => `seed=${GAME.seed}&deck=${$("#deck").value}${$("#mc").checked ? "" : "&mc=0"}`;
+function fail(e) { $("#view").innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+function openTab(v) {
+  if (v === document.body.dataset.view) return;
+  LOADS++; progress("");
+  if (v === "puzzles") return startPuzzles();
+  if (v === "stats") return startStats();
+  if (!KEPT || KEPT.deck !== $("#deck").value) return load("/api/game");
+  setView("game");
+  GAME = KEPT.game; idx = KEPT.idx;
+  renderSidebar(); render(); setHash(gameHash());
+}
+async function load(url) {
+  const mine = ++LOADS;
+  clearTimeout(ERR); ERR = null;
+  if (document.body.dataset.view !== "game") setView("game"); else pause();
+  if (!STATIC) progress(url.includes("/find") ? "Searching for a game…" : "Playing the game…");
   try {
-    GAME = await getJSON(url + (url.includes("?") ? "&" : "?") + optsQuery());
-    idx = 0;
+    const g = await getJSON(url + (url.includes("?") ? "&" : "?") + optsQuery());
+    if (mine !== LOADS || !g) return;
+    GAME = g; idx = 0;
+    KEPT = { game: g, idx: 0, deck: $("#deck").value };
     $("#seed").value = GAME.seed;
-    history.replaceState(null, "", `#seed=${GAME.seed}&deck=${$("#deck").value}${$("#mc").checked ? "" : "&mc=0"}`);
-    renderSidebar(); render();
+    setHash(gameHash());
+    renderSidebar(); render(); preload(GAME);
   } catch (e) {
-    $("#view").innerHTML = `<div class="err">${esc(e.message)}</div>`;
-    if (GAME) renderSidebar();  // the static site shows progress there while it plays
+    if (mine === LOADS) { if (GAME && GAME.steps.length > 1) return progressFor(e.message); fail(e); }
   } finally {
-    document.body.classList.remove("loading");
+    if (mine === LOADS && !ERR) progress("");
   }
 }
+let ERR = null;  // an error shown over the game that is still on screen, for a few seconds
+function progressFor(text) { clearTimeout(ERR); progress(text); ERR = setTimeout(() => { ERR = null; progress(""); }, 6000); }
 
+// "=== TURN 3 === untap, draw Forest" -> ["Turn 3", "untap, draw Forest"]
+function turnHead(text) {
+  const m = /^=== TURN (\d+) ===\s*(.*)/.exec(text);
+  return m ? ["Turn " + m[1], m[2]] : null;
+}
 function renderSidebar() {
   const g = GAME;
   const res = g.turn
@@ -466,10 +606,15 @@ function renderSidebar() {
     if (s.text.startsWith("===")) cls = "turn";
     else if (s.text.startsWith("opening hand") || s.text.startsWith("put on bottom")) cls = "mull";
     if (s.result && s.text.startsWith("***")) cls = "win";
-    if (s.text.includes("Monte Carlo") || s.text.startsWith("plan:") || s.text.includes("(setup)")) cls += " mc";
-    const label = s.text.startsWith("***") ? "INFINITE MANA" : s.text;
-    return `<li data-i="${i}" class="${cls}">${esc(label)}</li>`;
+    if (cls !== "mull" && s.text.includes("Monte Carlo") || s.text.startsWith("plan:") || s.text.includes("(setup)")) cls += " mc";
+    const t = turnHead(s.text);
+    const label = s.text.startsWith("***") ? "Infinite mana" : t ? `<b>${esc(t[0])}</b>${esc(t[1])}` : esc(s.text);
+    return `<li data-i="${i}" class="${cls}">${label}</li>`;
   }).join("");
+  // the track: one stop per step, a number where each turn starts
+  const n = g.steps.length - 1;
+  $("#pos").max = n;
+  $("#ticks").innerHTML = g.steps.map((s, i) => { const t = turnHead(s.text); return t ? `<span style="left:calc(8px + (100% - 16px) * ${(i / (n || 1)).toFixed(4)})">${esc(t[0].replace("Turn ", ""))}</span>` : ""; }).join("");
 }
 
 function render() {
@@ -478,8 +623,9 @@ function render() {
   const pz = st.text.startsWith("opening hand")
     ? new Map([[String(g.commander_uid), "shigeki-" + st.shigeki.zone]])
     : prev ? zonesOf(prev) : null;
-  document.querySelectorAll("#steps li").forEach((li) => li.classList.toggle("cur", +li.dataset.i === idx));
-  const cur = document.querySelector("#steps li.cur");
+  if (!PZ) document.querySelectorAll("#steps li.cur").forEach((li) => li.classList.remove("cur"));
+  const cur = PZ ? document.querySelector("#steps li.cur") : $("#steps").children[idx];
+  if (cur) cur.classList.add("cur");
   if (cur) {  // keep the current step visible in the step list, scrolling only that list (not the page)
     const box = cur.closest("aside"), r = cur.getBoundingClientRect(), br = box.getBoundingClientRect();
     if (r.top < br.top) box.scrollTop += r.top - br.top - 8;
@@ -487,7 +633,7 @@ function render() {
   }
 
   const win = st.text.startsWith("***");
-  const actionText = win ? `Infinite mana: ${st.result.line}` : st.text;
+  const th = turnHead(st.text), actionText = PZ ? "Can you go infinite this turn? Find the line, then answer." : win ? `Infinite mana: ${st.result.line}` : th ? `${th[0]}: ${th[1]}` : st.text;
   const s = st.shigeki;
   const shigekiChip = (zone) => s.zone === zone
     ? chip("Shigeki, Jukai Visionary", g.commander_uid, "shigeki-" + zone,
@@ -501,7 +647,7 @@ function render() {
   const otherLands = st.lands.filter((l) => !(l.bonus === 0 && l.name === "Forest"))
     .map((l) => chip(l.name, l.uid, "lands", [l.bonus ? `+${l.bonus} aura` : "", l.tapped ? "" : "untapped"], pz));
   const forestChip = plain.length
-    ? chip("Forest", null, "lands", [`×${plain.length}`, plainNew ? `+${plainNew} new` : "", plainUntapped ? `${plainUntapped} untapped` : ""],
+    ? chip("Forest", "forests", "lands", [`×${plain.length}`, plainNew ? `+${plainNew} new` : "", plainUntapped ? `${plainUntapped} untapped` : ""],
         null, plainNew ? "new" : "")
     : null;
 
@@ -546,30 +692,7 @@ function render() {
     : perRound;
   const best = (!st.result && d.best_loop) ? `<div>Closest loop: ${esc(d.best_loop)} (net ${d.best_net} per iteration)</div>` : "";
 
-  $("#view").innerHTML = `
-    <div class="stephead">
-      <button class="btn" id="first" title="Home">|◀</button>
-      <button class="btn" id="prevT" title="↑ previous turn">◀◀</button>
-      <button class="btn" id="prev" title="← previous step">◀</button>
-      <button class="btn primary" id="next" title="→ next step">▶</button>
-      <button class="btn" id="nextT" title="↓ next turn">▶▶</button>
-      <button class="btn" id="last" title="End">▶|</button>
-      <span class="where">Turn ${st.turn || "0 (mulligans)"} · step ${idx + 1} / ${g.steps.length}</span>
-      <span class="kbd">← → step · ↑ ↓ turn · n new game</span>
-    </div>
-    <div class="action ${win ? "win" : ""}">${esc(actionText)}</div>
-    <div class="stats">
-      <div class="stat"><div class="l">Floating</div><div class="v">${st.pool.g} G · ${st.pool.c + st.pool.spawns} C</div></div>
-      <div class="stat"><div class="l">Lands</div><div class="v">${st.lands.length}</div></div>
-      <div class="stat"><div class="l">Untap gives (basics / forests / all)</div><div class="v">${st.prod.basics} / ${st.prod.forests} / ${st.prod.all}</div></div>
-      <div class="stat"><div class="l">Shigeki</div><div class="v">${{ cz: "command zone", hand: "hand", bf: "battlefield", gy: "graveyard" }[s.zone]}</div></div>
-      <div class="stat"><div class="l">Library</div><div class="v">${st.lib_n}</div></div>
-      ${st.life !== undefined && (st.life < 40 || (st.opp_threats || []).length) ? `<div class="stat"><div class="l">Life</div><div class="v">${st.life}</div></div>` : ""}
-      ${st.chasm !== undefined && st.chasm !== null ? `<div class="stat"><div class="l">Glacial Chasm</div><div class="v">age ${st.chasm}</div></div>` : ""}
-      ${(st.opp_threats || []).length ? `<div class="stat"><div class="l">Opponents' permanents</div><div class="v">${esc(st.opp_threats.join(", "))}</div></div>` : ""}
-    </div>
-    <div class="zone diag wide">
-      <h3>Combo check</h3>
+  const checks = `<div class="zone diag ${st.result ? "won" : ""}">
       ${status}
       ${ledger}
       <div class="checks">
@@ -579,56 +702,86 @@ function render() {
         <div>${yn(keeperWhere)} Keeper of Progenitus: ${keeperWhere || "not found"}</div>
         ${best}
       </div>
+    </div>`;
+  const stat = (l, v) => `<span>${l} <b>${v}</b></span>`;
+  show($("#view"), `
+    <h2 class="action ${win ? "win" : ""}">${esc(actionText)}</h2>
+    <div class="stats">
+      ${PZ ? "" : stat("Turn", st.turn || "0 (mulligans)")}
+      ${stat("Floating", `${st.pool.g} G · ${st.pool.c + st.pool.spawns} C`)}
+      ${stat("Lands", st.lands.length)}
+      ${stat("Untap basics / Forests / all", `+${st.prod.basics} / +${st.prod.forests} / +${st.prod.all}`)}
+      ${stat("Shigeki", { cz: "command zone", hand: "hand", bf: "battlefield", gy: "graveyard" }[s.zone])}
+      ${st.life !== undefined && (st.life < 40 || (st.opp_threats || []).length) ? stat("Life", st.life) : ""}
+      ${st.chasm !== undefined && st.chasm !== null ? stat("Glacial Chasm", `age ${st.chasm}`) : ""}
+      ${(st.opp_threats || []).length ? stat("Opponents' permanents", esc(st.opp_threats.join(", "))) : ""}
     </div>
-    <div class="zones2">
-      <div class="zone"><h3>Hand <span class="n">${hand.length}</span></h3>${list(hand)}</div>
-      <div class="zone"><h3>Other zones</h3>
-        <div class="bfrow">
-          <div class="bfgroup"><div class="sub">Command zone</div>${list(cz ? [cz] : [], "—")}</div>
-          <div class="bfgroup"><div class="sub">Suspended</div>${list(susp, "—")}</div>
-          <div class="bfgroup"><div class="sub">Exile</div>${list(ex, "—")}</div>
-          <div class="bfgroup"><div class="sub">Library: ${st.lib_n} cards</div>
-            <details><summary>Top 10 (next draw first)</summary>${list(st.lib_top.map((x) => chip(x[1], x[0], "lib")))}</details></div>
+    ${PZ ? puzzlePanel() : checks}
+    <div class="zones">
+      <div class="col">
+        <div class="zone felt" data-k="bf"><h3>Battlefield</h3>
+          <div class="bfrow">
+            <div class="bfgroup" data-k="g-lands"><div class="zl">Lands</div>${list([forestChip, ...otherLands].filter(Boolean), "none yet")}</div>
+            ${crit.length ? `<div class="bfgroup" data-k="g-crit"><div class="zl">Creatures</div>${list(crit)}</div>` : ""}
+            ${arts.length ? `<div class="bfgroup" data-k="g-arts"><div class="zl">Artifacts</div>${list(arts)}</div>` : ""}
+            ${ench.length ? `<div class="bfgroup" data-k="g-ench"><div class="zl">Enchantments</div>${list(ench)}</div>` : ""}
+            ${cz ? `<div class="bfgroup" data-k="g-cz"><div class="zl">Command zone</div>${list([cz])}</div>` : ""}
+            ${susp.length ? `<div class="bfgroup" data-k="g-susp"><div class="zl">Suspended</div>${list(susp)}</div>` : ""}
+          </div>
         </div>
+        <div class="zone" data-k="hand"><h3>Hand <span class="n">${hand.length}</span></h3>${list(hand)}</div>
       </div>
-      <div class="zone"><h3>Battlefield</h3>
-        <div class="bfrow">
-          <div class="bfgroup"><div class="sub">Lands</div>${list([forestChip, ...otherLands].filter(Boolean), "no lands")}</div>
-          <div class="bfgroup"><div class="sub">Creatures</div>${list(crit, "none")}</div>
-          ${arts.length ? `<div class="bfgroup"><div class="sub">Artifacts</div>${list(arts)}</div>` : ""}
-          ${ench.length ? `<div class="bfgroup"><div class="sub">Enchantments</div>${list(ench)}</div>` : ""}
-        </div>
+      <div class="col">
+        <div class="zone" data-k="gy"><h3>Graveyard <span class="n">${gy.length}</span></h3>${list(gy)}</div>
+        ${ex.length ? `<div class="zone" data-k="ex"><h3>Exile <span class="n">${ex.length}</span></h3>${list(ex)}</div>` : ""}
+        <div class="zone" data-k="lib"><h3>Library <span class="n">${st.lib_n}</span></h3>
+          <details><summary>Peek at the next 10 draws</summary>${list(st.lib_top.map((x) => chip(x[1], x[0], "lib")))}</details></div>
       </div>
-      <div class="zone"><h3>Graveyard <span class="n">${gy.length}</span></h3>${list(gy)}</div>
     </div>
     <div class="legend">
       <span style="--c:var(--k-shigeki)">Shigeki</span><span style="--c:var(--k-land)">land</span><span style="--c:var(--k-ramp)">ramp</span>
       <span style="--c:var(--k-combo)">untapper</span><span style="--c:var(--k-keeper)">Keeper</span><span style="--c:var(--k-regrowth)">regrowth</span>
       <span style="--c:var(--k-mill)">self-mill</span><span style="--c:var(--k-tutor)">tutor</span><span style="--c:var(--k-equip)">haste equipment</span>
       <span style="--c:var(--k-blank)">does nothing in goldfish</span><span style="--c:var(--hl-line)">highlighted = changed this step</span>
-    </div>`;
-  $("#first").onclick = () => go(0);
-  $("#last").onclick = () => go(g.steps.length - 1);
-  $("#prev").onclick = () => go(idx - 1);
-  $("#next").onclick = () => go(idx + 1);
-  $("#prevT").onclick = () => jumpTurn(-1);
-  $("#nextT").onclick = () => jumpTurn(1);
-  $("#prev").disabled = $("#first").disabled = idx === 0;
-  $("#next").disabled = $("#last").disabled = idx === g.steps.length - 1;
-  if (PZ) decoratePuzzle();
+    </div>`);
+  $("#bar").hidden = false;
+  if (PZ) return bindPuzzle();
+  $("#pos").value = idx;
+  $("#where").textContent = `Turn ${st.turn || "0"} · ${idx + 1} / ${g.steps.length}`;
+  $("#prev").disabled = $("#prevT").disabled = idx === 0;
+  $("#next").disabled = $("#nextT").disabled = idx === g.steps.length - 1;
 }
 
 function go(i) {
   if (!GAME) return;
   idx = Math.max(0, Math.min(GAME.steps.length - 1, i));
-  // stay where you are on the page: re-rendering the zones can change the page height for a moment
-  const y = window.scrollY, v = $("#view"), vy = v.scrollTop;
-  v.style.minHeight = v.offsetHeight + "px";
   render();
-  v.style.minHeight = "";
-  v.scrollTop = vy;
-  window.scrollTo(0, y);
 }
+// play on its own, slower over the lines worth reading (a win stops it)
+let playing = null;
+function pause() { clearTimeout(playing); playing = null; $("#play").textContent = "Play"; }
+function tick() {
+  playing = setTimeout(() => { go(idx + 1); if (idx < GAME.steps.length - 1) tick(); else pause(); }, +$("#speed").value);
+}
+function play() {
+  if (playing) return pause();
+  if (!GAME) return;
+  if (idx === GAME.steps.length - 1) go(0);
+  $("#play").textContent = "Pause";
+  tick();
+}
+const by = (f) => () => { pause(); f(); };  // stepping by hand pauses
+$("#play").onclick = play;
+$("#prev").onclick = by(() => go(idx - 1));
+$("#next").onclick = by(() => go(idx + 1));
+$("#prevT").onclick = by(() => jumpTurn(-1));
+$("#nextT").onclick = by(() => jumpTurn(1));
+let dragged = 0;
+$("#pos").oninput = () => { pause(); cancelAnimationFrame(dragged); dragged = requestAnimationFrame(() => go(+$("#pos").value)); };
+$("#share").onclick = async () => {
+  try { await navigator.clipboard.writeText(location.href); $("#share").textContent = "Copied"; } catch (_) { $("#share").textContent = "Copy failed"; }
+  setTimeout(() => { $("#share").textContent = "Copy link"; }, 1500);
+};
 function jumpTurn(dir) {
   const steps = GAME.steps, isHead = (s) => s.text.startsWith("===");
   if (dir > 0) {
@@ -657,10 +810,14 @@ function pzList() {
   return all;
 }
 async function startPuzzles() {
-  stopStats();
-  document.body.classList.add("loading");
+  const mine = ++LOADS;
+  setView("puzzles");
+  GAME = null; $("#view").innerHTML = $("#summary").innerHTML = $("#steps").innerHTML = ""; $("#where").textContent = "";
+  setHash(`view=puzzles&deck=${$("#deck").value}`);
+  const slow = setTimeout(() => { if (mine === LOADS) progress("Loading puzzles…"); }, 200);
   try {
     const data = await getJSON(`/api/puzzles?deck=${$("#deck").value}`);
+    if (mine !== LOADS) return;
     let filter = "all"; try { filter = localStorage.getItem("puzzleFilter") || "all"; } catch (_) {}
     PZ = { data, filter, i: 0, choice: null };
     const st = pzStore(), list = pzList();
@@ -668,9 +825,10 @@ async function startPuzzles() {
     PZ.i = firstOpen < 0 ? 0 : firstOpen;
     showPuzzle();
   } catch (e) {
-    $("#view").innerHTML = `<div class="err">${esc(e.message)}</div>`;
+    if (mine === LOADS) fail(e);
   } finally {
-    document.body.classList.remove("loading");
+    clearTimeout(slow);
+    if (mine === LOADS) progress("");
   }
 }
 function showPuzzle() {
@@ -686,14 +844,13 @@ function renderPuzzleSidebar() {
   const list = pzList(), st = pzStore();
   const done = list.filter((p) => p.id in st), right = done.filter((p) => st[p.id]).length;
   $("#summary").innerHTML = `<div class="big">Puzzle ${PZ.i + 1} / ${list.length}</div>
-    <div class="muted">Score ${right} / ${done.length}${done.length ? ` (${Math.round(100 * right / done.length)}%)` : ""} · ${esc(PZ.data.deck)}</div>
+    <div class="muted">Score ${right} / ${done.length}${done.length ? ` (${Math.round(100 * right / done.length)}%)` : ""} · ${esc(deckLabel(PZ.data.deck))}</div>
     <div class="pz-side"><select id="pzFilter" aria-label="Puzzle set">
       <option value="all">All puzzles</option><option value="frank">Frankenstein lines (and the no's)</option>
       <option value="hard">Hard: 2+ extra regrowths, a setup, tutor or Keeper</option></select>
-    <button class="btn" id="pzExit">Back to games</button> <button class="btn" id="pzReset" title="Forget the score for this deck">Reset score</button></div>`;
+    <button class="btn" id="pzReset" title="Forget the score for this deck">Reset score</button></div>`;
   $("#pzFilter").value = PZ.filter;
   $("#pzFilter").onchange = (e) => { PZ.filter = e.target.value; try { localStorage.setItem("puzzleFilter", PZ.filter); } catch (_) {} PZ.i = 0; showPuzzle(); };
-  $("#pzExit").onclick = () => { PZ = null; load("/api/game"); };
   $("#pzReset").onclick = () => { pzSave({}); renderPuzzleSidebar(); };
   $("#steps").innerHTML = list.map((q, i) => {
     const cls = (i === PZ.i ? "cur " : "") + (q.id in st ? (st[q.id] ? "pz-right" : "pz-wrong") : "");
@@ -711,14 +868,14 @@ function pzNext(d = 1) {
   const n = pzList().length;
   PZ.i = (PZ.i + d + n) % n;
   showPuzzle();
+  if (matchMedia("(max-width: 800px)").matches) window.scrollTo(0, 0); else $("#view").scrollTop = 0;
 }
 async function pzOpenGame() {
   const p = pzList()[PZ.i];
   $("#mc").checked = false; $("#plan").checked = true; $("#mull").checked = true; $("#kco").checked = false; $("#maxT").value = 12;
   optsDot();
-  PZ = null;
   await load(`/api/game?seed=${p.seed}`);
-  if (!GAME) return;
+  if (!GAME || GAME.seed !== p.seed || PZ || STATS) return;
   const h = GAME.steps.findIndex((s) => s.text.startsWith(`=== TURN ${p.turn} ===`));
   const t = GAME.steps.findIndex((s, i) => i > h && s.text.startsWith("tap everything"));
   go(t > 0 ? t : Math.max(0, h));
@@ -761,7 +918,7 @@ function renderTracker() {
       <button class="btn" data-mt="c+">+1 C</button><button class="btn" data-mt="c-">−1 C</button>
       <button class="btn" data-mt="undo">Undo</button><button class="btn" data-mt="reset">Reset</button>
     </div>
-    <div class="mt-hint">Click a card in hand, graveyard or the command zone to pay its printed cost (Emerald Medallion's discount and Shigeki's tax: adjust with ±1). Untaps count Keepers already on the battlefield; for one cast this turn, add its Forests with +1 G.</div>
+    <div class="mt-hint">Click a card to pay its printed cost; press and hold to read it.</div><details class="mt-hint"><summary>What it doesn't count</summary>Emerald Medallion's discount and Shigeki's tax: adjust with ±1. Untaps count Keepers already in play; for one cast this turn, add its Forests with +1 G.</details>
     ${m.log.length ? `<ol class="mt-log">${m.log.map((e, i) => `<li>${esc(e.label)} → ${i + 1 < m.log.length ? `${m.log[i + 1].g} G · ${m.log[i + 1].c} C` : `${m.g} G · ${m.c} C`}</li>`).join("")}</ol>` : ""}`;
   box.querySelectorAll("[data-mt]").forEach((b) => b.onclick = () => {
     const k = b.dataset.mt;
@@ -777,7 +934,7 @@ function renderTracker() {
 document.addEventListener("click", (e) => {
   if (!PZ || !PZ.mana) return;
   const el = e.target.closest("[data-card]");
-  if (!el || !el.closest(".zone") || el.closest(".diag")) return;
+  if (!el || !el.closest(".zones") || Date.now() - HELD < 700) return;
   const name = el.dataset.card, c = META && META.cards[name];
   if (!c) return;
   if (name.startsWith("Shigeki")) { const t = GAME.steps[0].shigeki.tax || 0; return mtPay(`cast Shigeki${t ? ` (tax ${2 * t})` : ""}`, 1, 1 + 2 * t); }
@@ -786,20 +943,12 @@ document.addEventListener("click", (e) => {
   mtPay(`cast ${name}`, g, gen);
 });
 
-function decoratePuzzle() {
+function puzzlePanel() {
   const p = pzList()[PZ.i], answered = PZ.choice !== null;
-  const head = document.querySelector(".stephead");
-  if (head) head.innerHTML = `<button class="btn" id="pzPrev" title="←">◀ Previous</button><button class="btn primary" id="pzNext" title="→">Next puzzle ▶</button>
-    <span class="where">Puzzle ${PZ.i + 1} · turn ${p.turn} · land drop made, everything tapped</span><span class="kbd">y / n answer · ← → puzzles</span>`;
-  const act = document.querySelector(".action");
-  if (act) act.textContent = "Can you go infinite this turn? Find the line, then answer.";
-  const diag = document.querySelector(".zone.diag");
-  if (!diag) return;
-  let html = `<h3>Mana tracker</h3><div class="mt" id="mt"></div><h3>Your call</h3>`;
-  document.querySelector("#view").classList.add("mt-active");
+  let html = `<div class="pz-ask"><div><h3>Mana tracker</h3><div id="mt"></div></div><div>`;
   if (!answered) {
-    html += `<div class="pz-q"><button class="btn primary" id="pzYes">Yes, there's a line (y)</button><button class="btn" id="pzNo">No, not this turn (n)</button></div>
-      <div class="pz-note">Count what an untap gives (the stats above), what Shigeki's Channel can return, and which regrowths can re-buy an untapper in the loop.</div>`;
+    html += `<h3>Your call</h3><div class="pz-q"><button class="btn primary" id="pzYes">Yes, there's a line<span class="kb"> (y)</span></button><button class="btn" id="pzNo">No, not this turn<span class="kb"> (n)</span></button></div>
+      <details class="pz-note"><summary>How to work it out</summary>The land drop is made and everything is tapped. Count what an untap gives (above), what Shigeki's Channel can return, and which regrowths can re-buy an untapper in the loop.</details>`;
   } else {
     const right = PZ.choice === p.answer;
     html += `<div class="pz-verdict ${right ? "right" : "wrong"}">${right ? "Right" : "Not quite"}: ${p.answer ? "yes, this turn goes infinite." : `no. The deck went infinite on turn ${p.won_turn}.`}</div>`;
@@ -823,28 +972,32 @@ function decoratePuzzle() {
       html += `<div>${esc(p.blocker || "No loop starts.")}</div><div class="pz-note">Closest loop: ${esc(p.best_loop)} (${p.best_net} mana per iteration).</div>`;
     }
     if (p.plays.length) html += `<div class="pz-note">What the engine played next this turn:</div><ol class="pz-plays">${p.plays.map((t) => `<li>${esc(t.startsWith("***") ? "infinite" : t)}</li>`).join("")}</ol>`;
-    html += `<div class="pz-q" style="margin-top:10px"><button class="btn primary" id="pzNext2">Next puzzle ▶</button><button class="btn" id="pzGame">Open the game (seed ${p.seed}, planner pilot)</button></div>`;
+    html += `<div class="pz-q"><button class="btn primary" id="pzNext2">Next puzzle ▶</button><button class="btn" id="pzGame">Open the game (seed ${p.seed}, planner pilot)</button></div>`;
   }
-  diag.innerHTML = html;
+  return `<div class="zone diag" data-k="pz${PZ.i}${answered}">${html}</div></div></div>`;
+}
+function bindPuzzle() {
+  $("#view").classList.add("mt-active");
+  $("#where").textContent = `Puzzle ${PZ.i + 1} · turn ${pzList()[PZ.i].turn}`;
   renderTracker();
   const on = (id, f) => { const el = document.getElementById(id); if (el) el.onclick = f; };
-  on("pzYes", () => pzAnswer(true)); on("pzNo", () => pzAnswer(false));
-  on("pzNext", () => pzNext(1)); on("pzNext2", () => pzNext(1)); on("pzPrev", () => pzNext(-1)); on("pzGame", pzOpenGame);
+  on("pzYes", () => pzAnswer(true)); on("pzNo", () => pzAnswer(false)); on("pzNext2", () => pzNext(1)); on("pzGame", pzOpenGame);
 }
-$("#puzzleBtn").onclick = startPuzzles;
+$("#pzNext").onclick = () => pzNext(1);
+$("#pzPrev").onclick = () => pzNext(-1);
 // --- Stats tab: v6 against Goldwyn's list (data/board/stats.json; built by tools/board_runs.sh + tools/board_data.py)
-function stopStats() { if (STATS) { STATS = null; document.body.classList.remove("stats-on"); } }
 async function startStats() {
-  PZ = null;
-  document.body.classList.add("loading");
+  const mine = ++LOADS;
+  setView("stats");
+  setHash("view=stats");
+  $("#view").innerHTML = "";
   try {
-    STATS = { data: await getJSON("/api/stats"), pilot: "rule", deck: "gex" };
-    document.body.classList.add("stats-on");
+    const data = await getJSON("/api/stats");
+    if (mine !== LOADS) return;
+    STATS = { data, pilot: "rule", deck: "gex" };
     renderStats();
   } catch (e) {
-    $("#view").innerHTML = `<div class="err">${esc(e.message)}</div>`;
-  } finally {
-    document.body.classList.remove("loading");
+    if (mine === LOADS) fail(e);
   }
 }
 const pct = (x) => (100 * x).toFixed(x < 0.1 ? 1 : 0) + "%";
@@ -854,12 +1007,10 @@ function renderStats() {
   const a = S(decks[0].key), b = S(decks[1].key), L = decks.map((d) => esc(d.list));
   const gap = b.mean_turn - a.mean_turn;
   const faster = gap >= 0 ? L[0] : L[1];
-  $("#summary").innerHTML = "";
-  $("#steps").innerHTML = "";
   // metric, value fn, format, lower is better?, note
   const M = [
     ["Mean turn to infinite", (r) => r.mean_turn, f2, true],
-    ["Mean turn, planner pilot (cross-check)", (r) => r.plan_mean_turn, f2, true],
+    ["Mean turn, planner pilot", (r) => r.plan_mean_turn, f2, true],
     ["Median turn", (r) => r.median, (x) => x, true, () => ""],
     ["Middle 80% of games", (r) => r.p90 - r.p10, (x, r) => `turn ${r.p10}–${r.p90}`, true, () => ""],
     ["Spread (standard deviation)", (r) => r.sd, f2, true, () => "turns"],
@@ -884,10 +1035,10 @@ function renderStats() {
       and is infinite by turn 5 in <b>${pct(a.by_turn_5)}</b> of games against ${pct(b.by_turn_5)}. Goldfish games: no opponents, same engine and seeds for both lists.</p>
     <div class="stcard"><h3>At a glance</h3>
       <p class="sub">${a.games.toLocaleString()} games of each list with the Monte Carlo pilot (the viewer's default; mean ± ${a.ci.toFixed(3)} turns, 95%). The planner row is a separate ${a.plan_games.toLocaleString()}-game run with the faster lookahead pilot. Difference = ${L[0]} minus ${L[1]}; green is better.</p>
-      <table class="cmp"><thead><tr><th></th><th><span class="key c0"></span>${L[0]}</th><th><span class="key c1"></span>${L[1]}</th><th>Difference</th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="tw"><table class="cmp"><thead><tr><th></th><th><span class="key c0"></span>${L[0]}</th><th><span class="key c1"></span>${L[1]}</th><th>Difference</th></tr></thead><tbody>${rows}</tbody></table></div>
     </div>
     <div class="stcard"><h3>When it goes infinite</h3>
-      <p class="sub">Share of games by the turn the loop starts. Point at a bar for the share and how many games are done by then.</p>
+      <p class="sub">Share of games by the turn the loop starts. Point at or tap a bar for the share and how many games are done by then.</p>
       <div class="legend"><span><span class="key c0"></span>${L[0]}</span><span><span class="key c1"></span>${L[1]}</span></div>
       <div class="chart" id="stTurns"></div>
     </div>
@@ -945,13 +1096,14 @@ function drawTurns() {
   box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Share of games by the turn they go infinite, both lists">${g}</svg><div class="tip"></div>`;
   const tipEl = box.querySelector(".tip");
   box.querySelectorAll("rect[data-tt]").forEach((r) => {
-    r.addEventListener("mousemove", (e) => {
+    r.addEventListener("pointermove", (e) => {
       const bb = box.getBoundingClientRect();
       tipEl.textContent = r.dataset.tt; tipEl.style.display = "block";
       tipEl.style.left = Math.min(bb.width - tipEl.offsetWidth, Math.max(0, e.clientX - bb.left + 10)) + "px";
       tipEl.style.top = (e.clientY - bb.top - 34) + "px";
     });
-    r.addEventListener("mouseleave", () => { tipEl.style.display = "none"; });
+    r.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") tipEl.style.display = "none"; });
+    r.addEventListener("pointerdown", (e) => r.dispatchEvent(new PointerEvent("pointermove", e)));
   });
 }
 function drawWays() {
@@ -965,7 +1117,7 @@ function drawWays() {
       .map((v) => ({ v, s: keys.map((k) => (rows.find((r) => r.deck === k && r.value === v) || { share: 0 }).share) }))
       .sort((x, y) => Math.max(...y.s) - Math.max(...x.s)).slice(0, 7);
     const max = Math.max(...vals.flatMap((x) => x.s), 0.01);
-    return `<div><h3 style="font-size:13px">${esc(titles[dim] || dim)}</h3><div class="bars">${vals.map((x) =>
+    return `<div><h4>${esc(titles[dim] || dim)}</h4><div class="bars">${vals.map((x) =>
       `<div class="lab" title="${esc(x.v)}">${esc(x.v)}</div><div class="pair">${x.s.map((s, j) =>
         `<div class="barrow"><div class="bar ${j ? "c1" : "c0"}" style="width:${(80 * s / max).toFixed(1)}%"></div><span>${pct(s)}</span></div>`).join("")}</div>`).join("")}</div></div>`;
   }).join("");
@@ -984,46 +1136,72 @@ function drawVals() {
       <div class="w" style="left:${X(r.delta - r.ci)}%;width:${X(r.delta + r.ci) - X(r.delta - r.ci)}%"></div>
       <div class="t" style="${tx}">${r.delta >= 0 ? "+" : "−"}${Math.abs(r.delta).toFixed(3)}</div></div>`;
   }).join("")}</div>`;
-  $("#stVals").innerHTML = `<div><h3 style="font-size:13px">Carry the deck most</h3>${list(top)}</div>
-    <div><h3 style="font-size:13px">Do the least</h3>${list(bottom)}</div>
+  $("#stVals").innerHTML = `<div><h4>Carry the deck most</h4>${list(top)}</div>
+    <div><h4>Do the least</h4>${list(bottom)}</div>
     <details style="grid-column:1/-1"><summary>All ${rows.length} cards</summary>
-      <table class="cmp"><thead><tr><th>Card</th><th>Turns lost without it</th><th>95% interval</th><th>Games slower / faster without it</th></tr></thead><tbody>${rows.map((r) =>
-        `<tr><td data-card="${esc(r.card)}">${esc(r.card)}</td><td>${r.delta >= 0 ? "+" : "−"}${Math.abs(r.delta).toFixed(4)}</td><td>± ${r.ci.toFixed(4)}</td><td>${r.slower.toLocaleString()} / ${r.faster.toLocaleString()}</td></tr>`).join("")}</tbody></table></details>`;
+      <div class="tw"><table class="cmp"><thead><tr><th>Card</th><th>Turns lost without it</th><th>95% interval</th><th>Games slower / faster without it</th></tr></thead><tbody>${rows.map((r) =>
+        `<tr><td data-card="${esc(r.card)}">${esc(r.card)}</td><td>${r.delta >= 0 ? "+" : "−"}${Math.abs(r.delta).toFixed(4)}</td><td>± ${r.ci.toFixed(4)}</td><td>${r.slower.toLocaleString()} / ${r.faster.toLocaleString()}</td></tr>`).join("")}</tbody></table></div></details>`;
 }
 function drawLands() {
   const D = STATS.data, keys = D.decks.map((d) => d.key);
   const ks = [...new Set(D.first7_lands.map((r) => r.lands))].sort((x, y) => x - y);
   const cell = (k, n) => { const r = D.first7_lands.find((x) => x.deck === k && x.lands === n); return r ? `<td>${pct(r.share)}</td><td>${f2(r.mean_turn)}</td>` : `<td>–</td><td>–</td>`; };
-  $("#stLands").innerHTML = `<table class="cmp"><thead><tr><th>Lands</th>${D.decks.map((d, j) => `<th><span class="key c${j}"></span>${esc(d.list)}: games</th><th>mean turn</th>`).join("")}</tr></thead>
-    <tbody>${ks.map((n) => `<tr><td>${n}</td>${keys.map((k) => cell(k, n)).join("")}</tr>`).join("")}</tbody></table>`;
+  $("#stLands").innerHTML = `<div class="tw"><table class="cmp"><thead><tr><th>Lands</th>${D.decks.map((d, j) => `<th><span class="key c${j}"></span>${esc(d.list)}: games</th><th>mean turn</th>`).join("")}</tr></thead>
+    <tbody>${ks.map((n) => `<tr><td>${n}</td>${keys.map((k) => cell(k, n)).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 let stResize = null;
 window.addEventListener("resize", () => { if (!STATS) return; clearTimeout(stResize); stResize = setTimeout(drawTurns, 120); });
-$("#statsBtn").onclick = startStats;
+document.querySelectorAll("nav [data-tab]").forEach((b) => { b.onclick = () => openTab(b.dataset.tab); });
 
 
-// tooltip with oracle text
-const tip = $("#tip");
-document.addEventListener("mouseover", (e) => {
-  const el = e.target.closest("[data-card]");
-  if (!el || !META) { tip.style.display = "none"; return; }
-  const c = META.cards[el.dataset.card];
+// a card up close: beside the pointer with a mouse, in a dialog on click, tap or (in puzzles) press and hold
+const cardInfo = (name, c) => `${BROKEN.has(name) ? "" : `<img class="cardimg" src="${imgURL("normal", name)}" alt="${esc(name)}" onerror="this.remove()">`}<div class="ct">${esc(name)} <span>${esc(c.cost)}</span></div><div class="cm">${esc(c.type)} · sim: ${esc(c.kind)}</div>${esc(c.text || "")}`;
+function openCard(name) {
+  const c = META && META.cards[name];
   if (!c) return;
-  tip.classList.remove("noimg");
-  tip.innerHTML = `<img src="${imgURL("normal", el.dataset.card)}" alt="" onerror="imgFail(this)"><div class="t">${esc(el.dataset.card)} <span style="font-weight:400;color:var(--ink-2)">${esc(c.cost)}</span></div><div class="m">${esc(c.type)} · sim: ${esc(c.kind)}</div>${esc(c.text || "")}`;
-  tip.style.display = "block";
+  hideTip();
+  $("#dlg").innerHTML = cardInfo(name, c) + `<button class="btn" autofocus>Close</button>`;
+  $("#dlg").showModal();
+}
+$("#dlg").onclick = (e) => { if (e.target === $("#dlg") || e.target.closest("button")) $("#dlg").close(); };
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-card]");
+  if (el && !(PZ && el.closest(".zones"))) openCard(el.dataset.card);
 });
-document.addEventListener("mousemove", (e) => {
-  if (tip.style.display !== "block") return;
-  const w = tip.offsetWidth, h = tip.offsetHeight;
-  let x = e.clientX + 14, y = e.clientY + 14;
-  if (x + w > innerWidth - 8) x = e.clientX - w - 14;
-  if (y + h > innerHeight - 8) y = innerHeight - h - 8;
-  tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px";
+let HELD = 0, hold = null;
+document.addEventListener("pointerdown", (e) => {
+  const el = e.target.closest("[data-card]");
+  if (!el || e.pointerType === "mouse") return;
+  hold = setTimeout(() => { HELD = Date.now() + 600; openCard(el.dataset.card); }, 450);
 });
+for (const ev of ["pointerup", "pointercancel", "pointermove"]) document.addEventListener(ev, (e) => { if (ev !== "pointermove" || Math.abs(e.movementX) + Math.abs(e.movementY) > 6) clearTimeout(hold); });
+document.addEventListener("contextmenu", (e) => { if (e.target.closest(".tile") && matchMedia("(hover: none)").matches) e.preventDefault(); });
+
+const tip = $("#tip");
+let tipFor = null, tipW = 0, tipH = 0;
+function hideTip() { if (tipFor) { tipFor = null; tip.style.display = "none"; } }
+if (matchMedia("(hover: hover)").matches) {
+  document.addEventListener("mouseover", (e) => {
+    const el = e.target.closest("[data-card]"), c = el && META && META.cards[el.dataset.card];
+    if (!c || $("#dlg").open) return hideTip();
+    if (tipFor === el.dataset.card) return;
+    tipFor = el.dataset.card;
+    tip.innerHTML = cardInfo(tipFor, c);
+    tip.style.display = "block";
+    tipW = tip.offsetWidth; tipH = tip.offsetHeight;  // measured once per card, not on every mouse move
+    placeTip(e);
+  });
+  document.addEventListener("mousemove", (e) => { if (tipFor) placeTip(e); });
+}
+function placeTip(e) {
+  let x = e.clientX + 16, y = e.clientY + 16;
+  if (x + tipW > innerWidth - 8) x = e.clientX - tipW - 16;
+  if (y + tipH > innerHeight - 8) y = innerHeight - tipH - 8;
+  tip.style.transform = `translate(${Math.max(8, x)}px, ${Math.max(8, y)}px)`;
+}
 
 document.addEventListener("keydown", (e) => {
-  if (e.target.matches("input, select") || !GAME || STATS) return;
+  if (e.target.matches("input:not([type=range]), select") || e.ctrlKey || e.metaKey || e.altKey || !GAME || STATS || $("#dlg").open) return;
   const k = e.key;
   if (PZ) {
     if (k === "y" && PZ.choice === null) pzAnswer(true);
@@ -1034,35 +1212,39 @@ document.addEventListener("keydown", (e) => {
     e.preventDefault();
     return;
   }
-  if (k === "ArrowRight" || k === "j") go(idx + 1);
+  if (k === " ") { if (e.target.matches("button, summary")) return; play(); e.preventDefault(); return; }
+  if (k === "n") { load("/api/game"); return; }
+  pause();
+  if (e.shiftKey && k === "ArrowRight") jumpTurn(1);
+  else if (e.shiftKey && k === "ArrowLeft") jumpTurn(-1);
+  else if (k === "ArrowRight" || k === "j") go(idx + 1);
   else if (k === "ArrowLeft" || k === "k") go(idx - 1);
   else if (k === "ArrowDown") jumpTurn(1);
   else if (k === "ArrowUp") jumpTurn(-1);
   else if (k === "Home") go(0);
   else if (k === "End") go(GAME.steps.length - 1);
-  else if (k === "n") load("/api/game");
   else return;
   e.preventDefault();
 });
 $("#steps").addEventListener("click", (e) => {
   const li = e.target.closest("li");
   if (!li) return;
-  if (PZ && li.dataset.pz !== undefined) { PZ.i = +li.dataset.pz; showPuzzle(); } else if (!PZ) go(+li.dataset.i);
+  if (PZ && li.dataset.pz !== undefined) { PZ.i = +li.dataset.pz; showPuzzle(); } else if (!PZ) { pause(); go(+li.dataset.i); }
 });
 $("#newGame").onclick = () => load("/api/game");
 $("#imgs").checked = IMG;
 $("#imgs").onchange = () => {
   IMG = $("#imgs").checked;
   try { localStorage.setItem("images", IMG ? "1" : "0"); } catch (_) {}
-  if (GAME) render();
+  if (GAME && !STATS) { render(); if (!PZ) preload(GAME); }
 };
 $("#loadSeed").onclick = () => load(`/api/game?seed=${$("#seed").value}`);
 $("#seed").addEventListener("keydown", (e) => { if (e.key === "Enter") $("#loadSeed").click(); });
 const searchQuery = () => (+$("#searchN").value > 0 ? `&limit=${Math.floor(+$("#searchN").value)}` : "");
-$("#slowGame").onclick = () => load(`/api/find?min_turn=${$("#slowT").value}${searchQuery()}`);
-$("#fastGame").onclick = () => load(`/api/find?max_turn=${$("#fastT").value}${searchQuery()}`);
+$("#slowGame").onclick = () => { showOpts(false); load(`/api/find?min_turn=${$("#slowT").value}${searchQuery()}`); };
+$("#fastGame").onclick = () => { showOpts(false); load(`/api/find?max_turn=${$("#fastT").value}${searchQuery()}`); };
 const OPT_IDS = ["plan", "kco", "mc", "mull", "maxT", "searchN", "pod"];  // not card images: a display preference, saved
-const OPT_DEFAULTS = Object.fromEntries(OPT_IDS.map((id) => [id, $("#" + id).type === "checkbox" ? $("#" + id).defaultChecked : $("#" + id).defaultValue]));
+const OPT_DEFAULTS = Object.fromEntries(OPT_IDS.map((id) => [id, $("#" + id).type === "checkbox" ? $("#" + id).defaultChecked : $("#" + id).defaultValue ?? $("#" + id).value]));
 function optsDot() {  // a dot on the gear when the options aren't the defaults, so hidden settings aren't forgotten
   const changed = OPT_IDS.some((id) => { const el = $("#" + id); return (el.type === "checkbox" ? el.checked : el.value) !== OPT_DEFAULTS[id]; });
   $("#optsBtn .dot").hidden = !changed;
@@ -1072,29 +1254,34 @@ function showOpts(open) {
   $("#optsBtn").setAttribute("aria-expanded", String(open));
 }
 $("#optsBtn").onclick = (e) => { e.stopPropagation(); showOpts($("#opts").hidden); };
-document.addEventListener("click", (e) => { if (!e.target.closest(".opts-wrap")) showOpts(false); });
+document.addEventListener("click", (e) => { if (!e.target.closest(".pop-wrap")) showOpts(false); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") showOpts(false); });
 $("#opts").addEventListener("input", optsDot);
-$("#theme").onclick = () => {
-  const r = document.documentElement, dark = matchMedia("(prefers-color-scheme: dark)").matches;
-  const curDark = r.dataset.theme ? r.dataset.theme === "dark" : dark;
-  r.dataset.theme = curDark ? "light" : "dark";
-  try { localStorage.setItem("theme", r.dataset.theme); } catch (_) {}
+$("#theme").value = document.documentElement.dataset.theme || "";
+$("#theme").onchange = () => {
+  const t = $("#theme").value;
+  if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
+  try { if (t) localStorage.setItem("theme", t); else localStorage.removeItem("theme"); } catch (_) {}
 };
-try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (_) {}
+const DECK_LABELS = { "decklist_gex.txt": "Gex (current)", "decklist_gex_paper.txt": "Gex, paper list", "decklist_gex_v4.txt": "Gex v4", "decklist.txt": "Goldwyn's list" };
+const deckLabel = (f) => DECK_LABELS[f] || f;
+$("#deck").onchange = () => { if (PZ || document.body.dataset.view === "puzzles") startPuzzles(); else if (document.body.dataset.view === "game") load("/api/game"); };
 
 (async function init() {
   try {
+    if (STATIC) worker(0);  // compile the engine while the card data loads
     META = await getJSON("/api/meta");
   } catch (e) {
     $("#view").innerHTML = `<div class="err">${STATIC ? "Can't load the simulator" : "Can't reach the simulator server"}: ${esc(e.message)}</div>`;
     return;
   }
-  $("#deck").innerHTML = META.decks.map((d, i) => `<option value="${i}">${esc(d)}</option>`).join("");
+  $("#deck").innerHTML = META.decks.map((d, i) => `<option value="${i}" title="${esc(d)}">${esc(deckLabel(d))}</option>`).join("");
   const h = new URLSearchParams(location.hash.slice(1));
   if (h.get("deck")) $("#deck").value = h.get("deck");
   if (h.get("mc") === "0") $("#mc").checked = false;
   optsDot();
+  if (h.get("view") === "stats") return startStats();
+  if (h.get("view") === "puzzles") return startPuzzles();
   load(h.get("seed") ? `/api/game?seed=${h.get("seed")}` : "/api/game");
 })();
 </script>

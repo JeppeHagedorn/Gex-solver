@@ -100,6 +100,14 @@ fork". In this cloud container cargo *is* on the PATH (the PowerShell note below
   `tools/board_data.py`, hours of runs) is never remade by the build: its decks carry their fingerprint and the tab
   warns when one is out of date (`stale`, set by viz.py's /api/stats and build_site). Puzzle answers and the
   viewer show `ComboRes::story`; the story names haste equipment already on the battlefield.
+- Viewer layout (2026-12-22), the skeleton shared with edh-pod-sim and 60-card-mtg-games: name + tabs on top, board
+  left, log right, player bar at the bottom (« ‹ Play › », scrubber; ←/→ step, Shift+←/→ turn, space plays), click /
+  tap a card for the large one, on phones board then log with the bar pinned. Colours stay each site's own.
+  `render()` builds the view as a string and `show()` / `morph()` patches it into the page: anything that must survive
+  a step needs a stable `data-k` or id (cards: zone + uid); don't assign `#view.innerHTML` for a step (it reloaded
+  every picture). `setView` / `openTab` switch tabs; `LOADS` drops answers that arrive after a newer load or tab.
+  Static site: puzzles_<deck>.json and stats.json are fetched when their tab opens (site.json 4.2 MB -> 144 KB), and
+  every file is requested with `?v=<build hash>`. New deck on the site: add its name to `DECK_LABELS` in viz.html.
 - `tools/categories.py`: deck-composition local search over Goldwyn's categories (−1 of A, +1 of B; screen on one
   seed block, confirm the best 3 on another).
 - `extra_recursion(r, used)`: the other slots of a multi-target regrowth (slots, `land_slots`, `fetch_modes`) after

@@ -5,11 +5,12 @@ WebAssembly, so games are played in the visitor's browser and no server is neede
     python3 tools/build_site.py decklist.txt --out site
     python3 -m http.server -d site 8000            # try it locally (http://localhost:8000)
 
-site/ holds index.html (shigeki_sim/viz.html in static mode), viz_worker.js, engine.wasm and site.json (the
-decks' card data, the default options and the Monte Carlo mulligan tables, which are too slow to calibrate in a
-browser). .github/workflows/pages.yml runs this on every push to master and publishes the result.
+site/ holds index.html (shigeki_sim/viz.html in static mode), viz_worker.js, engine.wasm, site.json (the decks'
+card data, the default options and the Monte Carlo mulligan tables, which are too slow to calibrate in a browser)
+and, fetched only when their tab is opened, puzzles_<deck>.json and stats.json. .github/workflows/pages.yml runs this on every push to master and publishes the result.
 """
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -48,7 +49,7 @@ def main():
     paths = a.decklists or sorted(p.name for p in ROOT.glob("decklist*.txt"))
     os.chdir(ROOT)  # deck names in the viewer are paths relative to the repo, as with viz.py
     build_wasm()
-    decks, loaded = [], []
+    decks, loaded, lazy = [], [], {}  # lazy: files the page fetches only when their tab is opened
     for path in paths:
         cards, cmd = load_decklist(path, quiet=True)
         loaded.append((path, cards, cmd))
@@ -69,7 +70,8 @@ def main():
             puzzles.main([path])
         pz = puzzles.out_path(path)
         if pz.exists():
-            d["puzzles"] = json.loads(pz.read_text())
+            d["puzzles_file"] = f"puzzles_{Path(path).stem}.json"
+            lazy[d["puzzles_file"]] = json.loads(pz.read_text())
         decks.append(d)
     cards = card_meta(loaded)
     for name, c in cards.items():
@@ -80,19 +82,26 @@ def main():
             "pods": PRESETS}
     stats = ROOT / "data" / "board" / "stats.json"
     if stats.exists():  # the Stats tab (tools/board_data.py; hours of runs, so never remade here)
-        site["stats"] = json.loads(stats.read_text())
-        site["stats"]["stale"] = [d["list"] for d in site["stats"]["decks"]
-                                  if d.get("source") != engine.source_hash(d["file"])]
+        st = lazy["stats.json"] = json.loads(stats.read_text())
+        st["stale"] = [d["list"] for d in st["decks"] if d.get("source") != engine.source_hash(d["file"])]
+        site["has_stats"] = True
 
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    html = (ROOT / "shigeki_sim" / "viz.html").read_text(encoding="utf-8")
-    assert html.count("</head>") == 1
-    html = html.replace("</head>", "<script>window.STATIC_SITE = true;</script>\n</head>")
-    (out / "index.html").write_text(html, encoding="utf-8", newline="\n")
     shutil.copy(ROOT / "shigeki_sim" / "viz_worker.js", out / "viz_worker.js")
     shutil.copy(WASM, out / "engine.wasm")
-    (out / "site.json").write_text(json.dumps(site, separators=(",", ":")), encoding="utf-8")
+    for name, data in {"site.json": site, **lazy}.items():
+        (out / name).write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
+    # every file is requested with ?v=<hash of them all>, so a browser cache never mixes two builds
+    h = hashlib.sha256()
+    for name in ("viz_worker.js", "engine.wasm", "site.json", *lazy):
+        h.update((out / name).read_bytes())
+    v = h.hexdigest()[:12]
+    html = (ROOT / "shigeki_sim" / "viz.html").read_text(encoding="utf-8")
+    assert html.count("</head>") == 1
+    html = html.replace("</head>", f'<link rel="preload" href="site.json?v={v}" as="fetch" crossorigin>\n'
+                                   f'<script>window.STATIC_SITE = "{v}";</script>\n</head>')
+    (out / "index.html").write_text(html, encoding="utf-8", newline="\n")
     (out / ".nojekyll").write_text("")
     for f in sorted(out.iterdir()):
         print(f"  {f.name:16} {f.stat().st_size / 1024:8.0f} KB")
