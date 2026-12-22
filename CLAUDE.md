@@ -4,7 +4,7 @@ Goldfish simulator for the Shigeki, Jukai Visionary EDH deck in `decklist.txt` (
 average turn the deck makes infinite mana, so decklists can be compared. User-facing docs: `README.md`.
 
 **This repository is a fork** (JeppeHagedorn/gex-solver) of auxermen/shigeki-solver at `833e122`. Its owner's list
-is `decklist_gex.txt` (v6 since 2026-12-08: v5 with a 37th Forest for Time of Need; the analysis and its history are in FINDINGS.md; maybeboard `maybeboard_gex.txt`, not a deck: no commander); `decklist.txt` is upstream's
+is `decklist_gex.txt` (v7 since 2026-12-22: v6 with Search for Tomorrow for Sol Ring, by choice, to tone the deck down, not for speed: don't suggest it back; the analysis and its history are in FINDINGS.md; maybeboard `maybeboard_gex.txt`, not a deck: no commander); `decklist.txt` is upstream's
 list and still the reference for the baseline table below. Fork changes are listed in README "Changes in this
 fork". In this cloud container cargo *is* on the PATH (the PowerShell note below is upstream's Windows setup).
 
@@ -238,9 +238,9 @@ Rust one was checked game-for-game against it, viewer snapshots included.)
   | `python3 -m shigeki_sim decklist.txt -n 10000 --seed 1 --no-mc --no-plan` (< 1 s) | 6.382 (fork; upstream 6.447; 6.423 before end-of-turn spare mana; 6.440 before draw-out) |
   | `python3 -m shigeki_sim decklist.txt -n 10000 --seed 1 --no-mc` (~25 s) | 5.993 (fork; upstream 6.034; 6.018 before end-of-turn spare mana; 6.032 before draw-out) |
   | `python3 -m shigeki_sim decklist.txt -n 2000 --seed 11` (Monte Carlo, ~10 s + calibration) | 5.767 (upstream; not re-run in the fork) |
-  | `python3 -m shigeki_sim decklist_gex.txt -n 10000 --seed 1 --no-mc --no-plan` | 6.101 (`--protect`: 8.993; 6.138 / 9.068 before end-of-turn spare mana; 6.165 / 9.101 before the haste-cast fix; 6.185 / 9.108 before draw-out) |
-  | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 1 --no-mc` | 5.619 (5.643 before end-of-turn spare mana; 5.652 before the haste-cast fix; 5.671 before draw-out) |
-  | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 11` | 5.322 (5.335 before end-of-turn spare mana; 5.342 before the haste-cast fix; 5.356 before draw-out) |
+  | `python3 -m shigeki_sim decklist_gex.txt -n 10000 --seed 1 --no-mc --no-plan` | 6.150 (`--protect`: 9.011; v6 with Sol Ring 6.101 / 8.993; 6.138 / 9.068 before end-of-turn spare mana; 6.165 / 9.101 before the haste-cast fix; 6.185 / 9.108 before draw-out) |
+  | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 1 --no-mc` | 5.652 (v6 5.619; 5.643 before end-of-turn spare mana; 5.652 before the haste-cast fix; 5.671 before draw-out) |
+  | `python3 -m shigeki_sim decklist_gex.txt -n 2000 --seed 11` | 5.387 (v6 5.322; 5.335 before end-of-turn spare mana; 5.342 before the haste-cast fix; 5.356 before draw-out) |
 
   (Fork moves on decklist.txt: Kenrith's Transformation held as blank, multi-target recursion -0.014.)
 

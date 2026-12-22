@@ -88,7 +88,14 @@ measured for three extra mill cards. Options measured on the way: cutting Overgr
 gains nothing (Overgrowth is the best bigger ramp); Time of Need alone for Far Wanderings −0.011 / −0.014;
 Return of the Mole Man → Dredger's Insight is the best upgrade inside the mill slots (about −0.027, planner).
 
-## v6 (main list since 2026-12-08)
+## v7 (main list since 2026-12-22)
+
+v6 with Sol Ring cut for Search for Tomorrow: a choice to tone the deck down, not an upgrade. Same shuffles, turns
+added: rule +0.047 ± 0.005 (40k), planner +0.041 ± 0.009 (6k), Monte Carlo +0.040 ± 0.015 (2k, rule mulligans).
+Infinite by turn 4 drops from 6.8% to 5.6% (that Monte Carlo run). Molt Tender in the slot costs about twice as much
+(+0.070 / +0.082 / +0.088).
+
+## v6 (main list 2026-12-08 to 2026-12-22)
 
 v5 with Time of Need cut for a 37th Forest (plenty of tutors; Time of Need only finds Shang-Chi or Dosan). Same
 seeds: planner 5.660 → 5.644 (−0.016 ± 0.022), Monte Carlo 5.389 → 5.379 (−0.010 ± 0.032): as fast or a hair faster.

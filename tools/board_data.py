@@ -1,4 +1,4 @@
-"""Data for the game viewer's Stats tab (v6 against Goldwyn's list): data/board/stats.json.
+"""Data for the game viewer's Stats tab (your list against Goldwyn's): data/board/stats.json.
 
     python3 tools/board_data.py
 
@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from shigeki_sim import engine  # noqa: E402
 B = ROOT / "data" / "board"
-DECKS = (("gex", "v6 (your list)", "decklist_gex.txt"), ("goldwyn", "Goldwyn's list", "decklist.txt"))
+DECKS = (("gex", "v7 (your list)", "decklist_gex.txt"), ("goldwyn", "Goldwyn's list", "decklist.txt"))
 MAX_TURNS = 12
 
 

@@ -985,7 +985,7 @@ function bindPuzzle() {
 }
 $("#pzNext").onclick = () => pzNext(1);
 $("#pzPrev").onclick = () => pzNext(-1);
-// --- Stats tab: v6 against Goldwyn's list (data/board/stats.json; built by tools/board_runs.sh + tools/board_data.py)
+// --- Stats tab: your list against Goldwyn's list (data/board/stats.json; built by tools/board_runs.sh + tools/board_data.py)
 async function startStats() {
   const mine = ++LOADS;
   setView("stats");
